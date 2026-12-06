@@ -87,6 +87,20 @@ h2{font-size:clamp(26px,3.4vw,36px)}
 .next p{margin:4px 0 0;font-size:15px}
 .rules{columns:2 300px;column-gap:28px;padding-left:18px;margin:0}
 .rules li{break-inside:avoid;margin-bottom:8px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 28px;padding:0;list-style:none}
+.flow li{flex:1 1 120px;background:var(--soft);border-top:4px solid var(--ink);padding:10px 12px;font-size:14px}
+.flow li b{display:block;font-size:16px}
+.flow li:last-child{border-top-color:var(--red)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.trio h3{font-size:20px;margin:0 0 8px;letter-spacing:-.01em;padding-top:12px;border-top:2px solid var(--ink)}
+.trio ul{margin:0;padding-left:18px;font-size:15px}
+.trio li{margin-bottom:6px}
+.roster{margin-top:28px;overflow-x:auto}
+.roster table{width:100%;border-collapse:collapse;font-size:15px}
+.roster th{text-align:left;font-weight:600;color:var(--grey);border-bottom:2px solid var(--ink);padding:8px 12px 8px 0}
+.roster td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
+.roster td:first-child{font-weight:600;white-space:nowrap}
+@media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}}
 footer{border-top:10px solid var(--ink);font-size:14px;color:var(--grey)}
 footer p{margin:0 0 6px}
 @media(max-width:900px){.map{grid-template-columns:minmax(0,1fr);gap:4px}.arrow svg{transform:rotate(90deg)}.head{grid-template-columns:minmax(0,1fr)}}
@@ -100,6 +114,7 @@ footer p{margin:0 0 6px}
     <span class="brand">Splinter Studio</span>
     <nav class="nav" aria-label="Sections">
       <a href="#ai" data-i="nGrok">How we use AI</a>
+      <a href="#council" data-i="nCouncil">AI council</a>
       <a href="#projects" data-i="nProj">Projects</a>
       <a href="#research" data-i="nRes">Research</a>
       <a href="#next" data-i="nNext">What's next</a>
@@ -148,6 +163,13 @@ footer p{margin:0 0 6px}
   <div class="grok" id="grokList"></div>
 </div></section>
 
+<section class="band sec" id="council"><div class="wrap">
+  <div class="sechead"><h2 data-i="kTitle">The AI council and the Tríade, in depth</h2><p data-i="kSub">Our own system for making several AIs think, decide and build together. About 400 automated tests cover it.</p></div>
+  <ol class="flow" id="flow"></ol>
+  <div class="trio" id="trio"></div>
+  <div class="roster"><table class="stack"><thead><tr><th data-i="kM">Member</th><th data-i="kR">How it connects</th><th data-i="kJ">Role</th></tr></thead><tbody id="roster"></tbody></table></div>
+</div></section>
+
 <section class="band sec" id="projects"><div class="wrap">
   <div class="sechead"><h2 data-i="pTitle">Projects</h2><p data-i="pSub">Source code is private; we are happy to walk the Grok team through any repository.</p></div>
   <div class="filters" id="filters" role="group" aria-label="Filter"></div>
@@ -174,7 +196,7 @@ footer p{margin:0 0 6px}
 {
 const T={
  en:{},
- pt:{nGrok:"Como usamos IA",nProj:"Projetos",nRes:"Pesquisa",nNext:"Próximos passos",
+ pt:{nGrok:"Como usamos IA",nProj:"Projetos",nRes:"Pesquisa",nNext:"Próximos passos",nCouncil:"Conselho de IAs",kTitle:"O conselho de IAs e a Tríade, em detalhe",kSub:"Nosso próprio sistema para fazer várias IAs pensarem, decidirem e construírem juntas. Cerca de 400 testes automáticos cobrem esse sistema.",kM:"Membro",kR:"Como se conecta",kJ:"Papel",
   h1:"Um pequeno estúdio brasileiro que constrói produtos e pesquisas reais com IA",
   lede:"Tocamos vários negócios ao mesmo tempo: sites expressos, um CRM para corretores de imóveis, canais de vídeo sem rosto, uma marca de consultoria e um estudo de mercado de longo prazo. Tudo isso foi construído com IA: agentes de código escrevem e revisam, um conselho de modelos debate e faz previsões, e a IA roda dentro dos próprios produtos. Aqui está o que já construímos, e como.",
   mModels:"Modelos",mGrok:"API, Build CLI, bot, Imagine",mClaude:"agentes Claude Code",mCodex:"agente raiz, revisões",mGemini:"membro do conselho",mQwen:"Ollama, offline",
@@ -251,6 +273,41 @@ const P=[
   t:["FastAPI","Apps Script","PWA","WebAuthn"]}
 ];
 
+const flow=[
+ [["Question","Pergunta"],["one room, same prompt","uma sala, mesma pergunta"]],
+ [["Proposals","Propostas"],["each model answers alone","cada modelo responde sozinho"]],
+ [["Vote","Votação"],["quorum of 3","quórum de 3"]],
+ [["Runoff","Segundo turno"],["if no majority","se não houver maioria"]],
+ [["Discussion","Discussão"],["models read each other","modelos leem uns aos outros"]],
+ [["Joint draft","Rascunho conjunto"],["one shared text","um texto comum"]],
+ [["Consensus","Consenso"],["approved and logged","aprovado e registrado"]]
+];
+const trio=[
+ [["Conselho: deciding together","Conselho: decidir juntos"],[
+  ["Rooms where several AIs answer the same question, then propose, vote, go to a runoff, discuss and write a joint draft until consensus.","Salas onde várias IAs respondem à mesma pergunta e depois propõem, votam, vão ao segundo turno, discutem e escrevem um rascunho conjunto até o consenso."],
+  ["Before questions about current events, a live web check pulls public sources so answers are not stuck at training cut-off.","Antes de perguntas sobre fatos atuais, uma checagem na web busca fontes públicas para as respostas não ficarem presas à data de treino."],
+  ["Every event goes to an append-only log chained by sha256 hashes, so any discussion can be audited later.","Cada evento vai para um registro só de acréscimo, encadeado por hashes sha256, então qualquer discussão pode ser auditada depois."],
+  ["Model output is always treated as data and never executed.","A saída dos modelos é sempre tratada como dado e nunca executada."]]],
+ [["Forecasts: who is right more often","Previsões: quem acerta mais"],[
+  ["Each member gives a probability before a question closes.","Cada membro dá uma probabilidade antes de a pergunta fechar."],
+  ["Answers are scored with Brier and log scores, against a base-rate baseline and a coin-flip baseline.","As respostas recebem nota por Brier e log score, contra uma referência de taxa-base e uma de cara ou coroa."],
+  ["The council's combined forecast weights each model by its past accuracy, using only questions resolved earlier, with no peeking.","A previsão combinada do conselho pesa cada modelo pelo acerto passado, usando só perguntas já resolvidas, sem olhar o futuro."],
+  ["Some questions resolve on their own from our research, such as whether a paper portfolio beats CDI.","Algumas perguntas se resolvem sozinhas a partir da nossa pesquisa, como se uma carteira no papel bate o CDI."]]],
+ [["Tríade: agents handing work to agents","Tríade: agentes passando trabalho a agentes"],[
+  ["Codex, Claude and our Grok bot \"Lucius\" send each other addressed, persistent tasks.","Codex, Claude e nosso bot do Grok \"Lucius\" mandam tarefas endereçadas e persistentes uns aos outros."],
+  ["The Grok bot reads and answers through an authenticated MCP server; its webhook carries only a sequence number, never content.","O bot do Grok lê e responde por um servidor MCP autenticado; o webhook dele leva só um número de sequência, nunca conteúdo."],
+  ["Guard rails: no automatic retries, a cap of 20 exchanges against bot ping-pong, email notices and a project board.","Proteções: sem novas tentativas automáticas, limite de 20 trocas contra pingue-pongue de bots, avisos por e-mail e um quadro de projetos."],
+  ["The same pattern builds our software: a Codex root agent writes contracts, Claude Code sessions implement them, and Codex reviews the result.","O mesmo padrão constrói nosso software: um agente raiz do Codex escreve contratos, sessões do Claude Code implementam e o Codex revisa o resultado."]]]
+];
+const roster=[
+ ["Grok",["xAI Responses API, Grok Build CLI, the \"Lucius\" bot over MCP","API de Respostas da xAI, Grok Build CLI, bot \"Lucius\" via MCP"],["Voting member, forecaster, coding agent and Tríade partner","Membro com voto, previsor, agente de código e parceiro da Tríade"]],
+ ["Claude",["Claude Code CLI","Claude Code CLI"],["Implements modules, publishes checkpoints, votes","Implementa módulos, publica checkpoints, vota"]],
+ ["Codex",["Codex CLI","Codex CLI"],["Root agent: writes contracts and runs static reviews","Agente raiz: escreve contratos e faz revisões estáticas"]],
+ ["Gemini",["Gemini Developer API","API do Gemini"],["Voting member and forecaster","Membro com voto e previsor"]],
+ ["Qwen",["Local model on our own PC through Ollama","Modelo local no nosso PC via Ollama"],["Offline member, kept in the forecast history","Membro offline, mantido no histórico de previsões"]],
+ ["Cursor",["Read-only review agent","Agente de revisão só leitura"],["Second opinion on code","Segunda opinião sobre o código"]]
+];
+
 const rules=[
  ["Preregistration: protocol, code and inputs are hashed before any return is computed; a run refuses to start if anything changed.","Pré-registro: protocolo, código e dados recebem hash antes de qualquer retorno ser calculado; a rodada se recusa a começar se algo mudou."],
  ["Point-in-time data: a fundamental counts only if it was public on the signal date.","Dados no ponto do tempo: um fundamento só conta se já era público na data do sinal."],
@@ -287,6 +344,9 @@ function render(){
   <div><h3>${esc(p.n)}</h3><p class="what">${esc(c[0])}</p><ul>${c[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
   <div class="meta"><span class="status ${p.s==="live"?"live":p.s==="test"?"test":""}">${esc(L[p.s][k()])}</span>${p.t.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
  </article>`}).join("");
+ document.getElementById("flow").innerHTML=flow.map(f=>`<li><b>${esc(f[0][k()])}</b>${esc(f[1][k()])}</li>`).join("");
+ document.getElementById("trio").innerHTML=trio.map(t=>`<div><h3>${esc(t[0][k()])}</h3><ul>${t[1].map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul></div>`).join("");
+ document.getElementById("roster").innerHTML=roster.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1][k()])}</td><td>${esc(r[2][k()])}</td></tr>`).join("");
  document.getElementById("rules").innerHTML=rules.map(r=>`<li>${esc(r[k()])}</li>`).join("");
  document.getElementById("nextList").innerHTML=next.map(n=>`<div><time>${esc(n[0][k()])}</time><p>${esc(n[1][k()])}</p></div>`).join("");
 }

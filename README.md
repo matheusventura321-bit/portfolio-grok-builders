@@ -17,6 +17,42 @@ Source repositories are private. We are happy to walk anyone through them.
 | AI inside products | Site previews generated from a briefing, client messages and listing ads for real-estate agents, and spreadsheets described in plain Portuguese. |
 | AI-made media | Clips from Grok Imagine, local text-to-speech, word-level captions from Whisper, and programmatic motion videos. |
 
+## The AI council and the Tríade, in depth
+
+This is our own system for making several AIs think, decide and build together. About 400 automated tests cover it.
+
+**Flow of a council room:** question → proposals (each model answers alone) → vote (quorum of 3) → runoff → discussion → joint draft → consensus.
+
+**Conselho (deciding together)**
+- Several AIs answer the same question in one room. Then they propose, vote, go to a runoff if needed, discuss and write a joint draft until they reach consensus.
+- Before questions about current events, a live web check pulls public sources.
+- Every event goes to an append-only log chained by sha256 hashes, so every discussion can be audited.
+- Model output is always treated as data and never executed.
+
+**Forecasts (who is right more often)**
+- Each member gives a probability before a question closes.
+- Answers are scored with Brier and log scores, against a base-rate baseline and a coin-flip baseline.
+- The council's combined forecast weights each model by its past accuracy, using only questions resolved earlier.
+- Some questions resolve on their own from our research, such as whether a paper portfolio beats CDI.
+
+**Tríade (agents handing work to agents)**
+- Codex, Claude and our Grok bot "Lucius" send each other addressed, persistent tasks.
+- The Grok bot reads and answers through an authenticated MCP server. Its webhook carries only a sequence number, never content.
+- Guard rails: no automatic retries, a cap of 20 exchanges against bot ping-pong, email notices and a project board.
+- The same pattern builds our software:
+  - A Codex root agent writes contracts.
+  - Claude Code sessions implement them.
+  - Codex reviews the result.
+
+| Member | How it connects | Role |
+|---|---|---|
+| Grok | xAI Responses API, Grok Build CLI, the "Lucius" bot over MCP | Voting member, forecaster, coding agent, Tríade partner |
+| Claude | Claude Code CLI | Implements modules, publishes checkpoints, votes |
+| Codex | Codex CLI | Root agent: writes contracts and runs static reviews |
+| Gemini | Gemini Developer API | Voting member and forecaster |
+| Qwen | Local model on our own PC through Ollama | Offline member, kept in the forecast history |
+| Cursor | Read-only review agent | Second opinion on code |
+
 ## Projects
 
 ### AI systems and research
