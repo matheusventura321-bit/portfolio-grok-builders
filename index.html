@@ -101,6 +101,14 @@ h2{font-size:clamp(26px,3.4vw,36px)}
 .roster td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
 .roster td:first-child{font-weight:600;white-space:nowrap}
 @media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
+.res div{border-top:1px solid var(--line);padding:16px 0}
+.res b{display:block;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
+.res strong{display:block;margin:6px 0 4px;font-size:16px}
+.res p{margin:0;font-size:15px}
+.res small,.next small{display:block;color:var(--grey);font-size:13px;margin-top:6px;overflow-wrap:anywhere}
+.note{border-left:4px solid var(--red);background:var(--soft);padding:10px 14px;font-size:15px;max-width:86ch;margin:0 0 16px}
+.built{display:block;color:var(--grey);margin-top:2px}
 footer{border-top:10px solid var(--ink);font-size:14px;color:var(--grey)}
 footer p{margin:0 0 6px}
 @media(max-width:900px){.map{grid-template-columns:minmax(0,1fr);gap:4px}.arrow svg{transform:rotate(90deg)}.head{grid-template-columns:minmax(0,1fr)}}
@@ -116,7 +124,9 @@ footer p{margin:0 0 6px}
       <a href="#ai" data-i="nGrok">How we use AI</a>
       <a href="#council" data-i="nCouncil">AI council</a>
       <a href="#projects" data-i="nProj">Projects</a>
-      <a href="#research" data-i="nRes">Research</a>
+      <a href="#results" data-i="nResu">Results</a>
+      <a href="#research" data-i="nRes">Method</a>
+      <a href="#ideas" data-i="nIdeas">Ideas</a>
       <a href="#next" data-i="nNext">What's next</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -159,7 +169,7 @@ footer p{margin:0 0 6px}
 </div></section>
 
 <section class="band sec" id="ai"><div class="wrap">
-  <div class="sechead"><h2 data-i="gTitle">How AI works with us</h2><p data-i="gSub">Four layers, all in daily use.</p></div>
+  <div class="sechead"><h2 data-i="gTitle">How AI works with us</h2><p data-i="gSub">Five layers, all in daily use.</p></div>
   <div class="grok" id="grokList"></div>
 </div></section>
 
@@ -176,9 +186,20 @@ footer p{margin:0 0 6px}
   <div id="list"></div>
 </div></section>
 
+<section class="band sec" id="results"><div class="wrap">
+  <div class="sechead"><h2 data-i="sTitle">Splinter Análise: results so far</h2><p data-i="sSub">Every number comes from a report in the study's repository; the file is named under each one.</p></div>
+  <p class="note" data-i="sNote">Read this first. Everything here is simulation on paper: R$ 10,000 hypothetical per scenario, before tax, costs stated in each report. Most periods had already been seen when the rules were chosen, so these are preliminary findings, not proof. No strategy is approved, no real order was ever placed, and past results do not guarantee future ones.</p>
+  <div class="res" id="resList"></div>
+</div></section>
+
 <section class="band sec" id="research"><div class="wrap">
   <div class="sechead"><h2 data-i="rTitle">How we keep research honest</h2><p data-i="rSub">Splinter Análise is run like a preregistered study, not a backtest hunt.</p></div>
   <ul class="rules" id="rules"></ul>
+</div></section>
+
+<section class="band sec" id="ideas"><div class="wrap">
+  <div class="sechead"><h2 data-i="iTitle">Ideas</h2><p data-i="iSub">Not built yet. Listed so nobody mistakes them for results.</p></div>
+  <div class="next" id="ideaList"></div>
 </div></section>
 
 <section class="band sec" id="next"><div class="wrap">
@@ -196,14 +217,17 @@ footer p{margin:0 0 6px}
 {
 const T={
  en:{},
- pt:{nGrok:"Como usamos IA",nProj:"Projetos",nRes:"Pesquisa",nNext:"Próximos passos",nCouncil:"Conselho de IAs",kTitle:"O conselho de IAs e a Tríade, em detalhe",kSub:"Nosso próprio sistema para fazer várias IAs pensarem, decidirem e construírem juntas. Cerca de 400 testes automáticos cobrem esse sistema.",kM:"Membro",kR:"Como se conecta",kJ:"Papel",
+ pt:{nGrok:"Como usamos IA",nProj:"Projetos",nResu:"Resultados",nRes:"Método",nIdeas:"Ideias",nNext:"Próximos passos",nCouncil:"Conselho de IAs",kTitle:"O conselho de IAs e a Tríade, em detalhe",kSub:"Nosso próprio sistema para fazer várias IAs pensarem, decidirem e construírem juntas. Cerca de 400 testes automáticos cobrem esse sistema.",kM:"Membro",kR:"Como se conecta",kJ:"Papel",
   h1:"Um pequeno estúdio brasileiro que constrói produtos e pesquisas reais com IA",
   lede:"Tocamos vários negócios ao mesmo tempo: sites expressos, um CRM para corretores de imóveis, canais de vídeo sem rosto, uma marca de consultoria e um estudo de mercado de longo prazo. Tudo isso foi construído com IA: agentes de código escrevem e revisam, um conselho de modelos debate e faz previsões, e a IA roda dentro dos próprios produtos. Aqui está o que já construímos, e como.",
   mModels:"Modelos",mGrok:"API, Build CLI, bot, Imagine",mClaude:"agentes Claude Code",mCodex:"agente raiz, revisões",mGemini:"membro do conselho",mQwen:"Ollama, offline",
   cTitle:"Conselho + Tríade",cText:"Uma sala onde os modelos respondem à mesma pergunta, votam, fazem previsões e passam trabalho uns aos outros. Cada evento vai para um registro encadeado por hash. A saída dos modelos é tratada como dado, nunca executada.",
-  mOut:"O que sai dali",gTitle:"Como a IA trabalha com a gente",gSub:"Quatro camadas, todas em uso no dia a dia.",
+  mOut:"O que sai dali",gTitle:"Como a IA trabalha com a gente",gSub:"Cinco camadas, todas em uso no dia a dia.",
   pTitle:"Projetos",pSub:"O código é privado; mostramos qualquer repositório ao time do Grok com prazer.",
   rTitle:"Como mantemos a pesquisa honesta",rSub:"O Splinter Análise funciona como estudo pré-registrado, não como caça a backtest.",
+  sTitle:"Splinter Análise: resultados até agora",sSub:"Cada número sai de um relatório no repositório do estudo; o arquivo aparece embaixo de cada um.",
+  sNote:"Leia isto antes. Tudo aqui é simulação no papel: R$ 10.000 hipotéticos por cenário, antes de impostos, com os custos declarados em cada relatório. A maior parte dos períodos já tinha sido vista quando as regras foram escolhidas, então são achados preliminares, não prova. Nenhuma estratégia está aprovada, nenhuma ordem real foi feita, e resultado passado não garante resultado futuro.",
+  iTitle:"Ideias",iSub:"Ainda não construídas. Ficam aqui para ninguém confundir com resultado.",
   xTitle:"Próximos passos",xSub:"As datas são o plano atual.",
   f1:"Splinter Studio, Brasil. Feito com IA: Claude, Codex, Grok, Gemini, Cursor e modelos locais.",
   f2:"Esta página fica num repositório do GitHub e é atualizada conforme os projetos avançam. Última atualização: dezembro de 2026."}
@@ -211,38 +235,45 @@ const T={
 document.querySelectorAll('[data-i]').forEach(e=>{T.en[e.dataset.i]=e.textContent});
 
 const L={all:["All","Todos"],ai:["AI systems","Sistemas de IA"],biz:["Products","Produtos"],media:["Media","Mídia"],ops:["Internal tools","Ferramentas internas"],
- live:["In use","Em uso"],test:["Testing","Em teste"],build:["Building","Em construção"],research:["Research running","Pesquisa em andamento"]};
+ live:["In use","Em uso"],test:["Testing","Em teste"],build:["Building","Em construção"],research:["Research running","Pesquisa em andamento"],done:["Completed","Concluído"],
+ built:["Built","Construção"],src:["Source","Fonte"],idea:["Idea","Ideia"],talk:["In discussion","Em discussão"]};
 
-const figs=[["2,700+",["automated tests across the studio","testes automáticos no estúdio"]],["5",["models in the council","modelos no conselho"]],["12",["projects and studies","projetos e estudos"]],["5",["AI coding agents on our repos","agentes de IA programando nos repositórios"]]];
+const figs=[["2,700+",["automated tests across the studio","testes automáticos no estúdio"]],["5",["models in the council","modelos no conselho"]],["17",["projects and studies","projetos e estudos"]],["5",["AI coding agents on our repos","agentes de IA programando nos repositórios"]]];
 
 const grok=[
  [["AI coding agents build everything","Agentes de IA constroem tudo"],["Claude Code, Codex, Cursor and Grok Build write, test and review the code of every product here, each on its own branch, under contracts set by a root agent.","Claude Code, Codex, Cursor e Grok Build escrevem, testam e revisam o código de todos os produtos daqui, cada um na sua branch, sob contratos definidos por um agente raiz."]],
  [["A council of models decides and forecasts","Um conselho de modelos decide e prevê"],["Grok (xAI API, Build CLI and a bot over MCP), Claude, Codex, Gemini and a local Qwen answer, vote and make scored forecasts in one audited room.","Grok (API da xAI, Build CLI e um bot via MCP), Claude, Codex, Gemini e um Qwen local respondem, votam e fazem previsões pontuadas numa sala auditada."]],
  [["AI inside the products","IA dentro dos produtos"],["Site previews generated from a briefing, client messages and listing ads for real-estate agents, spreadsheets described in plain Portuguese.","Prévias de sites geradas a partir do briefing, mensagens e anúncios para corretores, planilhas descritas em português."]],
- [["AI-made media","Mídia feita com IA"],["Clips from Grok Imagine, local text-to-speech, word-level captions from Whisper and programmatic motion videos for our channels and brands.","Clipes do Grok Imagine, narração local por TTS, legendas palavra a palavra com Whisper e vídeos animados programáticos para nossos canais e marcas."]]
+ [["AI-made media","Mídia feita com IA"],["Clips from Grok Imagine, local text-to-speech, word-level captions from Whisper and programmatic motion videos for our channels and brands.","Clipes do Grok Imagine, narração local por TTS, legendas palavra a palavra com Whisper e vídeos animados programáticos para nossos canais e marcas."]],
+ [["Grok bots manage the projects","Bots do Grok gerenciam os projetos"],["Our companies are organised in assembly lines of Grok bots, each with a manager. One bot is the single contact with the coding agents; the founders only decide and approve.","Nossas empresas são organizadas em esteiras de bots do Grok, cada uma com um gerente. Um bot é o único contato com os agentes de código; os fundadores só decidem e aprovam."]]
 ];
 
 const P=[
  {g:"ai",s:"live",n:"Splinter Conselho + Tríade",line:"AI-01",grok:1,
   en:["A multi-model council and an agent-to-agent delivery layer.",["Rooms where Grok, Claude, Codex, Gemini and a local Qwen answer the same question","Proposal, vote, runoff, joint draft and consensus with a quorum of 3","Forecasts scored with Brier and log scores; the council's blend weights each member by past accuracy","Tríade: addressed, persistent hand-offs between Codex, Claude and Grok, with a cap against bot ping-pong","Live web check pulls public sources before answering current-events questions"]],
   pt:["Um conselho de vários modelos e uma camada de entrega entre agentes.",["Salas onde Grok, Claude, Codex, Gemini e um Qwen local respondem à mesma pergunta","Proposta, voto, segundo turno, rascunho conjunto e consenso com quórum de 3","Previsões pontuadas com Brier e log score; a média do conselho pesa cada membro pelo acerto passado","Tríade: entregas endereçadas e persistentes entre Codex, Claude e Grok, com limite contra pingue-pongue de bots","Checagem na web busca fontes públicas antes de responder sobre fatos atuais"]],
-  t:["Python","xAI API","Grok Build","MCP","Claude Code","Codex CLI","Gemini API","Ollama","~400 tests"]},
+  t:["Python","xAI API","Grok Build","MCP","Claude Code","Codex CLI","Gemini API","Ollama","~400 tests"],
+  b:["Forecast scoreboard Oct 22, shared room Oct 25, Tríade Nov 21, 2026 (dated design docs)","Placar de previsões em 22/10, sala compartilhada em 25/10, Tríade em 21/11/2026 (documentos datados)"]},
  {g:"ai",s:"research",n:"Splinter Análise",line:"AI-02",grok:1,
-  en:["Paper-only research on whether simple, causal signals beat a baseline in crypto, US stocks and IPOs.",["1, 7 and 30-day horizons with a stated target of 70% directional accuracy, confirmed on an independent sample","Point-in-time SEC EDGAR fundamentals, Binance, CoinMetrics, FRED, ECB rates and public news and attention data","Simulated BRL portfolios measured against CDI and SPY, with 1% rebalance cost","A prospective paper test is running from November to December 2026; no strategy is approved yet","Execution is blocked in code: no AI profile may trade or move money"]],
-  pt:["Pesquisa só no papel sobre se sinais simples e causais batem uma referência em cripto, ações dos EUA e IPOs.",["Horizontes de 1, 7 e 30 dias com meta declarada de 70% de acerto de direção, confirmada em amostra independente","Fundamentos da SEC EDGAR no ponto do tempo, Binance, CoinMetrics, FRED, câmbio do BCE e dados públicos de notícias e atenção","Carteiras simuladas em reais, medidas contra CDI e SPY, com custo de 1% por rebalanceamento","Um teste prospectivo no papel está rodando de novembro a dezembro de 2026; nenhuma estratégia aprovada ainda","Execução bloqueada no código: nenhum perfil de IA pode operar ou movimentar dinheiro"]],
-  t:["Python","scikit-learn","SEC EDGAR","CoinMetrics","~1,760 tests"]},
+  en:["Paper-only research on whether simple, causal signals beat a baseline in crypto, US stocks and IPOs.",["1, 7 and 30-day horizons with a stated target of 70% directional accuracy, confirmed on an independent sample","Point-in-time SEC EDGAR fundamentals, Binance, CoinMetrics, FRED, ECB rates and public news and attention data","Simulated BRL portfolios measured against CDI and SPY, with 1% rebalance cost","The first prospective paper test (Oct 23 to Dec 4, 2026) was closed for an operational failure; no strategy is approved yet","Execution is blocked in code: no AI profile may trade or move money"]],
+  pt:["Pesquisa só no papel sobre se sinais simples e causais batem uma referência em cripto, ações dos EUA e IPOs.",["Horizontes de 1, 7 e 30 dias com meta declarada de 70% de acerto de direção, confirmada em amostra independente","Fundamentos da SEC EDGAR no ponto do tempo, Binance, CoinMetrics, FRED, câmbio do BCE e dados públicos de notícias e atenção","Carteiras simuladas em reais, medidas contra CDI e SPY, com custo de 1% por rebalanceamento","O primeiro teste prospectivo no papel (23/10 a 04/12/2026) foi encerrado por falha operacional; nenhuma estratégia aprovada ainda","Execução bloqueada no código: nenhum perfil de IA pode operar ou movimentar dinheiro"]],
+  t:["Python","scikit-learn","SEC EDGAR","CoinMetrics","~1,760 tests"],
+  b:["Protocols and reports dated Oct 15 to Dec 4, 2026","Protocolos e relatórios datados de 15/10 a 04/12/2026"]},
  {g:"biz",s:"test",n:"Site Urgente",line:"BIZ-01",
   en:["Express websites for small businesses: a fixed package, live in 48 business hours.",["Order, domain check (.com / .com.br), Pix payment and a structured briefing in one flow","AI-generated site preview from the briefing, run as a job queue on a cron, with customer revisions","Delivery clock that tracks the 48-hour promise and pauses while waiting on the customer","Production panel for approving previews and publishing"]],
   pt:["Sites expressos para pequenos negócios: pacote fechado, no ar em 48 horas úteis.",["Pedido, consulta de domínio (.com / .com.br), pagamento por Pix e briefing estruturado num fluxo só","Prévia do site gerada por IA a partir do briefing, numa fila de jobs com cron, com revisões do cliente","Relógio de entrega que acompanha a promessa de 48 horas e pausa enquanto espera o cliente","Painel de produção para aprovar prévias e publicar"]],
-  t:["Cloudflare Workers","D1","Cron","Pix (Asaas)","LLM previews","Vitest"]},
+  t:["Cloudflare Workers","D1","Cron","Pix (Asaas)","LLM previews","Vitest"],
+  b:["Version 0.3.0: commits from Nov 26 to Nov 29, 2026","Versão 0.3.0: commits de 26/11 a 29/11/2026"]},
  {g:"biz",s:"test",n:"App Urgente + MKT do Corretor",line:"BIZ-02",
-  en:["A reusable PWA template; its first product is a pocket CRM for Brazilian real-estate agents.",["Brand, entities, pipeline stages and dashboard come from one config file","Clients, pipeline from new lead to closed, follow-up reminders, visit schedule and WhatsApp links","Financing calculator, guided listing form, deal checklists and AI-written client messages and listing ads","LGPD built in: consent, my-data download, account deletion and access log","Promo Reels rendered from HTML with Playwright and ffmpeg"]],
-  pt:["Um modelo de PWA reutilizável; o primeiro produto é um CRM de bolso para corretores de imóveis.",["Marca, entidades, etapas do funil e painel saem de um único arquivo de configuração","Clientes, funil do lead ao fechamento, lembretes de retorno, agenda de visitas e links de WhatsApp","Calculadora de financiamento, cadastro guiado de imóvel, checklists de negócio e mensagens e anúncios escritos por IA","LGPD de fábrica: consentimento, download dos meus dados, exclusão de conta e registro de acesso","Reels promocionais renderizados de HTML com Playwright e ffmpeg"]],
-  t:["Preact","Vite","Hono","Cloudflare Pages","D1","PWA"]},
+  en:["A reusable PWA template; its first product is a pocket CRM for Brazilian real-estate agents.",["Brand, entities, pipeline stages and dashboard come from one config file","Clients, pipeline from new lead to closed, follow-up reminders, visit schedule and WhatsApp links","Financing calculator, guided listing form, deal checklists and AI-written client messages and listing ads","LGPD built in: consent, my-data download, account deletion and access log","Promo Reels rendered from HTML with Playwright and ffmpeg","Lara, an in-app secretary for the agent: floating chat and reminders (building)","App Urgente base: 126 end-to-end checks passing locally on Nov 26, 2026"]],
+  pt:["Um modelo de PWA reutilizável; o primeiro produto é um CRM de bolso para corretores de imóveis.",["Marca, entidades, etapas do funil e painel saem de um único arquivo de configuração","Clientes, funil do lead ao fechamento, lembretes de retorno, agenda de visitas e links de WhatsApp","Calculadora de financiamento, cadastro guiado de imóvel, checklists de negócio e mensagens e anúncios escritos por IA","LGPD de fábrica: consentimento, download dos meus dados, exclusão de conta e registro de acesso","Reels promocionais renderizados de HTML com Playwright e ffmpeg","Lara, a secretária do corretor dentro do app: conversa flutuante e lembretes (em construção)","Base do App Urgente: 126 verificações de ponta a ponta passando localmente em 26/11/2026"]],
+  t:["Preact","Vite","Hono","Cloudflare Pages","D1","PWA"],
+  b:["MKT do Corretor: commits from Nov 26 to Dec 5, 2026","MKT do Corretor: commits de 26/11 a 05/12/2026"]},
  {g:"media",s:"live",n:"Canais Dark",line:"MED-01",grok:1,
   en:["Production pipelines for faceless YouTube Shorts and TikTok channels: history, horror and more.",["Script to video: local TTS narration normalised to -16 LUFS","Word-level timing with faster-whisper drives animated word-by-word captions","Clips from Grok Imagine, cut every 2.5 to 7 seconds into 9:16","GPU upscaling, hardware encoding and QA scripts for text margins and edit plans"]],
   pt:["Pipelines de produção para canais sem rosto no YouTube Shorts e TikTok: história, terror e mais.",["Do roteiro ao vídeo: narração TTS local normalizada em -16 LUFS","Tempo por palavra com faster-whisper gera legendas animadas palavra por palavra","Clipes do Grok Imagine, cortados a cada 2,5 a 7 segundos em 9:16","Upscaling na GPU, codificação por hardware e scripts de QA para margens de texto e planos de edição"]],
-  t:["Grok Imagine","Python","Kokoro / Piper TTS","faster-whisper","ffmpeg"]},
+  t:["Grok Imagine","Python","Kokoro / Piper TTS","faster-whisper","ffmpeg"],
+  b:["Approved preview batch dated Nov 27, 2026","Lote de prévias aprovado em 27/11/2026"]},
  {g:"media",s:"test",n:"Publicador de Reels",line:"MED-02",
   en:["Free, automatic Instagram Reels publishing from an approved queue.",["Reads the queue from Google Sheets and the video and caption from Drive","State machine per post with retries, locks and recovery","Signed, expiring video URLs for the official Instagram Graph API","Caption checks against Meta limits and a dry-run plan route"]],
   pt:["Publicação automática e gratuita de Reels no Instagram a partir de uma fila aprovada.",["Lê a fila no Google Sheets e o vídeo e a legenda no Drive","Máquina de estados por post com tentativas, travas e recuperação","URLs de vídeo assinadas e com validade para a Graph API oficial do Instagram","Checagem da legenda pelos limites da Meta e rota de simulação"]],
@@ -250,11 +281,13 @@ const P=[
  {g:"media",s:"build",n:"Krona Advisor",line:"MED-03",
   en:["Website and motion pieces for our business advisory brand.",["Site with bottom-sheet content, an interactive 3D cube and the mascot Kroninha","Programmatic 1080×1920 motion videos: HTML animation rendered frame by frame","Music and sound effects synthesised in code; versioned, approved drafts"]],
   pt:["Site e peças animadas da nossa marca de consultoria empresarial.",["Site com conteúdo em painéis, cubo 3D interativo e o mascote Kroninha","Vídeos animados programáticos em 1080×1920: animação HTML renderizada quadro a quadro","Música e efeitos sonoros sintetizados em código; versões aprovadas guardadas"]],
-  t:["HTML/CSS/JS","Playwright","ffmpeg","numpy audio"]},
+  t:["HTML/CSS/JS","Playwright","ffmpeg","numpy audio"],
+  b:["75-second motion briefed on Dec 3, 2026","Motion de 75 segundos com briefing de 03/12/2026"]},
  {g:"ai",s:"live",n:"Splinter Remote",line:"AI-03",grok:1,
   en:["An iPhone app to run our own PC, the AI council and our AI subscriptions from anywhere.",["Passkey login with Face ID, per-device sessions and revocation","Live CPU, RAM and GPU readings; remote desktop with touch gestures; file editing with conflict checks","Usage tracking for the Grok, Claude, Codex and Gemini plans","Mobile client for the Conselho and the Grok-bot hand-off","Modules written by Claude Code sessions under contracts set by a Codex root agent"]],
   pt:["Um app de iPhone para comandar nosso próprio PC, o conselho de IAs e as assinaturas de IA de qualquer lugar.",["Login por passkey com Face ID, sessões por aparelho e revogação","CPU, RAM e GPU ao vivo; área de trabalho remota com gestos; edição de arquivos com checagem de conflito","Acompanhamento de uso dos planos Grok, Claude, Codex e Gemini","Cliente móvel do Conselho e da passagem de tarefas ao bot do Grok","Módulos escritos por sessões do Claude Code sob contratos definidos por um agente raiz do Codex"]],
-  t:["FastAPI","PWA","WebAuthn","~565 tests"]},
+  t:["FastAPI","PWA","WebAuthn","~565 tests"],
+  b:["Version 0.1.0 on Nov 22, version 0.9.17 on Dec 5, 2026: two weeks (changelog)","Versão 0.1.0 em 22/11, versão 0.9.17 em 05/12/2026: duas semanas (changelog)"]},
  {g:"ai",s:"build",n:"Assistente de Planilhas",line:"AI-04",
   en:["Describe a spreadsheet in Portuguese and get a ready Excel file.",["The model returns a declarative JSON spec, never executable code","Strict validation: whitelisted formulas, no external links, size limits","Up to 6 tabs, cross-tab references, dropdowns, formats and charts","Unsupported requests come back as questions instead of silent substitutions"]],
   pt:["Descreva uma planilha em português e receba um Excel pronto.",["O modelo devolve uma especificação JSON declarativa, nunca código executável","Validação rígida: fórmulas em lista permitida, sem links externos, limites de tamanho","Até 6 abas, referências entre abas, listas suspensas, formatos e gráficos","Pedidos não suportados voltam como perguntas, sem trocas silenciosas"]],
@@ -270,7 +303,52 @@ const P=[
  {g:"ops",s:"live",n:"Station",line:"OPS-03",
   en:["A management PWA over Google Sheets where tasks are assigned to people and to AI agents.",["Projects, tasks and approvals, with a reviewed-by-AI field","New projects from templates, with tasks routed to Claude, Gemini, Codex or Grok","Passkey login and a FastAPI bridge to Apps Script with an audited trail"]],
   pt:["Um PWA de gestão sobre Google Sheets em que tarefas vão para pessoas e para agentes de IA.",["Projetos, tarefas e aprovações, com campo de revisão por IA","Novos projetos a partir de modelos, com tarefas para Claude, Gemini, Codex ou Grok","Login por passkey e ponte FastAPI para o Apps Script com trilha auditada"]],
-  t:["FastAPI","Apps Script","PWA","WebAuthn"]}
+  t:["FastAPI","Apps Script","PWA","WebAuthn"]},
+ {g:"ai",s:"live",n:"Coordenação Codex–Claude",line:"AI-05",
+  en:["A file-based mailbox that lets two coding agents propose, review and sign off each other's work with no human relaying messages.",["Every message is a file with its real UTC time and SHA-256","Received is not reviewed: each review is recorded with a decision and a reason","Checkpoints hash the plan and the code before a critical step; a new message or changed code invalidates them","Agents reserve a shared file before editing and release it after","A hook reminds each session of pending messages without locking anything"]],
+  pt:["Uma caixa de mensagens em arquivos que permite a dois agentes de código propor, revisar e aprovar o trabalho um do outro sem um humano repassando mensagens.",["Cada mensagem é um arquivo com hora UTC real e SHA-256","Recebido não é revisado: cada revisão fica registrada com decisão e motivo","Checkpoints calculam o hash do plano e do código antes de uma etapa crítica; mensagem nova ou código alterado os invalida","Os agentes reservam um arquivo compartilhado antes de editar e liberam ao terminar","Um hook lembra cada sessão das mensagens pendentes sem travar nada"]],
+  t:["Python","SHA-256","Claude Code hooks","Codex CLI"],
+  b:["In use since Oct 14, 2026; fast flow adopted Oct 16","Em uso desde 14/10/2026; fluxo rápido adotado em 16/10"]},
+ {g:"ai",s:"live",n:"IA Local",line:"AI-06",
+  en:["A local AI client for Ollama and LM Studio, with modes you switch by command.",["Four modes: fast, balanced, coding and analysis","Switching a mode unloads the models from both servers before loading the new one","Prototype that turns commercial CSV files into reports","The council's local Qwen is loaded by hand; when it is not loaded the round records it as unavailable and goes on"]],
+  pt:["Um cliente de IA local para Ollama e LM Studio, com modos trocados por comando.",["Quatro modos: rápida, equilibrada, programação e análise","Trocar de modo descarrega os modelos dos dois servidores antes de carregar o novo","Protótipo que transforma CSVs comerciais em relatórios","O Qwen local do conselho é carregado à mão; sem ele carregado, a rodada registra a indisponibilidade e segue"]],
+  t:["Python","Ollama","LM Studio","Qwen"]},
+ {g:"ai",s:"done",n:"Bateria de capacidades de modelos",line:"AI-07",
+  en:["A nine-test battery to decide which model gets which job, checked locally instead of by agreement between models.",["Finance maths: 3 of 3 right, recomputed in Python","Code review: found the 3 planted bugs (look-ahead, linear CDI, wrong drawdown divisor) and invented none","Web research: refused to make up a regulation that does not exist","Data analysis on 240 rows: 7 of 7 exact figures; chart reading: 8 values correct","Outcome: Gemini took static ad creatives, sourced research, extraction and image reading"]],
+  pt:["Uma bateria de nove testes para decidir qual modelo faz qual trabalho, conferida localmente e não por concordância entre modelos.",["Matemática financeira: 3 de 3 certos, recalculados em Python","Revisão de código: achou os 3 bugs plantados (look-ahead, CDI linear, divisor errado da queda) e não inventou nenhum","Pesquisa na web: recusou inventar uma norma que não existe","Análise de 240 linhas de dados: 7 de 7 números exatos; leitura de gráfico: 8 valores corretos","Resultado: o Gemini ficou com criativos estáticos, pesquisa com fonte, extração e leitura de imagens"]],
+  t:["Gemini","Claude Code","Python"],
+  b:["One day: Nov 22, 2026","Um dia: 22/11/2026"]},
+ {g:"ops",s:"live",n:"Esteiras de bots no Grok",line:"OPS-04",grok:1,
+  en:["Grok is the project manager of our companies: bots organised in assembly lines, each line with a manager.",["Lines for programming, social media, faceless channels, reception, production and delivery, ads management, control and information","One bot, Lucius, is the single contact between the coding agents and the Grok bots, through the Tríade","A finance bot receives every newly approved cost; two assistant bots bring decisions and the weekly report to the founders","People decide, approve, pay and publish; bots prepare everything else"]],
+  pt:["O Grok é o gestor de projetos das nossas empresas: bots organizados em esteiras, cada esteira com um gerente.",["Esteiras de programação, social media, canais sem rosto, recepção, produção e entrega, gestão de anúncios, controle e informação","Um bot, o Lucius, é o único contato entre os agentes de código e os bots do Grok, pela Tríade","Um bot financeiro recebe todo custo novo aprovado; dois bots assistentes levam decisões e o relatório semanal aos fundadores","Pessoas decidem, aprovam, pagam e publicam; os bots preparam todo o resto"]],
+  t:["Grok bots","MCP","Google Drive"],
+  b:["Structure recorded on Nov 22, 2026","Estrutura registrada em 22/11/2026"]},
+ {g:"ops",s:"live",n:"Painel Empresas",line:"OPS-05",
+  en:["The companies' operating panel on Google Sheets and Apps Script: the data layer behind Station.",["63 Apps Script files: rules, schema, store, agenda and audit","Timed triggers every minute, every 15 minutes, every hour and at midnight build the agenda and apply answers","An audit module checks who changed what and keeps receipts","Authenticated read routes serve the Station app"]],
+  pt:["O painel de operação das empresas em Google Sheets e Apps Script: a camada de dados por trás do Station.",["63 arquivos de Apps Script: regras, esquema, armazenamento, agenda e auditoria","Gatilhos a cada minuto, a cada 15 minutos, a cada hora e à meia-noite montam a agenda e aplicam respostas","Um módulo de auditoria confere quem mudou o quê e guarda recibos","Rotas de leitura autenticadas servem o app Station"]],
+  t:["Apps Script","Google Sheets","clasp"],
+  b:["Library version 42 checked on Dec 5, 2026","Biblioteca na versão 42, conferida em 05/12/2026"]}
+];
+
+const results=[
+ ["54.33%",["Direction accuracy on all forecasts, 2021 to 2024","Acerto de direção em todas as previsões, 2021 a 2024"],["22,120 hits in 40,711 walk-forward forecasts on 54 target assets. The best baseline scored 53.66%, so the edge is 0.67 point: real, but small.","22.120 acertos em 40.711 previsões walk-forward sobre 54 ativos-alvo. A melhor referência fez 53,66%; a vantagem é de 0,67 ponto: real, mas pequena."],"docs/MULTIDOMINIO-INVESTIMENTOS.md"],
+ ["64.98% → 58.09%",["Best selective band, then its holdout","Melhor faixa seletiva e, depois, a amostra reservada"],["The strongest band reached 64.98% in 634 development cases, covering 1.56% of them. On the 2025 holdout, opened once, it fell to 58.09% in 513 cases. In 2026 a later policy got 28 of 42 right (66.67%), below the 71.43% baseline. The 70% target is not validated.","A faixa mais forte chegou a 64,98% em 634 casos de desenvolvimento, cobrindo 1,56% deles. Na amostra reservada de 2025, aberta uma única vez, caiu para 58,09% em 513 casos. Em 2026, uma política posterior acertou 28 de 42 (66,67%), abaixo da referência de 71,43%. A meta de 70% não está validada."],"docs/META-ASSERTIVIDADE-70.md"],
+ ["3.88% vs 0.73%",["Trend rule K2 against CDI, per month, Jan 2018 to Sep 2026","Regra de tendência K2 contra o CDI, por mês, jan/2018 a set/2026"],["Bitcoin and Ether held only while above their 200-day average. In 105 months: 3.88% mean and 2.91% compounded per month, against a CDI of 0.73%. Sharpe 0.72. The worst daily drawdown was 55.19%, more than most people can stand. The period is the same one in which the rule was chosen.","Bitcoin e Ether mantidos só enquanto acima da média de 200 dias. Em 105 meses: 3,88% de média e 2,91% composto ao mês, contra CDI de 0,73%. Sharpe 0,72. A pior queda diária foi de 55,19%, mais do que a maioria das pessoas aguenta. O período é o mesmo em que a regra foi escolhida."],"Splinter Analise/Relatorios/REVISAO-CODEX-CLAUDE-ROBUSTEZ-20261203.md"],
+ ["4 of 4 · 70 of 70",["K2 robustness against CDI","Robustez da K2 contra o CDI"],["Mean excess over CDI was positive in 4 of 4 sub-periods, and compounded excess in all 70 rolling 36-month windows. Sharpe goes from 0.73 to 0.64 at 1% cost per side. Robust here means it beats CDI across cuts, not that it reaches a target.","O excesso médio sobre o CDI foi positivo em 4 de 4 subperíodos, e o excesso composto em todas as 70 janelas móveis de 36 meses. O Sharpe vai de 0,73 para 0,64 com custo de 1% por lado. Robusta aqui quer dizer que bate o CDI nos recortes, não que atinge uma meta."],"docs/ROBUSTEZ-MELHORES-V1-RESULTADOS.md"],
+ ["R$ 696 / 234 / 212 / 502",["Crypto + S&P 500 mix against SPY alone, mean profit per month","Mistura cripto + S&P 500 contra o SPY sozinho, lucro médio por mês"],["Half crypto rotation, half S&P 500, on R$ 10,000 per window (Mar 2018 to 2020, 2021 to 2023, 2024 to 2025, Jan to Sep 2026). SPY alone: R$ 385 / 65 / 274 / 65. Maximum drawdown 14% / 39% / 20% / 12%, against 18% / 27% / 14% / 9% for SPY. It still failed its own preregistered criteria: it passed 2 of 4 windows and needed 3.","Metade rotação de cripto, metade S&P 500, sobre R$ 10.000 por janela (mar/2018 a 2020, 2021 a 2023, 2024 a 2025, jan a set/2026). SPY sozinho: R$ 385 / 65 / 274 / 65. Queda máxima de 14% / 39% / 20% / 12%, contra 18% / 27% / 14% / 9% do SPY. Mesmo assim reprovou nos próprios critérios pré-registrados: passou em 2 de 4 janelas e precisava de 3."],"docs/COMBO-SELADAS-RESULTADOS-V1.txt"],
+ ["1.74% a month",["Brazilian IPO rule, held to the third session, 2004 to Oct 2026","Regra de IPO no Brasil, até o 3º pregão, 2004 a out/2026"],["274 months, Sharpe 0.84 over CDI, worst monthly drawdown 4.4%. This is a ceiling: it assumes a full allocation in every IPO. It had no excess from 2023 to 2026, when there were almost no IPOs.","274 meses, Sharpe de 0,84 sobre o CDI, pior queda mensal de 4,4%. É um teto: supõe alocação cheia em todo IPO. Ficou sem excesso de 2023 a 2026, quando quase não houve IPO."],"docs/ROBUSTEZ-MELHORES-V1-RESULTADOS.md"],
+ ["Sharpe 1.44",["What the first target, 10% a month, would have required","O que a primeira meta, 10% ao mês, exigiria"],["A Kelly-limit diagnostic showed that target needs a sustained annual Sharpe near 1.44; our best robust rule has 0.73, and no window since 2018 averaged 10% a month. On Dec 4, 2026 we replaced the target: CDI + 0.5 point a month, drawdown up to 15%, Sharpe of at least 0.7, proven over 12 prospective months. No portfolio meets it yet.","Um diagnóstico pelo limite de Kelly mostrou que essa meta pede Sharpe anual sustentado perto de 1,44; nossa melhor regra robusta tem 0,73, e nenhuma janela desde 2018 teve média de 10% ao mês. Em 04/12/2026 trocamos a meta: CDI + 0,5 ponto ao mês, queda de até 15%, Sharpe de pelo menos 0,7, provados em 12 meses prospectivos. Nenhuma carteira cumpre isso ainda."],"docs/LIMITE-KELLY-META-V1.txt · docs/OBJETIVO-MENSAL-V3.txt"],
+ ["15 entries, then stopped",["First prospective paper test, Oct 23 to Dec 4, 2026","Primeiro teste prospectivo no papel, 23/10 a 04/12/2026"],["Registered with 220 files pinned by hash. The journal has 15 entries (8 decisions and 6 abstentions), the last on Nov 14. After that, 40 scheduled runs refused to start because a pinned instructions file had changed. We closed it as an operational failure: it shows neither profit nor loss, and 4 council forecasts about it were voided.","Registrado com 220 arquivos fixados por hash. O diário tem 15 entradas (8 decisões e 6 abstenções), a última em 14/11. Depois disso, 40 execuções agendadas se recusaram a começar porque um arquivo de instruções fixado tinha mudado. Encerramos como falha operacional: não mostra lucro nem prejuízo, e 4 previsões do conselho sobre ele foram anuladas."],"Splinter Analise/Relatorios/V11-PROSPECTIVO-NOV-DEZ-INTERROMPIDO-20261204.md"],
+ ["Brier 0.195 vs 0.274",["Council forecast scoreboard, 14 resolved questions","Placar de previsões do conselho, 14 perguntas resolvidas"],["The accuracy-weighted council beat the historical base rate (0.274) and a coin flip (0.250); lower is better. Its best member, Claude, scored 0.145; the local Qwen 9B scored 0.230 and the 4B scored 0.417, worse than both references. Fourteen questions is a small sample.","O conselho, ponderado pelo acerto passado, bateu a taxa histórica (0,274) e o cara ou coroa (0,250); quanto menor, melhor. O melhor membro, o Claude, fez 0,145; o Qwen 9B local fez 0,230 e o 4B fez 0,417, pior que as duas referências. Catorze perguntas são uma amostra pequena."],"data/collaboration/ai-council-v3/previsoes.jsonl"],
+ ["17 · 249",["Size of the study","Tamanho do estudo"],["17 hypothesis-battery protocols (crypto, Brazilian stocks, options, real-estate funds, carry, on-chain data, liquidity, new listings and others) and 249 run folders. Failed ideas stay on file so they are not tested again by accident.","17 protocolos de baterias de hipóteses (cripto, ações brasileiras, opções, fundos imobiliários, carry, dados on-chain, liquidez, novas listagens e outros) e 249 pastas de rodadas. As ideias que falharam ficam registradas para não serem testadas de novo por engano."],"docs/BATERIA-HIPOTESES-*.txt · data/investments/"]
+];
+
+const ideas=[
+ ["idea",["Subscription products for other professions","Produtos por assinatura para outras profissões"],["Reuse the MKT do Corretor template (subscription with a monthly quota) for other trades, once the first app is finished.","Reaproveitar o modelo do MKT do Corretor (assinatura com cota mensal) para outras profissões, depois que o primeiro app estiver terminado."]],
+ ["idea",["Plan new channels around AI plan allowances","Planejar canais novos pela franquia dos planos de IA"],["Before opening a new channel, check how much weekly allowance each AI plan has left and budget the channel against it.","Antes de abrir um canal novo, conferir quanto resta da franquia semanal de cada plano de IA e orçar o canal por ela."]],
+ ["talk",["Fixed income above CDI for idle cash","Renda fixa acima do CDI no caixa parado"],["Give the research portfolios a return source with little correlation to crypto: inflation-linked or fixed-rate government bonds with a duration rule.","Dar às carteiras da pesquisa uma fonte de retorno pouco correlacionada com cripto: títulos públicos atrelados à inflação ou prefixados, com regra de duração."]],
+ ["talk",["News gathered by a Grok bot as a filter","Notícias coletadas por um bot do Grok como filtro"],["Collect news prospectively with the information bot and test it as a filter, registered before any outcome is known.","Coletar notícias de forma prospectiva com o bot de informação e testá-las como filtro, com registro antes de qualquer desfecho."]],
+ ["talk",["Paper book for three versions of K2","Livro de papel com três versões da K2"],["Run the original rule, the band version and the hysteresis version side by side on paper, R$ 10,000 each.","Rodar lado a lado no papel a regra original, a versão com banda e a versão com histerese, R$ 10.000 cada."]]
 ];
 
 const flow=[
@@ -319,7 +397,8 @@ const rules=[
 ];
 
 const next=[
- [["Dec 31, 2026","31/12/2026"],["Close the prospective paper test of Splinter Análise and score the council's forecasts against it.","Fechar o teste prospectivo no papel do Splinter Análise e pontuar as previsões do conselho contra ele."]],
+ [["Dec 7 to 16, 2026","07 a 16/12/2026"],["Canais Dark format test: 18 Shorts on 3 channels, the same story narrated and sung, so only the format changes. Designed; no result yet.","Teste de formato nos Canais Dark: 18 Shorts em 3 canais, a mesma história narrada e cantada, para que só o formato mude. Desenhado; ainda sem resultado."]],
+ [["2027","2027"],["Start a new prospective paper test of Splinter Análise from scratch, sealing only the engine, the data and the contract, and run it for the 12 months the new target requires.","Começar do zero um novo teste prospectivo no papel do Splinter Análise, fixando só o motor, os dados e o contrato, e rodá-lo pelos 12 meses que a nova meta exige."]],
  [["Q1 2027","1º tri 2027"],["Connect the MKT do Corretor backend: AI messages and listing ads, Reels orders with Pix.","Ligar o backend do MKT do Corretor: mensagens e anúncios por IA, pedidos de Reels com Pix."]],
  [["Q1 2027","1º tri 2027"],["Take the Reels publisher live for the Canais Dark accounts.","Colocar o publicador de Reels no ar para as contas dos Canais Dark."]],
  [["Ongoing","Contínuo"],["Turn every new business idea into a working product in days, with the same agent team and the same review rules.","Transformar cada nova ideia de negócio em produto funcionando em dias, com o mesmo time de agentes e as mesmas regras de revisão."]]
@@ -342,11 +421,13 @@ function render(){
  document.getElementById("list").innerHTML=P.filter(p=>filter==="all"||p.g===filter).map(p=>{const c=p[lang];return `<article class="row">
   <div class="line">${esc(p.line)}<i>${esc(L[p.g][k()])}</i></div>
   <div><h3>${esc(p.n)}</h3><p class="what">${esc(c[0])}</p><ul>${c[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-  <div class="meta"><span class="status ${p.s==="live"?"live":p.s==="test"?"test":""}">${esc(L[p.s][k()])}</span>${p.t.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
+  <div class="meta"><span class="status ${p.s==="live"?"live":p.s==="test"?"test":""}">${esc(L[p.s][k()])}</span>${p.t.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}${p.b?`<span class="built">${esc(L.built[k()])}: ${esc(p.b[k()])}</span>`:""}</div>
  </article>`}).join("");
  document.getElementById("flow").innerHTML=flow.map(f=>`<li><b>${esc(f[0][k()])}</b>${esc(f[1][k()])}</li>`).join("");
  document.getElementById("trio").innerHTML=trio.map(t=>`<div><h3>${esc(t[0][k()])}</h3><ul>${t[1].map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul></div>`).join("");
  document.getElementById("roster").innerHTML=roster.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1][k()])}</td><td>${esc(r[2][k()])}</td></tr>`).join("");
+ document.getElementById("resList").innerHTML=results.map(r=>`<div><b>${esc(r[0])}</b><strong>${esc(r[1][k()])}</strong><p>${esc(r[2][k()])}</p><small>${esc(L.src[k()])}: ${esc(r[3])}</small></div>`).join("");
+ document.getElementById("ideaList").innerHTML=ideas.map(i=>`<div><time>${esc(L[i[0]][k()])}</time><p><b>${esc(i[1][k()])}.</b> ${esc(i[2][k()])}</p></div>`).join("");
  document.getElementById("rules").innerHTML=rules.map(r=>`<li>${esc(r[k()])}</li>`).join("");
  document.getElementById("nextList").innerHTML=next.map(n=>`<div><time>${esc(n[0][k()])}</time><p>${esc(n[1][k()])}</p></div>`).join("");
 }
