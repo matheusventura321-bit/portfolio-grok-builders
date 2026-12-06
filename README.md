@@ -123,7 +123,7 @@ This is our own system for making several AIs think, decide and build together. 
 **Publicador de Reels** (testing). Automatic Instagram Reels publishing from a Google Sheets queue through the official Graph API.
 - A state machine per post with retries and recovery.
 
-**Krona Advisor** (building). Website and programmatic motion videos for our consulting brand.
+**Krona** (building). Website and programmatic motion videos for our consulting brand.
 - The HTML animation is rendered frame by frame, with music synthesised in code.
 
 ### Internal tools
