@@ -120,10 +120,10 @@ h2{font-size:clamp(26px,3.4vw,36px)}
 .duo figcaption b,.bars figcaption b{display:block;color:var(--ink);font-family:Archivo;font-stretch:112%;font-weight:800;font-size:17px}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:36px}
 .bars{margin:0;border-top:1px solid var(--line);padding-top:16px}
-.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 56px;gap:10px;align-items:center;font-size:14px;margin:7px 0}
-.bar i{display:block;height:14px;background:var(--grey)}
-.bar.hl i{background:var(--red)}
-.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.brow{display:grid;grid-template-columns:minmax(90px,150px) 1fr 56px;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.brow i{display:block;height:14px;background:var(--grey)}
+.brow.hl i{background:var(--red)}
+.brow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .bars small{display:block;color:var(--grey);font-size:13px;margin-top:8px;overflow-wrap:anywhere}
 .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
 .res div{border-top:1px solid var(--line);padding:16px 0}
@@ -235,15 +235,15 @@ footer p{margin:0 0 6px}
   </div>
   <div class="charts">
     <figure class="bars"><figcaption><b data-i="c1t">Forecast scoreboard (Brier score, lower is better)</b></figcaption>
-      <div class="bar hl"><span data-i="c1a">Council</span><i style="width:46.8%"></i><span>0.195</span></div>
-      <div class="bar"><span data-i="c1b">Base rate</span><i style="width:65.7%"></i><span>0.274</span></div>
-      <div class="bar"><span data-i="c1c">Best member</span><i style="width:34.8%"></i><span>0.145</span></div>
-      <div class="bar"><span data-i="c1d">Local 9B model</span><i style="width:55.2%"></i><span>0.230</span></div>
-      <div class="bar"><span data-i="c1e">Local 4B model</span><i style="width:100%"></i><span>0.417</span></div>
+      <div class="brow hl"><span data-i="c1a">Council</span><i style="width:46.8%"></i><span>0.195</span></div>
+      <div class="brow"><span data-i="c1b">Base rate</span><i style="width:65.7%"></i><span>0.274</span></div>
+      <div class="brow"><span data-i="c1c">Best member</span><i style="width:34.8%"></i><span>0.145</span></div>
+      <div class="brow"><span data-i="c1d">Local 9B model</span><i style="width:55.2%"></i><span>0.230</span></div>
+      <div class="brow"><span data-i="c1e">Local 4B model</span><i style="width:100%"></i><span>0.417</span></div>
       <small data-i="c1n">14 resolved questions; small sample, preliminary. Source: data/collaboration/ai-council-v3/previsoes.jsonl</small></figure>
     <figure class="bars"><figcaption><b data-i="c2t">Direction accuracy across 54 assets</b></figcaption>
-      <div class="bar hl"><span data-i="c2a">Model</span><i style="width:54.33%"></i><span>54.33%</span></div>
-      <div class="bar"><span data-i="c2b">Baseline</span><i style="width:53.66%"></i><span>53.66%</span></div>
+      <div class="brow hl"><span data-i="c2a">Model</span><i style="width:54.33%"></i><span>54.33%</span></div>
+      <div class="brow"><span data-i="c2b">Baseline</span><i style="width:53.66%"></i><span>53.66%</span></div>
       <small data-i="c2n">22,120 of 40,711 calls right. A small edge, shown as it is. Source: docs/MULTIDOMINIO-INVESTIMENTOS.md</small></figure>
   </div>
 </div></section>
