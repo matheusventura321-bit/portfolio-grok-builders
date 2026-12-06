@@ -68,7 +68,7 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 | Production, test and delivery | one per business | Produces what the customer bought, tests it and delivers it. |
 | Ads management | Estratégia, Criativos, Montagem, Liberação, Monitor | Strategy, creatives, campaign assembly, release and daily monitoring. |
 | Control | Gerente, Didi, Claire | Didi is finance: every newly approved cost goes to her. Coding agents never edit the finance sheet. |
-| Information | Boto, Juno, Oto | Gather and check information. They can ask our AI council questions through an MCP connector. |
+| Information | Boto, Juno, Oto | Gather and check information. Boto can ask our AI council questions through an MCP connector. |
 
 **What goes to whom**
 
@@ -115,7 +115,7 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 
 **Splinter Remote** (in use). An iPhone PWA that runs our own PC, the AI council and our AI subscriptions from anywhere.
 - Passkey (Face ID) login, live hardware readings, remote desktop and file editing.
-- About 565 automated tests.
+- About 630 automated tests.
 - Built in two weeks: version 0.1.0 on Nov 22, version 0.9.17 on Dec 5, 2026 (changelog).
 
 **Assistente de Planilhas** (building). You describe a spreadsheet in Portuguese and get an Excel file.
@@ -203,7 +203,7 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 | **Sharpe 1.44** needed by the first target | 10% a month needs a sustained annual Sharpe near 1.44; the best robust rule has 0.73. On Dec 4, 2026 the target became CDI + 0.5 point a month, drawdown up to 15%, Sharpe of at least 0.7, over 12 prospective months. No portfolio meets it yet. | `docs/LIMITE-KELLY-META-V1.txt`, `docs/OBJETIVO-MENSAL-V3.txt` |
 | **15 entries, then stopped** first prospective paper test | Registered Oct 23 with 220 files pinned by hash. 8 decisions and 6 abstentions up to Nov 14, then 40 scheduled runs refused to start because a pinned instructions file had changed. Closed Dec 4 as an operational failure: neither profit nor loss shown. | `Splinter Analise/Relatorios/V11-PROSPECTIVO-NOV-DEZ-INTERROMPIDO-20261204.md` |
 | **Brier 0.195 vs 0.274** council forecast scoreboard | 14 resolved questions. The accuracy-weighted council beat the base rate (0.274) and a coin flip (0.250). Best member 0.145; one small local model 0.417. Small sample. | `data/collaboration/ai-council-v3/previsoes.jsonl` |
-| **17 · 249** size of the study | 17 hypothesis-battery protocols and 249 run folders. Failed ideas stay on file. | `docs/BATERIA-HIPOTESES-*.txt`, `data/investments/` |
+| **17 · 246** size of the study | 17 hypothesis-battery protocols and 246 run folders. Failed ideas stay on file. | `docs/BATERIA-HIPOTESES-*.txt`, `data/investments/` |
 
 ## Ideas
 
