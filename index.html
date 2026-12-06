@@ -123,6 +123,7 @@ footer p{margin:0 0 6px}
     <nav class="nav" aria-label="Sections">
       <a href="#ai" data-i="nGrok">How we use AI</a>
       <a href="#council" data-i="nCouncil">AI council</a>
+      <a href="#bots" data-i="nBots">Grok bots</a>
       <a href="#projects" data-i="nProj">Projects</a>
       <a href="#results" data-i="nResu">Results</a>
       <a href="#research" data-i="nRes">Method</a>
@@ -180,6 +181,13 @@ footer p{margin:0 0 6px}
   <div class="roster"><table class="stack"><thead><tr><th data-i="kM">Member</th><th data-i="kR">How it connects</th><th data-i="kJ">Role</th></tr></thead><tbody id="roster"></tbody></table></div>
 </div></section>
 
+<section class="band sec" id="bots"><div class="wrap">
+  <div class="sechead"><h2 data-i="bTitle">Our Grok bots and how we split the work</h2><p data-i="bSub">Grok is the project manager of our companies. Its bots are organised in assembly lines; each line has a manager bot that owns the deliveries.</p></div>
+  <div class="roster"><table class="stack"><thead><tr><th data-i="bL">Line</th><th data-i="bB">Bots</th><th data-i="bW">What the line does</th></tr></thead><tbody id="botLines"></tbody></table></div>
+  <div class="roster"><table class="stack"><thead><tr><th data-i="bK">Kind of task</th><th data-i="bG">Goes to</th><th data-i="bH">How</th></tr></thead><tbody id="botRoute"></tbody></table></div>
+  <div class="trio" id="botRules" style="margin-top:28px"></div>
+</div></section>
+
 <section class="band sec" id="projects"><div class="wrap">
   <div class="sechead"><h2 data-i="pTitle">Projects</h2><p data-i="pSub">Source code is private; we are happy to walk the Grok team through any repository.</p></div>
   <div class="filters" id="filters" role="group" aria-label="Filter"></div>
@@ -217,7 +225,7 @@ footer p{margin:0 0 6px}
 {
 const T={
  en:{},
- pt:{nGrok:"Como usamos IA",nProj:"Projetos",nResu:"Resultados",nRes:"Método",nIdeas:"Ideias",nNext:"Próximos passos",nCouncil:"Conselho de IAs",kTitle:"O conselho de IAs e a Tríade, em detalhe",kSub:"Nosso próprio sistema para fazer várias IAs pensarem, decidirem e construírem juntas. Cerca de 400 testes automáticos cobrem esse sistema.",kM:"Membro",kR:"Como se conecta",kJ:"Papel",
+ pt:{nGrok:"Como usamos IA",nProj:"Projetos",nResu:"Resultados",nRes:"Método",nIdeas:"Ideias",nNext:"Próximos passos",nCouncil:"Conselho de IAs",nBots:"Bots do Grok",bTitle:"Nossos bots do Grok e como dividimos o trabalho",bSub:"O Grok é o gestor de projetos das nossas empresas. Os bots são organizados em esteiras; cada esteira tem um bot gerente, dono das entregas.",bL:"Esteira",bB:"Bots",bW:"O que a esteira faz",bK:"Tipo de tarefa",bG:"Vai para",bH:"Como",kTitle:"O conselho de IAs e a Tríade, em detalhe",kSub:"Nosso próprio sistema para fazer várias IAs pensarem, decidirem e construírem juntas. Cerca de 400 testes automáticos cobrem esse sistema.",kM:"Membro",kR:"Como se conecta",kJ:"Papel",
   h1:"Um pequeno estúdio brasileiro que constrói produtos e pesquisas reais com IA",
   lede:"Tocamos vários negócios ao mesmo tempo: sites expressos, um CRM para corretores de imóveis, canais de vídeo sem rosto, uma marca de consultoria e um estudo de mercado de longo prazo. Tudo isso foi construído com IA: agentes de código escrevem e revisam, um conselho de modelos debate e faz previsões, e a IA roda dentro dos próprios produtos. Aqui está o que já construímos, e como.",
   mModels:"Modelos",mGrok:"API, Build CLI, bot, Imagine",mClaude:"agentes Claude Code",mCodex:"agente raiz, revisões",mGemini:"membro do conselho",mQwen:"Ollama, offline",
@@ -238,7 +246,7 @@ const L={all:["All","Todos"],ai:["AI systems","Sistemas de IA"],biz:["Products",
  live:["In use","Em uso"],test:["Testing","Em teste"],build:["Building","Em construção"],research:["Research running","Pesquisa em andamento"],done:["Completed","Concluído"],
  built:["Built","Construção"],src:["Source","Fonte"],idea:["Idea","Ideia"],talk:["In discussion","Em discussão"]};
 
-const figs=[["2,700+",["automated tests across the studio","testes automáticos no estúdio"]],["5",["models in the council","modelos no conselho"]],["17",["projects and studies","projetos e estudos"]],["5",["AI coding agents on our repos","agentes de IA programando nos repositórios"]]];
+const figs=[["2,700+",["automated tests across the studio","testes automáticos no estúdio"]],["5",["models in the council","modelos no conselho"]],["19",["projects and studies","projetos e estudos"]],["5",["AI coding agents on our repos","agentes de IA programando nos repositórios"]]];
 
 const grok=[
  [["AI coding agents build everything","Agentes de IA constroem tudo"],["Claude Code, Codex, Cursor and Grok Build write, test and review the code of every product here, each on its own branch, under contracts set by a root agent.","Claude Code, Codex, Cursor e Grok Build escrevem, testam e revisam o código de todos os produtos daqui, cada um na sua branch, sob contratos definidos por um agente raiz."]],
@@ -250,8 +258,8 @@ const grok=[
 
 const P=[
  {g:"ai",s:"live",n:"Splinter Conselho + Tríade",line:"AI-01",grok:1,
-  en:["A multi-model council and an agent-to-agent delivery layer.",["Rooms where Grok, Claude, Codex, Gemini and a local Qwen answer the same question","Proposal, vote, runoff, joint draft and consensus with a quorum of 3","Forecasts scored with Brier and log scores; the council's blend weights each member by past accuracy","Tríade: addressed, persistent hand-offs between Codex, Claude and Grok, with a cap against bot ping-pong","Live web check pulls public sources before answering current-events questions"]],
-  pt:["Um conselho de vários modelos e uma camada de entrega entre agentes.",["Salas onde Grok, Claude, Codex, Gemini e um Qwen local respondem à mesma pergunta","Proposta, voto, segundo turno, rascunho conjunto e consenso com quórum de 3","Previsões pontuadas com Brier e log score; a média do conselho pesa cada membro pelo acerto passado","Tríade: entregas endereçadas e persistentes entre Codex, Claude e Grok, com limite contra pingue-pongue de bots","Checagem na web busca fontes públicas antes de responder sobre fatos atuais"]],
+  en:["A multi-model council and an agent-to-agent delivery layer.",["Rooms where Grok, Claude, Codex, Gemini and a local Qwen answer the same question","Proposal, vote, runoff, joint draft and consensus with a quorum of 3","Forecasts scored with Brier and log scores; the council's blend weights each member by past accuracy","Tríade: addressed, persistent hand-offs between Codex, Claude and Grok, with a cap against bot ping-pong","Live web check pulls public sources before answering current-events questions","A desktop chat window, a read-only progress panel and a watchdog that restarts the bridge after a reboot"]],
+  pt:["Um conselho de vários modelos e uma camada de entrega entre agentes.",["Salas onde Grok, Claude, Codex, Gemini e um Qwen local respondem à mesma pergunta","Proposta, voto, segundo turno, rascunho conjunto e consenso com quórum de 3","Previsões pontuadas com Brier e log score; a média do conselho pesa cada membro pelo acerto passado","Tríade: entregas endereçadas e persistentes entre Codex, Claude e Grok, com limite contra pingue-pongue de bots","Checagem na web busca fontes públicas antes de responder sobre fatos atuais","Uma janela de conversa no desktop, um painel de progresso só de leitura e um vigia que religa a ponte depois de reiniciar o PC"]],
   t:["Python","xAI API","Grok Build","MCP","Claude Code","Codex CLI","Gemini API","Ollama","~400 tests"],
   b:["Forecast scoreboard Oct 22, shared room Oct 25, Tríade Nov 21, 2026 (dated design docs)","Placar de previsões em 22/10, sala compartilhada em 25/10, Tríade em 21/11/2026 (documentos datados)"]},
  {g:"ai",s:"research",n:"Splinter Análise",line:"AI-02",grok:1,
@@ -260,8 +268,8 @@ const P=[
   t:["Python","scikit-learn","SEC EDGAR","CoinMetrics","~1,760 tests"],
   b:["Protocols and reports dated Oct 15 to Dec 4, 2026","Protocolos e relatórios datados de 15/10 a 04/12/2026"]},
  {g:"biz",s:"test",n:"Site Urgente",line:"BIZ-01",
-  en:["Express websites for small businesses: a fixed package, live in 48 business hours.",["Order, domain check (.com / .com.br), Pix payment and a structured briefing in one flow","AI-generated site preview from the briefing, run as a job queue on a cron, with customer revisions","Delivery clock that tracks the 48-hour promise and pauses while waiting on the customer","Production panel for approving previews and publishing"]],
-  pt:["Sites expressos para pequenos negócios: pacote fechado, no ar em 48 horas úteis.",["Pedido, consulta de domínio (.com / .com.br), pagamento por Pix e briefing estruturado num fluxo só","Prévia do site gerada por IA a partir do briefing, numa fila de jobs com cron, com revisões do cliente","Relógio de entrega que acompanha a promessa de 48 horas e pausa enquanto espera o cliente","Painel de produção para aprovar prévias e publicar"]],
+  en:["Express websites for small businesses: a fixed package, live in 48 business hours.",["Order, domain check (.com / .com.br), Pix payment and a structured briefing in one flow","AI-generated site preview from the briefing, run as a job queue on a cron, with customer revisions","Delivery clock that tracks the 48-hour promise and pauses while waiting on the customer","Production panel for approving previews and publishing","Ad creatives generated by script as previews for approval"]],
+  pt:["Sites expressos para pequenos negócios: pacote fechado, no ar em 48 horas úteis.",["Pedido, consulta de domínio (.com / .com.br), pagamento por Pix e briefing estruturado num fluxo só","Prévia do site gerada por IA a partir do briefing, numa fila de jobs com cron, com revisões do cliente","Relógio de entrega que acompanha a promessa de 48 horas e pausa enquanto espera o cliente","Painel de produção para aprovar prévias e publicar","Criativos de anúncio gerados por script, como prévias para aprovação"]],
   t:["Cloudflare Workers","D1","Cron","Pix (Asaas)","LLM previews","Vitest"],
   b:["Version 0.3.0: commits from Nov 26 to Nov 29, 2026","Versão 0.3.0: commits de 26/11 a 29/11/2026"]},
  {g:"biz",s:"test",n:"App Urgente + MKT do Corretor",line:"BIZ-02",
@@ -327,7 +335,16 @@ const P=[
   en:["The companies' operating panel on Google Sheets and Apps Script: the data layer behind Station.",["63 Apps Script files: rules, schema, store, agenda and audit","Timed triggers every minute, every 15 minutes, every hour and at midnight build the agenda and apply answers","An audit module checks who changed what and keeps receipts","Authenticated read routes serve the Station app"]],
   pt:["O painel de operação das empresas em Google Sheets e Apps Script: a camada de dados por trás do Station.",["63 arquivos de Apps Script: regras, esquema, armazenamento, agenda e auditoria","Gatilhos a cada minuto, a cada 15 minutos, a cada hora e à meia-noite montam a agenda e aplicam respostas","Um módulo de auditoria confere quem mudou o quê e guarda recibos","Rotas de leitura autenticadas servem o app Station"]],
   t:["Apps Script","Google Sheets","clasp"],
-  b:["Library version 42 checked on Dec 5, 2026","Biblioteca na versão 42, conferida em 05/12/2026"]}
+  b:["Library version 42 checked on Dec 5, 2026","Biblioteca na versão 42, conferida em 05/12/2026"]},
+ {g:"biz",s:"test",n:"Linha de compra, produção e entrega",line:"BIZ-03",
+  en:["A local rehearsal of the whole order path for Site Urgente and App Urgente, from briefing to delivery.",["Briefing and Pix or card choice; a simulated payment webhook confirms the order, and repeated events never duplicate it","Generators build the customer's one-page site or personalised PWA from the briefing and pack it as a ZIP","Previews stay locked to the customer until internal approval; one included adjustment creates a new version","Business-day calendar in São Paulo time: 2 business days for a site, 7 for an app; reminders only between 8 a.m. and 8 p.m.","Everything external runs as a dry run: no real charge, message or deploy"]],
+  pt:["Um ensaio local de todo o caminho do pedido do Site Urgente e do App Urgente, do briefing à entrega.",["Briefing e escolha de Pix ou cartão; um webhook de pagamento simulado confirma o pedido, e eventos repetidos nunca o duplicam","Geradores montam o site de uma página ou o PWA personalizado do cliente a partir do briefing e empacotam em ZIP","As prévias ficam bloqueadas para o cliente até a aprovação interna; um ajuste incluso cria uma versão nova","Calendário de dias úteis no horário de São Paulo: 2 dias úteis para site, 7 para app; lembretes só entre 8h e 20h","Tudo o que é externo roda em simulação: nenhuma cobrança, mensagem ou publicação real"]],
+  t:["Node.js","node:test","Wrangler","D1"],
+  b:["Delivered on Nov 26, 2026","Entregue em 26/11/2026"]},
+ {g:"media",s:"test",n:"Reels de imóvel a partir de fotos",line:"MED-04",
+  en:["An experiment: from the listing's real photos to a vertical 1080×1920 Reel in one command.",["Order model: the customer's photos go in, the finished video comes out","A 3D camera move from a single photo, using a local depth model for parallax","A library of original soundtracks, with no third-party rights","Outcome so far: the animated-photo look was not approved, so this is not in production"]],
+  pt:["Um experimento: das fotos reais do anúncio a um Reel vertical de 1080×1920 em um comando.",["Modelo de pedido: entram as fotos do cliente, sai o vídeo pronto","Movimento de câmera 3D a partir de uma única foto, com um modelo local de profundidade para a paralaxe","Uma biblioteca de trilhas originais, sem direitos de terceiros","Resultado até aqui: o visual de foto animada não foi aprovado, então isto não está em produção"]],
+  t:["Python","Depth Anything V2","ffmpeg"]}
 ];
 
 const results=[
@@ -348,9 +365,34 @@ const ideas=[
  ["idea",["Plan new channels around AI plan allowances","Planejar canais novos pela franquia dos planos de IA"],["Before opening a new channel, check how much weekly allowance each AI plan has left and budget the channel against it.","Antes de abrir um canal novo, conferir quanto resta da franquia semanal de cada plano de IA e orçar o canal por ela."]],
  ["talk",["Fixed income above CDI for idle cash","Renda fixa acima do CDI no caixa parado"],["Give the research portfolios a return source with little correlation to crypto: inflation-linked or fixed-rate government bonds with a duration rule.","Dar às carteiras da pesquisa uma fonte de retorno pouco correlacionada com cripto: títulos públicos atrelados à inflação ou prefixados, com regra de duração."]],
  ["talk",["News gathered by a Grok bot as a filter","Notícias coletadas por um bot do Grok como filtro"],["Collect news prospectively with the information bot and test it as a filter, registered before any outcome is known.","Coletar notícias de forma prospectiva com o bot de informação e testá-las como filtro, com registro antes de qualquer desfecho."]],
+ ["talk",["Automatic mode for the bot lines","Modo automático das esteiras de bots"],["Two phases per line: first every piece waits for human approval; later the line runs alone within daily allowance caps and the founders check a weekly sample. Proposed, not applied.","Duas fases por esteira: primeiro toda peça espera aprovação humana; depois a esteira roda sozinha dentro de tetos diários de franquia e os fundadores conferem uma amostra semanal. Proposto, não aplicado."]],
  ["talk",["Paper book for three versions of K2","Livro de papel com três versões da K2"],["Run the original rule, the band version and the hysteresis version side by side on paper, R$ 10,000 each.","Rodar lado a lado no papel a regra original, a versão com banda e a versão com histerese, R$ 10.000 cada."]]
 ];
 
+const botLines=[
+ [["Coordination","Coordenação"],"Lucius · Atlas · Gaia",["Lucius is the single contact of all Grok bots: he receives calls from the coding agents through the Tríade and hands them to the managers. Atlas and Gaia are the founders' assistants: they bring decisions, the agenda and the Monday report.","O Lucius é o único contato de todos os bots do Grok: recebe os chamados dos agentes de código pela Tríade e distribui aos gerentes. Atlas e Gaia são os assistentes dos fundadores: levam decisões, agenda e o relatório de segunda."]],
+ [["Programming","Programação"],"Nuvi · Ela · Bug",["Sites and apps of every brand, with Codex behind them for domain, hosting and payments.","Sites e apps de todas as marcas, com o Codex por trás em domínio, hospedagem e pagamentos."]],
+ [["Social media","Social media"],"Pauta · Copy · Design · Foto · Vídeo · Criação · Aprovação · Publicação · Métricas",["One bot per station, from the editorial plan to the metrics. Claude supplies model pieces and reviews quality.","Um bot por estação, da pauta às métricas. O Claude entrega as peças-modelo e revisa a qualidade."]],
+ [["Faceless channels","Canais Dark"],"Pauta · Roteiro · Estúdio · Revisão · Aprovação · Publicação · Métricas",["Topics, scripts, studio, review and publishing for the YouTube, TikTok and Instagram channels.","Pauta, roteiro, estúdio, revisão e publicação dos canais no YouTube, TikTok e Instagram."]],
+ [["Reception","Recepção"],["one per business","uma por negócio"],["Customer service and sales on WhatsApp. The founders check each payment.","Atendimento e venda pelo WhatsApp. Os fundadores conferem cada pagamento."]],
+ [["Production, test and delivery","Produção, teste e entrega"],["one per business","uma por negócio"],["Produces what the customer bought, tests it and delivers it.","Produz o que o cliente comprou, testa e entrega."]],
+ [["Ads management","Gestão de anúncios"],"Estratégia · Criativos · Montagem · Liberação · Monitor",["Strategy, creatives, campaign assembly, release and daily monitoring. Claude analyses cost per sale.","Estratégia, criativos, montagem de campanha, liberação e monitor diário. O Claude analisa o custo por venda."]],
+ [["Control","Controle"],"Gerente · Didi · Claire",["Didi is finance: every newly approved cost goes to her, and she keeps the financial plan. Coding agents never edit the finance sheet.","A Didi é o financeiro: todo custo novo aprovado vai para ela, que mantém o plano financeiro. Os agentes de código nunca editam a planilha financeira."]],
+ [["Information","Informação"],"Boto · Juno · Oto",["Gather and check information. They can ask our AI council questions through an MCP connector and read the published answer.","Coletam e conferem informação. Podem perguntar ao nosso conselho de IAs por um conector MCP e ler a resposta publicada."]]
+];
+const botRoute=[
+ [["Scripts, copy, captions, presentations, quality review, analysis and plans","Roteiro, texto, copy, legenda, apresentação, revisão de qualidade, análise e plano"],"Claude",["Call in the Tríade: manager → Lucius → Claude","Chamado na Tríade: gerente → Lucius → Claude"]],
+ [["Code, site, app, server, domain, Pix, integration and automation","Código, site, app, servidor, domínio, Pix, integração e automação"],"Codex",["Call in the Tríade","Chamado na Tríade"]],
+ [["Static ad creatives, sourced research, reading screenshots","Criativo estático de anúncio, pesquisa com fonte, leitura de prints"],"Gemini",["Claude reviews","O Claude revisa"]],
+ [["Editorial plan, queue, agenda, deadline follow-up, simple checks, metrics","Pauta, fila, agenda, cobrança de prazo, checagem simples, métricas"],["The line's own bot","O bot da própria esteira"],["The manager does it, no call needed","O gerente faz, sem chamado"]],
+ [["A newly approved cost","Custo novo aprovado"],"Didi",["She records it","Ela lança"]],
+ [["Decision, approval, payment, accounts, publishing","Decisão, aprovação, pagamento, contas, publicação"],["The founders","Os fundadores"],["Atlas and Gaia bring it to them","Atlas e Gaia levam até eles"]]
+];
+const botRules=[
+ [["Rules that keep it cheap","Regras que mantêm o custo baixo"],[["One owner per call; no automatic cross-review.","Um dono por chamado; nenhuma revisão cruzada automática."],["A bot is mentioned only for a real call, because every mention wakes an agent and spends allowance.","Um bot só é mencionado em chamado real, porque cada menção acorda um agente e gasta franquia."],["A piece gets at most 2 revisions. Rejected twice, it stops and goes to Claude.","Uma peça tem no máximo 2 revisões. Reprovada duas vezes, para e vai para o Claude."],["Lucius sends one message per round, with all the calls of the batch.","O Lucius manda uma mensagem por rodada, com todos os chamados do lote."]]],
+ [["What we learned the hard way","O que aprendemos na prática"],[["On Nov 22, 2026 one line looped between script, studio and review with no limit: 14.2% of the Grok allowance went in a day, about 73% of it in that line. The revision cap came from there.","Em 22/11/2026 uma esteira girou sozinha entre roteiro, estúdio e revisão, sem limite: 14,2% da franquia do Grok foi embora num dia, cerca de 73% nessa esteira. O limite de revisões veio daí."],["Bots coordinate, organise and check; most production of material goes to the coding agents, which are more capable.","Os bots coordenam, organizam e checam; a maior parte da produção de material vai para os agentes de código, que são mais capazes."]]],
+ [["What stays with people","O que fica com as pessoas"],[["Publishing, spending, accounts, passwords, prices and refunds are always decided by the founders.","Publicação, gasto, contas, senhas, preço e reembolso são sempre decididos pelos fundadores."],["Any task can be moved to another owner, bot or model, as soon as it stops flowing.","Qualquer tarefa pode trocar de responsável, bot ou modelo, assim que parar de fluir."],["The structure is on record since Nov 22, 2026; the routing table since Nov 25.","A estrutura está registrada desde 22/11/2026; a tabela de encaminhamento, desde 25/11."]]]
+];
 const flow=[
  [["Question","Pergunta"],["one room, same prompt","uma sala, mesma pergunta"]],
  [["Proposals","Propostas"],["each model answers alone","cada modelo responde sozinho"]],
@@ -423,6 +465,10 @@ function render(){
   <div><h3>${esc(p.n)}</h3><p class="what">${esc(c[0])}</p><ul>${c[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
   <div class="meta"><span class="status ${p.s==="live"?"live":p.s==="test"?"test":""}">${esc(L[p.s][k()])}</span>${p.t.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}${p.b?`<span class="built">${esc(L.built[k()])}: ${esc(p.b[k()])}</span>`:""}</div>
  </article>`}).join("");
+ const tx=v=>Array.isArray(v)?v[k()]:v;
+ document.getElementById("botLines").innerHTML=botLines.map(r=>`<tr><td>${esc(tx(r[0]))}</td><td>${esc(tx(r[1]))}</td><td>${esc(tx(r[2]))}</td></tr>`).join("");
+ document.getElementById("botRoute").innerHTML=botRoute.map(r=>`<tr><td>${esc(tx(r[0]))}</td><td>${esc(tx(r[1]))}</td><td>${esc(tx(r[2]))}</td></tr>`).join("");
+ document.getElementById("botRules").innerHTML=botRules.map(t=>`<div><h3>${esc(t[0][k()])}</h3><ul>${t[1].map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul></div>`).join("");
  document.getElementById("flow").innerHTML=flow.map(f=>`<li><b>${esc(f[0][k()])}</b>${esc(f[1][k()])}</li>`).join("");
  document.getElementById("trio").innerHTML=trio.map(t=>`<div><h3>${esc(t[0][k()])}</h3><ul>${t[1].map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul></div>`).join("");
  document.getElementById("roster").innerHTML=roster.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1][k()])}</td><td>${esc(r[2][k()])}</td></tr>`).join("");
