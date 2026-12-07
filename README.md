@@ -196,9 +196,9 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 |---|---|---|
 | **54.33%** direction accuracy, 2021 to 2024 | 22,120 hits in 40,711 walk-forward forecasts on 54 target assets. The best baseline scored 53.66%. | `docs/MULTIDOMINIO-INVESTIMENTOS.md` |
 | **64.98% → 58.09%** best selective band, then its holdout | 634 development cases, then 513 cases on the 2025 holdout. In 2026 a later policy got 28 of 42 (66.67%), below the 71.43% baseline. The 70% target is not validated. | `docs/META-ASSERTIVIDADE-70.md` |
-| **3.88% vs 0.73%** a month, trend rule K2 against CDI | Bitcoin and Ether held only above their 200-day average, 105 months from Jan 2018 to Sep 2026. Compounded 2.91% a month, Sharpe 0.72, worst daily drawdown 55.19%. Same period in which the rule was chosen. | `Splinter Analise/Relatorios/REVISAO-CODEX-CLAUDE-ROBUSTEZ-20261203.md` |
-| **4 of 4 · 70 of 70** K2 robustness | Positive mean excess over CDI in 4 of 4 sub-periods and compounded excess in all 70 rolling 36-month windows. Sharpe 0.73 falls to 0.64 at 1% cost per side. | `docs/ROBUSTEZ-MELHORES-V1-RESULTADOS.md` |
-| **R$ 696 / 234 / 212 / 502** mean profit a month, crypto + S&P 500 mix | On R$ 10,000 per window (Mar 2018 to 2020, 2021 to 2023, 2024 to 2025, Jan to Sep 2026). SPY alone: R$ 385 / 65 / 274 / 65. The mix failed its own preregistered criteria: it passed 2 of 4 windows and needed 3. | `docs/COMBO-SELADAS-RESULTADOS-V1.txt` |
+| **3.88% vs 0.73%** a month, main crypto rule against CDI | A trend-following crypto rule (exact rules private), 105 months from Jan 2018 to Sep 2026. Compounded 2.91% a month, Sharpe 0.72, worst daily drawdown 55.19%. Same period in which the rule was chosen. | `Splinter Analise/Relatorios/REVISAO-CODEX-CLAUDE-ROBUSTEZ-20261203.md` |
+| **4 of 4 · 70 of 70** robustness of the main rule | Positive mean excess over CDI in 4 of 4 sub-periods and compounded excess in all 70 rolling 36-month windows. Sharpe 0.73 falls to 0.64 at 1% cost per side. | `docs/ROBUSTEZ-MELHORES-V1-RESULTADOS.md` |
+| **R$ 696 / 234 / 212 / 502** mean profit a month, diversified mix | On R$ 10,000 per window (Mar 2018 to 2020, 2021 to 2023, 2024 to 2025, Jan to Sep 2026). SPY alone: R$ 385 / 65 / 274 / 65. The mix failed its own preregistered criteria: it passed 2 of 4 windows and needed 3. | `docs/COMBO-SELADAS-RESULTADOS-V1.txt` |
 | **1.74% a month** Brazilian IPO rule, 2004 to Oct 2026 | 274 months, Sharpe 0.84 over CDI. A ceiling: it assumes a full allocation in every IPO. No excess from 2023 to 2026. | `docs/ROBUSTEZ-MELHORES-V1-RESULTADOS.md` |
 | **Sharpe 1.44** needed by the first target | 10% a month needs a sustained annual Sharpe near 1.44; the best robust rule has 0.73. On Dec 4, 2026 the target became CDI + 0.5 point a month, drawdown up to 15%, Sharpe of at least 0.7, over 12 prospective months. No portfolio meets it yet. | `docs/LIMITE-KELLY-META-V1.txt`, `docs/OBJETIVO-MENSAL-V3.txt` |
 | **15 entries, then stopped** first prospective paper test | Registered Oct 23 with 220 files pinned by hash. 8 decisions and 6 abstentions up to Nov 14, then 40 scheduled runs refused to start because a pinned instructions file had changed. Closed Dec 4 as an operational failure: neither profit nor loss shown. | `Splinter Analise/Relatorios/V11-PROSPECTIVO-NOV-DEZ-INTERROMPIDO-20261204.md` |
@@ -211,10 +211,10 @@ Not built yet.
 
 - **Idea:** subscription products for other professions, reusing the MKT do Corretor template once the first app is finished.
 - **Idea:** plan each new channel around how much weekly allowance each AI plan has left.
-- **In discussion:** fixed income above CDI for idle cash in the research portfolios, with a duration rule.
+- **In discussion:** a return source above CDI for idle cash in the research portfolios.
 - **In discussion:** news gathered prospectively by a Grok bot, tested as a filter and registered before any outcome.
 - **In discussion:** an automatic mode for the bot lines: first every piece waits for human approval; later the line runs alone within daily allowance caps and the founders check a weekly sample. Proposed, not applied.
-- **In discussion:** a paper book running three versions of the K2 rule side by side, R$ 10,000 each.
+- **In discussion:** a paper book running three versions of the main rule side by side, R$ 10,000 each.
 
 ## What's next
 
