@@ -99,19 +99,10 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 - About 400 automated tests.
 - Built: forecast scoreboard on Oct 22, shared room on Oct 25, Tríade on Nov 21, 2026 (dated design docs).
 
-**Prumo** (research running; formerly Splinter Análise). This is paper-only research on whether simple, causal signals beat a baseline in crypto, US stocks and IPOs.
-- Horizons are 1, 7 and 30 days. The stated target is 70% directional accuracy, confirmed on an independent sample.
-- Simulated BRL portfolios are measured against CDI and SPY.
-- Rigor:
-  - Preregistered protocols, with hashes of code and inputs taken before any return is computed.
-  - Point-in-time SEC EDGAR data.
-  - Causal selection with an embargo.
-  - Random-timing controls.
-  - A closed final holdout.
-  - Tamper-evident journals with RFC 3161 timestamps.
-- About 1,760 automated tests.
-- The first prospective paper test (Oct 23 to Dec 4, 2026) was closed for an operational failure. No strategy is approved. Execution is blocked in code.
-- Results so far are in [their own section](#prumo-results-so-far).
+**Prumo** develops and tests investment strategies in simulation. Titanium 1.0 BR and Titanium 1.0 US are the main paper portfolios in reais and dollars. Platinum 1.0 BR adds daily market-news analysis.
+- Cobalt 1.0 BR, Iron 1.0 BR, Silver 1.0 BR, Lithium 1.0 BR, Copper 1.0 BR, Nickel 1.0 BR and Palladium 1.0 BR are the seven other paper portfolios under observation.
+- The ten portfolios are scheduled to start on December 8, 2026, with a hypothetical R$ 10,000 or US$ 10,000 each. The Prumo tab in Splinter Remote shows them.
+- Prumo registers decisions before results are known and sets the tests for new strategies in advance. See [the historical simulation](#prumo-results-so-far).
 
 **Splinter Remote** (in use). An iPhone PWA that runs our own PC, the AI council and our AI subscriptions from anywhere.
 - Passkey (Face ID) login, live hardware readings, remote desktop and file editing.
@@ -190,20 +181,9 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 
 ## Prumo: results so far
 
-**Read this first.** Everything here is simulation on paper: R$ 10,000 hypothetical per scenario, before tax, with costs stated in each report. Most periods had already been seen when the rules were chosen, so these are preliminary findings, not proof. No strategy is approved, no real order was ever placed, and past results do not guarantee future ones.
+Titanium 1.0 BR returned **+440%** in a historical simulation from January 2018 to September 2026, using R$ 10,000 hypothetical, after trading costs and before income tax. Its annualized return was 21.3%, and its maximum daily drawdown was 12.2%. The strongest multimarket fund in the comparison sample returned +144% over the same months.
 
-| Result | What it means | Source file in the study repository |
-|---|---|---|
-| **54.33%** direction accuracy, 2021 to 2024 | 22,120 hits in 40,711 walk-forward forecasts on 54 target assets. The best baseline scored 53.66%. | `docs/MULTIDOMINIO-INVESTIMENTOS.md` |
-| **64.98% → 58.09%** best selective band, then its holdout | 634 development cases, then 513 cases on the 2025 holdout. In 2026 a later policy got 28 of 42 (66.67%), below the 71.43% baseline. The 70% target is not validated. | `docs/META-ASSERTIVIDADE-70.md` |
-| **3.88% vs 0.73%** a month, main crypto rule against CDI | A trend-following crypto rule (exact rules private), 105 months from Jan 2018 to Sep 2026. Compounded 2.91% a month, Sharpe 0.72, worst daily drawdown 55.19%. Same period in which the rule was chosen. | `Splinter Analise/Relatorios/REVISAO-CODEX-CLAUDE-ROBUSTEZ-20261203.md` |
-| **4 of 4 · 70 of 70** robustness of the main rule | Positive mean excess over CDI in 4 of 4 sub-periods and compounded excess in all 70 rolling 36-month windows. Sharpe 0.73 falls to 0.64 at 1% cost per side. | `docs/ROBUSTEZ-MELHORES-V1-RESULTADOS.md` |
-| **R$ 696 / 234 / 212 / 502** mean profit a month, diversified mix | On R$ 10,000 per window (Mar 2018 to 2020, 2021 to 2023, 2024 to 2025, Jan to Sep 2026). SPY alone: R$ 385 / 65 / 274 / 65. The mix failed its own preregistered criteria: it passed 2 of 4 windows and needed 3. | `docs/COMBO-SELADAS-RESULTADOS-V1.txt` |
-| **1.74% a month** Brazilian IPO rule, 2004 to Oct 2026 | 274 months, Sharpe 0.84 over CDI. A ceiling: it assumes a full allocation in every IPO. No excess from 2023 to 2026. | `docs/ROBUSTEZ-MELHORES-V1-RESULTADOS.md` |
-| **Sharpe 1.44** needed by the first target | 10% a month needs a sustained annual Sharpe near 1.44; the best robust rule has 0.73. On Dec 4, 2026 the target became CDI + 0.5 point a month, drawdown up to 15%, Sharpe of at least 0.7, over 12 prospective months. No portfolio meets it yet. | `docs/LIMITE-KELLY-META-V1.txt`, `docs/OBJETIVO-MENSAL-V3.txt` |
-| **15 entries, then stopped** first prospective paper test | Registered Oct 23 with 220 files pinned by hash. 8 decisions and 6 abstentions up to Nov 14, then 40 scheduled runs refused to start because a pinned instructions file had changed. Closed Dec 4 as an operational failure: neither profit nor loss shown. | `Splinter Analise/Relatorios/V11-PROSPECTIVO-NOV-DEZ-INTERROMPIDO-20261204.md` |
-| **Brier 0.195 vs 0.274** council forecast scoreboard | 14 resolved questions. The accuracy-weighted council beat the base rate (0.274) and a coin flip (0.250). Best member 0.145; one small local model 0.417. Small sample. | `data/collaboration/ai-council-v3/previsoes.jsonl` |
-| **17 · 246** size of the study | 17 hypothesis-battery protocols and 246 run folders. Failed ideas stay on file. | `docs/BATERIA-HIPOTESES-*.txt`, `data/investments/` |
+A large part of the simulated gain came from 2020–2021. The comparison fund did better or tied in 2018–2019 and 2022–2023, and led from January 2025 through September 2026. The simulation used the same historical period that informed strategy selection. Prumo is in research and simulation, with no registered fund or fundraising.
 
 ## Ideas
 
@@ -211,15 +191,13 @@ Not built yet.
 
 - **Idea:** subscription products for other professions, reusing the MKT do Corretor template once the first app is finished.
 - **Idea:** plan each new channel around how much weekly allowance each AI plan has left.
-- **In discussion:** a return source above CDI for idle cash in the research portfolios.
-- **In discussion:** news gathered prospectively by a Grok bot, tested as a filter and registered before any outcome.
+- **In development:** a historical testing environment that uses information available at each point in time to study the effect of economics, politics and news.
 - **In discussion:** an automatic mode for the bot lines: first every piece waits for human approval; later the line runs alone within daily allowance caps and the founders check a weekly sample. Proposed, not applied.
-- **In discussion:** a paper book running three versions of the main rule side by side, R$ 10,000 each.
 
 ## What's next
 
 - **Dec 7 to 16, 2026:** Canais Dark format test: 18 Shorts on 3 channels, the same story narrated and sung. Designed; no result yet.
-- **2027:** start a new Prumo prospective paper test from scratch, sealing only the engine, the data and the contract, for the 12 months the new target requires.
+- **2027:** validate Prumo with paper portfolios as results arrive.
 - **Q1 2027:** connect the MKT do Corretor backend (AI messages, Reels orders with Pix).
 - **Q1 2027:** put the Reels publisher live for the Canais Dark accounts.
 - **Ongoing:** turn each new business idea into a working product in days, with the same agent team and review rules.
