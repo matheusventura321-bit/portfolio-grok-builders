@@ -141,6 +141,104 @@ footer p{margin:0 0 6px}
 @media(max-width:900px){.map{grid-template-columns:minmax(0,1fr);gap:4px}.arrow svg{transform:rotate(90deg)}.head{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}.line{display:flex;gap:10px;align-items:baseline}.line i{margin:0}}
 @media(prefers-reduced-motion:no-preference){.chip.g{animation:pulse 2.4s ease-in-out 3}@keyframes pulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}}}
+/* --- restructure: companies, intelligence, projection --- */
+.grp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px 28px;padding:18px 0;border-top:1px solid var(--line)}
+.grp:first-child{border-top:0;padding-top:4px}
+.grp h3{font-size:15px;font-weight:600;margin:6px 0 0;color:var(--grey)}
+.grp h3 b{display:block;color:var(--ink);font-family:Archivo;font-stretch:112%;font-weight:800;font-size:18px;margin-bottom:2px}
+.cards{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.co{all:unset;box-sizing:border-box;display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;align-items:center;padding:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;transition:border-color .15s,transform .15s}
+.co:hover{border-color:var(--ink)}
+.co:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.co[aria-expanded=true]{border:2px solid var(--ink);padding:11px}
+.co img,.co .mono{grid-row:span 2;width:64px;height:64px;border-radius:14px;display:block;object-fit:cover}
+.co .mono{display:flex;align-items:center;justify-content:center;background:#123c3a;color:#e9f1ea;font:800 30px Archivo,sans-serif;font-stretch:112%}
+.co strong{font-size:17px;line-height:1.2;align-self:end}
+.co .st{font-size:13px;color:var(--grey);align-self:start;display:flex;gap:6px;align-items:center}
+.co .st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grey)}
+.co .st.live::before{background:#1a9e4b}.co .st.soon::before{background:var(--red)}
+.co .more{grid-column:1/-1;display:none;font-size:15px;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+.co[aria-expanded=true] .more{display:block}
+.co .more .d{display:block;margin:0 0 6px}
+.co .more .li{display:block;padding-left:14px;position:relative;margin-bottom:3px}
+.co .more .li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--red)}
+.vault{position:relative;overflow:hidden;margin-top:22px;background:#0b0b0b;color:#f2f2f2;min-height:260px;display:flex;align-items:stretch;border-top:4px solid var(--red)}
+.vault-blur{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:14px;padding:32px;font:800 34px Archivo,sans-serif;color:#555;filter:blur(7px);opacity:.9;user-select:none;pointer-events:none;line-height:1}
+.vault-body{position:relative;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px 40px;align-items:end;width:100%;background:linear-gradient(90deg,rgba(11,11,11,.92) 30%,rgba(11,11,11,.55))}
+.vault-lab{grid-column:1/-1;margin:0;display:flex;gap:8px;align-items:center;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#ff4d6a;font-weight:600}
+.vault h3{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1;margin:0;letter-spacing:-.02em}
+.vault-big{margin:6px 0 0;font-size:19px;color:#d6d6d6;grid-column:1}
+.vault-range{grid-column:2;grid-row:2/span 2;border-left:2px solid #333;padding-left:20px}
+.vault-range small{display:block;color:#a3a3a3;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.vault-range b{display:block;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin-top:4px}
+.vault-nda{grid-column:1/-1;margin:14px 0 0;font-size:15px;color:#bdbdbd;max-width:70ch;border-top:1px solid #2a2a2a;padding-top:14px}
+@media(max-width:700px){.grp{grid-template-columns:1fr}.vault-body{grid-template-columns:1fr}.vault-range{grid-column:1;grid-row:auto;border-left:0;padding-left:0;margin-top:10px}}
+.brain{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.brain{grid-template-columns:1fr}}
+.org{background:var(--soft);padding:20px;display:flex;flex-direction:column;align-items:center;gap:0}
+.tier{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%}
+.conn{width:2px;height:22px;background:var(--ink);position:relative}
+.conn::after{content:"";position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.node{all:unset;box-sizing:border-box;cursor:pointer;background:var(--bg);border:2px solid var(--ink);padding:10px 16px;min-width:150px;text-align:center;font-weight:600;font-size:15px;transition:background .15s,color .15s}
+.node small{display:block;font-weight:400;font-size:12px;color:var(--grey)}
+.node:hover{background:var(--line)}
+.node:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.node[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.node[aria-pressed=true] small{color:inherit;opacity:.75}
+.node.hot{border-color:var(--red)}
+.node.side{border-style:dashed}
+.logos{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:2px}
+.logos img,.logos .mono{width:34px;height:34px;border-radius:8px;display:block}
+.logos .mono{display:flex;align-items:center;justify-content:center;background:#123c3a;color:#e9f1ea;font:800 16px Archivo,sans-serif}
+.logos .lock{width:34px;height:34px;border-radius:8px;background:#0b0b0b;color:#ff4d6a;display:flex;align-items:center;justify-content:center}
+.orginfo{border-top:4px solid var(--red);padding-top:14px;min-height:180px}
+.orginfo h3{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:26px;margin:0 0 8px;line-height:1.1}
+.orginfo p{margin:0 0 12px;font-size:16px}
+.orginfo ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.orginfo li{border:1px solid var(--line);padding:3px 10px;font-size:14px}
+.orginfo .hint{color:var(--grey);font-size:13px;margin-top:14px}
+.projtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:14px}
+.seg{display:inline-flex;border:2px solid var(--ink)}
+.seg button{font:600 14px Archivo,sans-serif;background:none;color:var(--ink);border:0;padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.projtotal{text-align:right}
+.projtotal b{display:block;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(32px,4.4vw,52px);line-height:1;font-variant-numeric:tabular-nums}
+.projtotal span{font-size:14px;color:var(--grey)}
+.pbars{border-top:2px solid var(--ink)}
+.pb{display:grid;grid-template-columns:28px minmax(110px,190px) minmax(0,1fr) 92px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pb img,.pb .mono{width:28px;height:28px;border-radius:7px;display:block}
+.pb .mono{display:flex;align-items:center;justify-content:center;background:#123c3a;color:#e9f1ea;font:800 14px Archivo,sans-serif}
+.pb .track{height:16px;position:relative}
+.pb .track i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:0 4px 4px 0;transition:width .5s ease}
+.pb.hl .track i{background:var(--red)}
+.pb span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pb.pre span:last-child{font-weight:400;color:var(--grey);font-size:13px}
+.pb.secret{background:#0b0b0b;color:#f2f2f2;padding-left:8px;padding-right:8px;border-bottom:0;margin-top:6px}
+.pb.secret .track i{background:repeating-linear-gradient(45deg,#3a3a3a 0 6px,#222 6px 12px);width:100%;filter:blur(1px)}
+.pb.secret span:last-child{color:#ff4d6a;font-size:13px}
+.pb .lk{width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#ff4d6a}
+.trend{margin:26px 0 0}
+.trend figcaption b{display:block;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:17px}
+.trend figcaption span{font-size:14px;color:var(--grey)}
+.trendbox{position:relative;margin-top:10px;height:220px}
+.trendbox svg{width:100%;height:100%;display:block;overflow:visible}
+.trendbox .grid{stroke:var(--line);stroke-width:1}
+.trendbox .ax{fill:var(--grey);font-size:11px}
+.trendbox .ln{fill:none;stroke:var(--red);stroke-width:2;vector-effect:non-scaling-stroke}
+.trendbox .ar{fill:color-mix(in srgb,var(--red) 10%,transparent)}
+.trendbox .cross{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+.tip{position:absolute;top:0;background:var(--ink);color:var(--bg);padding:6px 10px;font-size:13px;pointer-events:none;white-space:nowrap;transform:translateX(-50%)}
+.tip b{display:block;font-size:15px}
+.projnote{font-size:13px;color:var(--grey);margin:18px 0 0;max-width:90ch}
+.deep summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;padding:4px 0}
+.deep summary::-webkit-details-marker{display:none}
+.deep summary span{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(22px,3vw,30px)}
+.deep summary span::after{content:" +";color:var(--redink)}
+.deep[open] summary span::after{content:" −"}
+.deep summary small{color:var(--grey);font-size:15px}
+.deep summary:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.deep .in{padding-left:0;padding-right:0}
 </style>
 </head>
 <body>
@@ -148,15 +246,11 @@ footer p{margin:0 0 6px}
   <div class="bar">
     <span class="brand">Splinter Studio</span>
     <nav class="nav" aria-label="Sections">
-      <a href="#ai" data-i="nGrok">How we use AI</a>
-      <a href="#council" data-i="nCouncil">AI council</a>
-      <a href="#bots" data-i="nBots">Grok bots</a>
+      <a href="#assets" data-i="nAssets">Companies</a>
+      <a href="#brain" data-i="nBrain">The intelligence</a>
+      <a href="#numbers" data-i="nNumbers">Projection</a>
       <a href="#demos" data-i="nDemo">Demos</a>
-      <a href="#projects" data-i="nProj">Projects</a>
-      <a href="#results" data-i="nResu">Results</a>
-      <a href="#research" data-i="nRes">Method</a>
-      <a href="#ideas" data-i="nIdeas">Ideas</a>
-      <a href="#next" data-i="nNext">What's next</a>
+      <a href="#deep" data-i="nDeep">Technical detail</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button id="lang-en" type="button" aria-pressed="true">EN</button>
@@ -169,51 +263,51 @@ footer p{margin:0 0 6px}
 <section class="band"><div class="wrap">
   <div class="head">
     <div>
-      <h1 data-i="h1">A small Brazilian studio that builds real products and research with AI</h1>
-      <p class="lede" data-i="lede">We run several small businesses at once: express websites, a CRM for real-estate agents, faceless video channels, a consulting brand and a long-running market research study. Every one of them was built with AI: coding agents write and review the code, a council of models debates and forecasts, and AI runs inside the products themselves. Here is what we have built so far, and how.</p>
+      <h1 data-i="h1">A small Brazilian studio that builds real companies and runs them with its own AI</h1>
+      <p class="lede" data-i="lede">Eleven companies and channels, one confidential asset, and an AI system of our own that helps run them all. Here is the portfolio, the intelligence behind it and where it is heading.</p>
     </div>
     <div class="figs" id="figs"></div>
   </div>
 
-  <div class="map" aria-label="How we build">
-    <div class="col">
-      <h3 data-i="mModels">Models</h3>
-      <div class="chip"><span>Grok</span><small data-i="mGrok">API, Build CLI, bot, Imagine</small></div>
-      <div class="chip"><span>Claude</span><small data-i="mClaude">Claude Code agents</small></div>
-      <div class="chip"><span>Codex</span><small data-i="mCodex">root agent, reviews</small></div>
-      <div class="chip"><span>Gemini</span><small data-i="mGemini">council member</small></div>
-      <div class="chip"><span>Local Qwen</span><small data-i="mQwen">Ollama, offline</small></div>
+</div></section>
+<section class="band sec" id="assets"><div class="wrap">
+  <div class="sechead"><h2 data-i="aTitle">Our companies</h2><p data-i="aSub">Real businesses we created and run. Tap any one to see more.</p></div>
+  <div id="groups"></div>
+  <article class="vault" aria-labelledby="vaultName">
+    <div class="vault-blur" aria-hidden="true">
+      <span>████████ ██████ ███ ████</span><span>██████ ████ ███████</span><span>████ ███████ ██ ████</span><span>██████████ █████</span>
     </div>
-    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12h30M24 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
-    <div class="council">
-      <strong data-i="cTitle">Conselho + Tríade</strong>
-      <p data-i="cText">One room where the models answer the same question, vote, forecast and hand work to each other. Every event goes to a hash-chained log. Model output is treated as data, never executed.</p>
+    <div class="vault-body">
+      <p class="vault-lab"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span data-i="vLab">Confidential asset</span></p>
+      <h3 id="vaultName">Splinter</h3>
+      <p class="vault-big" data-i="vBig">Our largest asset</p>
+      <div class="vault-range"><small data-i="vRangeL">Revenue range</small><b id="vaultRange"></b></div>
+      <p class="vault-nda" data-i="vNda">What Splinter is and how it works is only discussed in a meeting, after a confidentiality agreement (NDA) is signed.</p>
     </div>
-    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12h30M24 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
-    <div class="col">
-      <h3 data-i="mOut">What it ships</h3>
-      <div class="out" id="outs"></div>
-    </div>
+  </article>
+</div></section>
+
+<section class="band sec" id="brain"><div class="wrap">
+  <div class="sechead"><h2 data-i="brTitle">The intelligence behind the companies</h2><p data-i="brSub">Our own tools, connected into one system. Tap a block to see what it does.</p></div>
+  <div class="brain">
+    <div class="org" id="org" role="group" aria-label="How the system is organised"></div>
+    <aside class="orginfo" id="orginfo" aria-live="polite"></aside>
   </div>
 </div></section>
 
-<section class="band sec" id="ai"><div class="wrap">
-  <div class="sechead"><h2 data-i="gTitle">How AI works with us</h2><p data-i="gSub">Five layers, all in daily use.</p></div>
-  <div class="grok" id="grokList"></div>
-</div></section>
-
-<section class="band sec" id="council"><div class="wrap">
-  <div class="sechead"><h2 data-i="kTitle">The AI council and the Tríade, in depth</h2><p data-i="kSub">Our own system for making several AIs think, decide and build together. About 400 automated tests cover it.</p></div>
-  <ol class="flow" id="flow"></ol>
-  <div class="trio" id="trio"></div>
-  <div class="roster"><table class="stack"><thead><tr><th data-i="kM">Member</th><th data-i="kR">How it connects</th><th data-i="kJ">Role</th></tr></thead><tbody id="roster"></tbody></table></div>
-</div></section>
-
-<section class="band sec" id="bots"><div class="wrap">
-  <div class="sechead"><h2 data-i="bTitle">Our Grok bots and how we split the work</h2><p data-i="bSub">Grok is the project manager of our companies. Its bots are organised in assembly lines; each line has a manager bot that owns the deliveries.</p></div>
-  <div class="roster"><table class="stack"><thead><tr><th data-i="bL">Line</th><th data-i="bB">Bots</th><th data-i="bW">What the line does</th></tr></thead><tbody id="botLines"></tbody></table></div>
-  <div class="roster"><table class="stack"><thead><tr><th data-i="bK">Kind of task</th><th data-i="bG">Goes to</th><th data-i="bH">How</th></tr></thead><tbody id="botRoute"></tbody></table></div>
-  <div class="trio" id="botRules" style="margin-top:28px"></div>
+<section class="band sec" id="numbers"><div class="wrap">
+  <div class="sechead"><h2 data-i="nuTitle">Where it is heading</h2><p data-i="nuSub">Revenue projection by company, realistic scenario.</p></div>
+  <div class="proj">
+    <div class="projtop">
+      <div class="seg" role="group" aria-label="Period" id="yearSeg"></div>
+      <div class="projtotal"><b id="projTotal"></b><span id="projTotalL"></span></div>
+    </div>
+    <div class="pbars" id="pbars"></div>
+    <figure class="trend"><figcaption><b data-i="trT">Monthly revenue, all companies</b><span data-i="trS">Next 24 months, in R$ thousand. Hover to read each month.</span></figcaption>
+      <div class="trendbox"><svg id="trend" role="img" aria-label="Monthly revenue projection"></svg><div class="tip" id="tip" hidden></div></div>
+    </figure>
+    <p class="projnote" data-i="nuNote">Projection, not a result. Base: our own project spreadsheet (Nov 27, 2026), adjusted upward, plus the MKT do Dentista launch. Krona, dark channels and Engajah are our estimates. Prumo is still pre-revenue. Splinter is left out of the total.</p>
+  </div>
 </div></section>
 
 <section class="band sec" id="demos"><div class="wrap">
@@ -250,33 +344,57 @@ footer p{margin:0 0 6px}
       <small data-i="c2n">22,120 of 40,711 calls right. A small edge, shown as it is. Source: docs/MULTIDOMINIO-INVESTIMENTOS.md</small></figure>
   </div>
 </div></section>
-
-<section class="band sec" id="projects"><div class="wrap">
+<section class="band sec" id="deep"><div class="wrap">
+  <details class="deep"><summary><span data-i="dpTitle">Technical detail</span><small data-i="dpSub">The council, the bots, every project and the Prumo study, for anyone who wants to go deeper.</small></summary>
+<section class="band sec in" id="ai"><div class="wrap">
+  <div class="sechead"><h2 data-i="gTitle">How AI works with us</h2><p data-i="gSub">Five layers, all in daily use.</p></div>
+  <div class="grok" id="grokList"></div>
+</div></section>
+<section class="band sec in" id="council"><div class="wrap">
+  <div class="sechead"><h2 data-i="kTitle">The AI council and the Tríade, in depth</h2><p data-i="kSub">Our own system for making several AIs think, decide and build together. About 400 automated tests cover it.</p></div>
+  <ol class="flow" id="flow"></ol>
+  <div class="trio" id="trio"></div>
+  <div class="roster"><table class="stack"><thead><tr><th data-i="kM">Member</th><th data-i="kR">How it connects</th><th data-i="kJ">Role</th></tr></thead><tbody id="roster"></tbody></table></div>
+</div></section>
+<section class="band sec in" id="bots"><div class="wrap">
+  <div class="sechead"><h2 data-i="bTitle">Our Grok bots and how we split the work</h2><p data-i="bSub">Grok is the project manager of our companies. Its bots are organised in assembly lines; each line has a manager bot that owns the deliveries.</p></div>
+  <div class="roster"><table class="stack"><thead><tr><th data-i="bL">Line</th><th data-i="bB">Bots</th><th data-i="bW">What the line does</th></tr></thead><tbody id="botLines"></tbody></table></div>
+  <div class="roster"><table class="stack"><thead><tr><th data-i="bK">Kind of task</th><th data-i="bG">Goes to</th><th data-i="bH">How</th></tr></thead><tbody id="botRoute"></tbody></table></div>
+  <div class="trio" id="botRules" style="margin-top:28px"></div>
+</div></section>
+<section class="band sec in" id="projects"><div class="wrap">
   <div class="sechead"><h2 data-i="pTitle">Projects</h2><p data-i="pSub">Source code is private; we are happy to walk the Grok team through any repository.</p></div>
   <div class="filters" id="filters" role="group" aria-label="Filter"></div>
   <div id="list"></div>
 </div></section>
-
-<section class="band sec" id="results"><div class="wrap">
+<section class="band sec in" id="results"><div class="wrap">
   <div class="sechead"><h2 data-i="sTitle">Prumo: results so far</h2><p data-i="sSub">Every number comes from a report in the study's repository; the file is named under each one.</p></div>
   <p class="note" data-i="sNote">Read this first. Everything here is simulation on paper: R$ 10,000 hypothetical per scenario, before tax, costs stated in each report. Most periods had already been seen when the rules were chosen, so these are preliminary findings, not proof. No strategy is approved, no real order was ever placed, and past results do not guarantee future ones.</p>
   <div class="res" id="resList"></div>
 </div></section>
-
-<section class="band sec" id="research"><div class="wrap">
+<section class="band sec in" id="research"><div class="wrap">
   <div class="sechead"><h2 data-i="rTitle">How we keep research honest</h2><p data-i="rSub">Prumo is run like a preregistered study, not a backtest hunt.</p></div>
   <ul class="rules" id="rules"></ul>
 </div></section>
-
-<section class="band sec" id="ideas"><div class="wrap">
+<section class="band sec in" id="ideas"><div class="wrap">
   <div class="sechead"><h2 data-i="iTitle">Ideas</h2><p data-i="iSub">Not built yet. Listed so nobody mistakes them for results.</p></div>
   <div class="next" id="ideaList"></div>
 </div></section>
-
-<section class="band sec" id="next"><div class="wrap">
+<section class="band sec in" id="next"><div class="wrap">
   <div class="sechead"><h2 data-i="xTitle">What's next</h2><p data-i="xSub">Dates are our current plan.</p></div>
   <div class="next" id="nextList"></div>
 </div></section>
+  </details>
+</div></section>
+
+
+
+
+
+
+
+
+
 </main>
 
 <footer class="band"><div class="wrap">
@@ -288,9 +406,9 @@ footer p{margin:0 0 6px}
 {
 const T={
  en:{},
- pt:{nDemo:"Demonstrações",dTitle:"Veja funcionando",dSub:"Telas e peças reais dos produtos abaixo. Os apps de exemplo usam marcas fictícias e dados de exemplo.",d1:"Página de vendas com apps de exemplo ao vivo, que o visitante troca na hora.",d0:"Apps instaláveis, feitos sobre uma base comum",d0h:"Três marcas, três visuais,",d0e:"um só código.",d2a:"Clínica",d2x:"Marca fictícia, dados de exemplo.",d2b:"Loja",d2y:"Catálogo, sacola e ritual da semana.",d2c:"Feira semanal",d2z:"Pedidos com horário de corte.",d3:"Capas de lançamento: imagens geradas por IA, compostas e revisadas pelo time de IAs, aprovadas pelos fundadores.",c1t:"Placar de previsões (Brier, quanto menor, melhor)",c1a:"Conselho",c1b:"Taxa base",c1c:"Melhor membro",c1d:"Modelo local 9B",c1e:"Modelo local 4B",c1n:"14 perguntas resolvidas; amostra pequena, preliminar. Fonte: data/collaboration/ai-council-v3/previsoes.jsonl",c2t:"Acerto de direção em 54 ativos",c2a:"Modelo",c2b:"Referência",c2n:"22.120 acertos em 40.711 chamadas. Vantagem pequena, mostrada como é. Fonte: docs/MULTIDOMINIO-INVESTIMENTOS.md",nGrok:"Como usamos IA",nProj:"Projetos",nResu:"Resultados",nRes:"Método",nIdeas:"Ideias",nNext:"Próximos passos",nCouncil:"Conselho de IAs",nBots:"Bots do Grok",bTitle:"Nossos bots do Grok e como dividimos o trabalho",bSub:"O Grok é o gestor de projetos das nossas empresas. Os bots são organizados em esteiras; cada esteira tem um bot gerente, dono das entregas.",bL:"Esteira",bB:"Bots",bW:"O que a esteira faz",bK:"Tipo de tarefa",bG:"Vai para",bH:"Como",kTitle:"O conselho de IAs e a Tríade, em detalhe",kSub:"Nosso próprio sistema para fazer várias IAs pensarem, decidirem e construírem juntas. Cerca de 400 testes automáticos cobrem esse sistema.",kM:"Membro",kR:"Como se conecta",kJ:"Papel",
-  h1:"Um pequeno estúdio brasileiro que constrói produtos e pesquisas reais com IA",
-  lede:"Tocamos vários negócios ao mesmo tempo: sites expressos, um CRM para corretores de imóveis, canais de vídeo sem rosto, uma marca de consultoria e um estudo de mercado de longo prazo. Tudo isso foi construído com IA: agentes de código escrevem e revisam, um conselho de modelos debate e faz previsões, e a IA roda dentro dos próprios produtos. Aqui está o que já construímos, e como.",
+ pt:{nAssets:"Empresas",nBrain:"A inteligência",nNumbers:"Projeção",nDeep:"Detalhe técnico",aTitle:"Nossas empresas",aSub:"Negócios reais que criamos e tocamos. Toque em qualquer uma para ver mais.",vLab:"Ativo confidencial",vBig:"Nosso maior ativo",vRangeL:"Faixa de faturamento",vNda:"O que é o Splinter e como ele funciona só é conversado em reunião, depois de assinado um acordo de confidencialidade (NDA).",brTitle:"A inteligência por trás das empresas",brSub:"Ferramentas nossas, ligadas num sistema só. Toque num bloco para ver o que ele faz.",nuTitle:"Para onde estamos indo",nuSub:"Projeção de faturamento por empresa, cenário realista.",trT:"Faturamento mensal, todas as empresas",trS:"Próximos 24 meses, em R$ mil. Passe o mouse para ler cada mês.",nuNote:"Projeção, não resultado. Base: nossa planilha de projeção dos projetos (27/11/2026), ajustada para cima, mais o lançamento do MKT do Dentista. Krona, canais dark e Engajah são estimativas nossas. O Prumo ainda não gera receita. O Splinter fica fora do total.",dpTitle:"Detalhe técnico",dpSub:"O conselho, os bots, todos os projetos e o estudo do Prumo, para quem quer ir mais fundo.",nDemo:"Demonstrações",dTitle:"Veja funcionando",dSub:"Telas e peças reais dos produtos abaixo. Os apps de exemplo usam marcas fictícias e dados de exemplo.",d1:"Página de vendas com apps de exemplo ao vivo, que o visitante troca na hora.",d0:"Apps instaláveis, feitos sobre uma base comum",d0h:"Três marcas, três visuais,",d0e:"um só código.",d2a:"Clínica",d2x:"Marca fictícia, dados de exemplo.",d2b:"Loja",d2y:"Catálogo, sacola e ritual da semana.",d2c:"Feira semanal",d2z:"Pedidos com horário de corte.",d3:"Capas de lançamento: imagens geradas por IA, compostas e revisadas pelo time de IAs, aprovadas pelos fundadores.",c1t:"Placar de previsões (Brier, quanto menor, melhor)",c1a:"Conselho",c1b:"Taxa base",c1c:"Melhor membro",c1d:"Modelo local 9B",c1e:"Modelo local 4B",c1n:"14 perguntas resolvidas; amostra pequena, preliminar. Fonte: data/collaboration/ai-council-v3/previsoes.jsonl",c2t:"Acerto de direção em 54 ativos",c2a:"Modelo",c2b:"Referência",c2n:"22.120 acertos em 40.711 chamadas. Vantagem pequena, mostrada como é. Fonte: docs/MULTIDOMINIO-INVESTIMENTOS.md",nGrok:"Como usamos IA",nProj:"Projetos",nResu:"Resultados",nRes:"Método",nIdeas:"Ideias",nNext:"Próximos passos",nCouncil:"Conselho de IAs",nBots:"Bots do Grok",bTitle:"Nossos bots do Grok e como dividimos o trabalho",bSub:"O Grok é o gestor de projetos das nossas empresas. Os bots são organizados em esteiras; cada esteira tem um bot gerente, dono das entregas.",bL:"Esteira",bB:"Bots",bW:"O que a esteira faz",bK:"Tipo de tarefa",bG:"Vai para",bH:"Como",kTitle:"O conselho de IAs e a Tríade, em detalhe",kSub:"Nosso próprio sistema para fazer várias IAs pensarem, decidirem e construírem juntas. Cerca de 400 testes automáticos cobrem esse sistema.",kM:"Membro",kR:"Como se conecta",kJ:"Papel",
+  h1:"Um pequeno estúdio brasileiro que cria empresas reais e as opera com a própria IA",
+  lede:"Onze empresas e canais, um ativo confidencial e um sistema de IA próprio que ajuda a tocar todos eles. Aqui está o portfólio, a inteligência por trás e para onde estamos indo.",
   mModels:"Modelos",mGrok:"API, Build CLI, bot, Imagine",mClaude:"agentes Claude Code",mCodex:"agente raiz, revisões",mGemini:"membro do conselho",mQwen:"Ollama, offline",
   cTitle:"Conselho + Tríade",cText:"Uma sala onde os modelos respondem à mesma pergunta, votam, fazem previsões e passam trabalho uns aos outros. Cada evento vai para um registro encadeado por hash. A saída dos modelos é tratada como dado, nunca executada.",
   mOut:"O que sai dali",gTitle:"Como a IA trabalha com a gente",gSub:"Cinco camadas, todas em uso no dia a dia.",
@@ -309,7 +427,7 @@ const L={all:["All","Todos"],ai:["AI systems","Sistemas de IA"],biz:["Products",
  live:["In use","Em uso"],test:["Testing","Em teste"],build:["Building","Em construção"],research:["Research running","Pesquisa em andamento"],done:["Completed","Concluído"],
  built:["Built","Construção"],src:["Source","Fonte"],idea:["Idea","Ideia"],talk:["In discussion","Em discussão"]};
 
-const figs=[["2,700+",["automated tests across the studio","testes automáticos no estúdio"]],["5",["models in the council","modelos no conselho"]],["19",["projects and studies","projetos e estudos"]],["4",["AI coding agents on our repos","agentes de IA programando nos repositórios"]]];
+const figs=[];
 
 const grok=[
  [["AI coding agents build everything","Agentes de IA constroem tudo"],["Claude Code, Codex, Cursor and Grok Build write, test and review the code of every product here, each on its own branch, under contracts set by a root agent.","Claude Code, Codex, Cursor e Grok Build escrevem, testam e revisam o código de todos os produtos daqui, cada um na sua branch, sob contratos definidos por um agente raiz."]],
@@ -510,6 +628,111 @@ const next=[
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// --- restructure data ---
+const ST={live:["Live","No ar"],soon:["Launching Dec 14","Lança em 14/12"],new:["Just launched","Acabou de lançar"],prev:["Pilot episodes approved","Pilotos aprovados"],res:["Research, pre-revenue","Pesquisa, sem receita ainda"]};
+const CO={
+ krona:{n:"Krona",logo:"krona.jpg",s:"live",d:["Business advisory for established companies.","Consultoria (advisor) para empresas estabelecidas."],
+  b:[["Advisor projects from R$ 15k","Projetos de Advisor a partir de R$ 15 mil"],["Krona Aplica: implementation plus a monthly app subscription","Krona Aplica: implantação mais assinatura mensal do aplicativo"],["Client data is never shown in public","Dados de clientes nunca aparecem em público"]]},
+ corretor:{n:"MKT do Corretor",logo:"mkt-corretor.jpg",s:"soon",d:["Agency-level marketing for real-estate agents, at an agent's price.","Marketing de agência para corretores, com preço de corretor."],
+  b:[["Reels, photos and posts made for each listing","Reels, fotos e posts feitos para cada imóvel"],["An app with clients, schedule and an AI secretary","Um app com clientes, agenda e uma secretária de IA"],["marketingdocorretor.com","marketingdocorretor.com"]]},
+ dentista:{n:"MKT do Dentista",logo:"mkt-dentista.jpg",s:"new",d:["The same model, built for dental clinics.","O mesmo modelo, feito para consultórios odontológicos."],
+  b:[["Content for the clinic: reels, photos and posts","Conteúdo para o consultório: reels, fotos e posts"],["An app with patients, appointments and a secretary","Um app com pacientes, consultas e secretária"],["Follows the dental council's advertising rules","Segue as regras de publicidade do CFO"]]},
+ su:{n:"Site Urgente",logo:"site-urgente.jpg",s:"soon",d:["A custom website for small businesses: R$ 500, live in 48 hours.","Site personalizado para pequenos negócios: R$ 500, no ar em 48 horas."],
+  b:[["Ordered and paid on the phone, no meeting","Pedido e pago pelo celular, sem reunião"],["AI drafts the site from the customer's briefing","A IA monta o site a partir do briefing do cliente"],["siteurgente.com","siteurgente.com"]]},
+ au:{n:"App Urgente",logo:"app-urgente.jpg",s:"soon",d:["A complete app for any business, installed from a link: under R$ 2k, in 7 business days.","Um app completo para qualquer negócio, instalado pelo link: menos de R$ 2 mil, em 7 dias úteis."],
+  b:[["Two plans: Essential and Complete","Dois planos: Essencial e Completo"],["One shared base, a new brand in days","Uma base comum, uma marca nova em dias"],["appurgente.com","appurgente.com"]]},
+ engajah:{n:"Engajah Club",logo:"engajah.jpg",s:"soon",d:["A free club where businesses boost each other's posts every working day.","Um clube grátis em que empresas engajam os posts umas das outras todo dia útil."],
+  b:[["Rounds run in a WhatsApp group","As rodadas acontecem num grupo de WhatsApp"],["Goal: 15 companies by January 31","Meta: 15 empresas até 31 de janeiro"],["Feeds clients to our other companies","Leva clientes para as nossas outras empresas"]]},
+ prumo:{n:"Prumo",mono:"P",s:"res",d:["Market research powered by our AI council, tested only on paper.","Pesquisa de mercado movida pelo nosso conselho de IAs, testada só no papel."],
+  b:[["Crypto, US stocks and IPOs","Cripto, ações dos EUA e IPOs"],["Runs like a preregistered study","Funciona como estudo pré-registrado"],["Details in the technical section below","Detalhes na seção técnica abaixo"]]},
+ his:{n:"Crônica Proibida",logo:"cronica-proibida.jpg",s:"prev",d:["History Shorts with dry, acid humour.","Shorts de história com humor ácido."],
+  b:[["YouTube Shorts, TikTok and Instagram","YouTube Shorts, TikTok e Instagram"],["Script, voice and edit made with AI","Roteiro, voz e edição feitos com IA"]]},
+ ora:{n:"Uma Prece por Você",logo:"uma-prece.jpg",s:"prev",d:["Night prayers and short reflections of faith.","Orações da noite e reflexões curtas de fé."],
+  b:[["YouTube, TikTok and Instagram","YouTube, TikTok e Instagram"],["Warm, close tone","Tom leve e próximo"]]},
+ eco:{n:"Radiografia do Lucro",logo:"radiografia-lucro.jpg",s:"prev",d:["Money and business, explained with humour.","Dinheiro e negócios explicados com humor."],
+  b:[["YouTube Shorts, TikTok and Instagram","YouTube Shorts, TikTok e Instagram"],["Same AI production line as the other channels","A mesma esteira de IA dos outros canais"]]}
+};
+const GROUPS=[
+ [["Advisory","Consultoria"],["Strategy for established companies","Estratégia para empresas estabelecidas"],["krona"]],
+ [["Marketing for professionals","Marketing para profissionais"],["Same model, two professions","Mesmo modelo, duas profissões"],["corretor","dentista"]],
+ [["The Urgente family","Família Urgente"],["Digital presence, fast and fixed-price","Presença digital rápida e com preço fechado"],["su","au"]],
+ [["Own products","Produtos próprios"],["Community and research","Comunidade e pesquisa"],["engajah","prumo"]],
+ [["Media","Mídia"],["Faceless channels","Canais dark"],["his","ora","eco"]]
+];
+const SPLINTER_RANGE=["R$ ●●● – ●●● k / month","R$ ●●● – ●●● mil / mês"]; // TODO: faixa real a confirmar com os fundadores
+const NODES={
+ founders:{t:["Founders","Fundadores"],s:["decide & approve","decidem e aprovam"],d:["Matheus and Bárbara set the direction, approve every launch and every piece that goes public. Nothing ships without a human yes.","Matheus e Bárbara definem a direção e aprovam cada lançamento e cada peça que vai a público. Nada sai sem um sim humano."],x:[["Direction","Direção"],["Final approval","Aprovação final"]]},
+ remote:{t:["Splinter Remote","Splinter Remote"],s:["control from anywhere","controle de qualquer lugar"],d:["Our iPhone app to run the whole system from anywhere: machines, AI council and AI subscriptions, with Face ID.","Nosso app de iPhone para tocar o sistema todo de qualquer lugar: máquinas, conselho de IAs e assinaturas de IA, com Face ID."],x:[["iPhone app","App de iPhone"],["Face ID","Face ID"],["Live status","Status ao vivo"]]},
+ council:{t:["AI Council","Conselho de IAs"],s:["debates, forecasts, reviews","debate, prevê, revisa"],d:["Five AI models (Grok, Claude, Codex, Gemini and a local one) answer the same question, vote, forecast and review each other. The founders get one well-argued answer.","Cinco modelos de IA (Grok, Claude, Codex, Gemini e um local) respondem à mesma pergunta, votam, fazem previsões e revisam uns aos outros. Os fundadores recebem uma resposta bem defendida."],x:[["5 models","5 modelos"],["Scored forecasts","Previsões pontuadas"],["Audited log","Registro auditado"]],hot:1},
+ station:{t:["Station","Station"],s:["runs each company","opera cada empresa"],d:["The companies' operating app: projects, tasks, approvals and the daily agenda. Every task has an owner, a person or an AI.","O aplicativo das empresas: projetos, tarefas, aprovações e a agenda do dia. Toda tarefa tem um dono, pessoa ou IA."],x:[["Tasks & approvals","Tarefas e aprovações"],["Daily agenda","Agenda do dia"],["One panel for all","Um painel para todas"]]},
+ coders:{t:["AI coding agents","Agentes de código"],s:["build the products","constroem os produtos"],d:["Claude Code, Codex, Cursor and Grok Build write, test and review every product and site you see here.","Claude Code, Codex, Cursor e Grok Build escrevem, testam e revisam cada produto e site daqui."],x:[["2,700+ tests","2.700+ testes"],["Reviewed by a second AI","Revisado por outra IA"]]},
+ lines:{t:["Bot lines","Esteiras de bots"],s:["produce every day","produzem todo dia"],d:["Grok bots organised like a production line in each company: plan, create, review, publish, measure. A manager bot owns delivery.","Bots do Grok organizados como uma linha de produção em cada empresa: pauta, criação, revisão, publicação, métricas. Um bot gerente é dono da entrega."],x:[["One line per company","Uma esteira por empresa"],["Manager bot","Bot gerente"]]},
+ companies:{t:["The companies","As empresas"],s:["10 + 1 confidential","10 + 1 confidencial"],d:["Everything above exists to serve these companies: one system, many businesses, and each new company starts with the whole machine behind it.","Tudo acima existe para servir essas empresas: um sistema, muitos negócios, e cada empresa nova já nasce com a máquina inteira por trás."],x:[["Shared system","Sistema compartilhado"],["Fast launches","Lançamentos rápidos"]]}
+};
+// Projection: monthly R$ per company at month 12 (Nov 2027) and month 24 (Nov 2028); s = first month with revenue (1 = Dec 2026)
+const PJ=[
+ {id:"corretor",s:2,a:15000,b:26000},
+ {id:"dentista",s:2,a:13000,b:22000},
+ {id:"krona",s:1,a:12000,b:18000},
+ {id:"au",s:1,a:7000,b:10000},
+ {id:"su",s:1,a:2600,b:4000},
+ {id:"eco",s:7,a:700,b:2000,grp:"dark"},
+ {id:"his",s:7,a:700,b:2000,grp:"dark"},
+ {id:"ora",s:7,a:600,b:2000,grp:"dark"},
+ {id:"engajah",s:13,a:0,b:3000},
+ {id:"prumo",s:99,a:0,b:0}
+];
+function pjMonth(p,m){if(m<p.s)return 0;if(m<=12){const span=Math.max(1,12-p.s);return p.a*(0.25+0.75*(m-p.s)/span)}if(p.s>12){const span=Math.max(1,24-p.s);return p.b*(0.25+0.75*(m-p.s)/span)}return p.a+(p.b-p.a)*(m-12)/12}
+const MONTHS=Array.from({length:24},(_,i)=>i+1);
+const monthTotal=MONTHS.map(m=>PJ.reduce((t,p)=>t+pjMonth(p,m),0));
+const yearOf=(p,y)=>MONTHS.filter(m=>y===1?m<=12:m>12).reduce((t,m)=>t+pjMonth(p,m),0);
+const sumY=y=>PJ.reduce((t,p)=>t+yearOf(p,y),0);
+let year=1,node="council";
+const brl=v=>{const k=lang==="pt";if(v>=1e6)return "R$ "+(v/1e6).toLocaleString(k?"pt-BR":"en",{maximumFractionDigits:2})+(k?" mi":"M");return "R$ "+Math.round(v/1000).toLocaleString(k?"pt-BR":"en")+(k?" mil":"k")};
+const mlabel=m=>{const d=new Date(2026,11+m-1,1);return d.toLocaleDateString(lang==="pt"?"pt-BR":"en",{month:"short",year:"2-digit"})};
+const logo=(id,cls)=>{const c=CO[id];return c.logo?`<img src="img/logos/${c.logo}" alt="" width="64" height="64" loading="lazy"${cls?` class="${cls}"`:""}>`:`<span class="mono" aria-hidden="true">${esc(c.mono)}</span>`};
+const LOCK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+figs.push(["10 + 1",["companies and channels, one confidential","empresas e canais, uma confidencial"]],["5",["AI models in our council","modelos de IA no conselho"]],[["2,700+","2.700+"],["automated tests across the studio","testes automáticos no estúdio"]],[null,["projected revenue, next 24 months","receita projetada, próximos 24 meses"]]);
+const openCo=new Set();
+function renderNew(){
+
+ document.getElementById("groups").innerHTML=GROUPS.map(g=>`<div class="grp"><h3><b>${esc(g[0][k()])}</b>${esc(g[1][k()])}</h3><div class="cards">${g[2].map(id=>{const c=CO[id],ex=openCo.has(id);return `<button type="button" class="co" data-co="${id}" aria-expanded="${ex}">${logo(id)}<strong>${esc(c.n)}</strong><span class="st ${c.s==="live"||c.s==="new"?"live":c.s==="soon"?"soon":""}">${esc(ST[c.s][k()])}</span><span class="more"><span class="d">${esc(c.d[k()])}</span>${c.b.map(x=>`<span class="li">${esc(x[k()])}</span>`).join("")}</span></button>`}).join("")}</div></div>`).join("");
+ document.getElementById("vaultRange").textContent=SPLINTER_RANGE[k()];
+ const N=id=>{const n=NODES[id];return `<button type="button" class="node${n.hot?" hot":""}${id==="remote"?" side":""}" data-node="${id}" aria-pressed="${node===id}">${esc(n.t[k()])}<small>${esc(n.s[k()])}</small></button>`};
+ const all=GROUPS.flatMap(g=>g[2]);
+ document.getElementById("org").innerHTML=`<div class="tier">${N("founders")}${N("remote")}</div><div class="conn"></div><div class="tier">${N("council")}</div><div class="conn"></div><div class="tier">${N("station")}${N("coders")}</div><div class="conn"></div><div class="tier">${N("lines")}</div><div class="conn"></div><div class="tier">${N("companies")}</div><div class="logos">${all.map(id=>logo(id)).join("")}<span class="lock" title="Splinter">${LOCK}</span></div>`;
+ const n=NODES[node];
+ document.getElementById("orginfo").innerHTML=`<h3>${esc(n.t[k()])}</h3><p>${esc(n.d[k()])}</p><ul>${n.x.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul><p class="hint">${lang==="pt"?"Mostramos o que cada peça faz, não como ela é feita.":"We show what each piece does, not how it is built."}</p>`;
+ document.getElementById("yearSeg").innerHTML=[[1,["Year 1 · Dec 26 – Nov 27","Ano 1 · dez/26 – nov/27"]],[2,["Year 2 · Dec 27 – Nov 28","Ano 2 · dez/27 – nov/28"]]].map(([y,l])=>`<button type="button" data-y="${y}" aria-pressed="${year===y}">${esc(l[k()])}</button>`).join("");
+ document.getElementById("projTotal").textContent=brl(sumY(year));
+ document.getElementById("projTotalL").textContent=year===1?(lang==="pt"?"total projetado no ano 1":"projected total, year 1"):(lang==="pt"?`total projetado no ano 2 (${Math.round((sumY(2)/sumY(1)-1)*100)}% acima do ano 1)`:`projected total, year 2 (${Math.round((sumY(2)/sumY(1)-1)*100)}% above year 1)`);
+ const rows=PJ.filter(p=>p.grp!=="dark").map(p=>({id:p.id,n:CO[p.id].n,v:yearOf(p,year)}));
+ const dark=PJ.filter(p=>p.grp==="dark");rows.push({id:"his",n:lang==="pt"?"Canais dark (3)":"Dark channels (3)",v:dark.reduce((t,p)=>t+yearOf(p,year),0),dark:1});
+ rows.sort((a,b)=>b.v-a.v);
+ const max=Math.max(...PJ.map(p=>yearOf(p,2)));
+ document.getElementById("pbars").innerHTML=rows.map((r,i)=>`<div class="pb${i===0?" hl":""}${r.v===0?" pre":""}" title="${esc(r.n)}: ${esc(brl(r.v))}">${r.dark?`<span class="mono" aria-hidden="true">▶</span>`:logo(r.id)}<span>${esc(r.n)}</span><span class="track"><i style="width:${(r.v/max*100).toFixed(1)}%"></i></span><span>${r.v?esc(brl(r.v)):esc(lang==="pt"?(r.id==="prumo"?"pré-receita":"a partir do ano 2"):(r.id==="prumo"?"pre-revenue":"from year 2"))}</span></div>`).join("")+`<div class="pb secret"><span class="lk">${LOCK}</span><span>Splinter</span><span class="track"><i></i></span><span>${esc(lang==="pt"?"sob NDA":"under NDA")}</span></div>`;
+ drawTrend();
+}
+function drawTrend(){
+ const svg=document.getElementById("trend"),W=Math.max(300,svg.parentNode.clientWidth),H=220,pl=34,pb=22,pt=8,mx=Math.ceil(Math.max(...monthTotal)/20000)*20000;
+ const x=i=>pl+(W-pl-6)*i/23,y=v=>pt+(H-pt-pb)*(1-v/mx);
+ let g="";for(let v=0;v<=mx;v+=20000)g+=`<line class="grid" x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v/1000}</text>`;
+ [0,6,12,18,23].forEach(i=>g+=`<text class="ax" x="${x(i)}" y="${H-4}" text-anchor="${i===0?"start":i===23?"end":"middle"}">${esc(mlabel(i+1))}</text>`);
+ const pts=monthTotal.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+ g+=`<polygon class="ar" points="${x(0)},${y(0)} ${pts} ${x(23)},${y(0)}"/><polyline class="ln" points="${pts}"/><line class="cross" id="cross" x1="0" x2="0" y1="${pt}" y2="${H-pb}" visibility="hidden"/><rect x="${pl}" y="0" width="${W-pl}" height="${H}" fill="transparent" id="hit"/>`;
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=g;
+ const tip=document.getElementById("tip"),cross=document.getElementById("cross"),hit=document.getElementById("hit");
+ const move=e=>{const r=svg.getBoundingClientRect(),cx=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(23,Math.round((cx-pl)/(W-pl-6)*23)));cross.setAttribute("x1",x(i));cross.setAttribute("x2",x(i));cross.setAttribute("visibility","visible");tip.hidden=false;tip.style.left=(x(i)/W*100)+"%";tip.innerHTML=`${esc(mlabel(i+1))}<b>${esc(brl(monthTotal[i]))}</b>`};
+ hit.addEventListener("pointermove",move);hit.addEventListener("pointerdown",move);
+ hit.addEventListener("pointerleave",()=>{tip.hidden=true;cross.setAttribute("visibility","hidden")});
+}
+function bindNew(){
+ let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(drawTrend,150)});
+ document.getElementById("groups").addEventListener("click",e=>{const b=e.target.closest("[data-co]");if(!b)return;const id=b.dataset.co;openCo.has(id)?openCo.delete(id):openCo.add(id);b.setAttribute("aria-expanded",openCo.has(id))});
+ document.getElementById("org").addEventListener("click",e=>{const b=e.target.closest("[data-node]");if(!b)return;node=b.dataset.node;renderNew();document.querySelector(`[data-node="${node}"]`).focus()});
+ document.getElementById("yearSeg").addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b)return;year=+b.dataset.y;renderNew()});
+}
+
 let lang="en",filter="all";
 try{const v=localStorage.getItem("lang");if(v==="pt")lang="pt"}catch(e){}
 const k=()=>lang==="pt"?1:0;
@@ -519,8 +742,9 @@ function render(){
  document.querySelectorAll('[data-i]').forEach(e=>{const v=T[lang][e.dataset.i];if(v)e.textContent=v});
  document.getElementById("lang-en").setAttribute("aria-pressed",lang==="en");
  document.getElementById("lang-pt").setAttribute("aria-pressed",lang==="pt");
- document.getElementById("figs").innerHTML=figs.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1][k()])}</span></div>`).join("");
- document.getElementById("outs").innerHTML=P.slice(0,8).map(p=>`<div class="chip"><span>${esc(p.n)}</span></div>`).join("");
+ figs[3][0]=brl(sumY(1)+sumY(2));
+ document.getElementById("figs").innerHTML=figs.map(f=>`<div><b>${esc(Array.isArray(f[0])?f[0][k()]:f[0])}</b><span>${esc(f[1][k()])}</span></div>`).join("");
+ renderNew();
  document.getElementById("grokList").innerHTML=grok.map(g=>`<div><b>${esc(g[0][k()])}</b><p>${esc(g[1][k()])}</p></div>`).join("");
  document.getElementById("filters").innerHTML=["all","ai","biz","media","ops"].map(f=>`<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f===filter}">${esc(L[f][k()])}</button>`).join("");
  document.getElementById("list").innerHTML=P.filter(p=>filter==="all"||p.g===filter).map(p=>{const c=p[lang];return `<article class="row">
@@ -543,6 +767,7 @@ function render(){
 function setLang(l){lang=l;try{localStorage.setItem("lang",l)}catch(e){}render()}
 document.getElementById("lang-en").addEventListener("click",()=>setLang("en"));
 document.getElementById("lang-pt").addEventListener("click",()=>setLang("pt"));
+bindNew();
 document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;render()});
 render();
 }
