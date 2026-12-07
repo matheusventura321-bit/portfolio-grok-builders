@@ -260,6 +260,11 @@ footer p{margin:0 0 6px}
 .dcols ul,.dcols ol{margin:0;padding-left:20px}
 .dcols li{margin-bottom:6px}
 @media (max-width:800px){.dcols{grid-template-columns:1fr}.dtabs button span{display:none}.dtabs button{padding:6px}}
+.dres{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.dres h4{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey)}
+.dkpi{display:flex;gap:32px;margin-bottom:12px}.dkpi b{display:block;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:30px;line-height:1.1}.dkpi span{color:var(--grey);font-size:14px}
+.dres .pb{grid-template-columns:200px minmax(0,1fr) 70px}
+@media (max-width:600px){.dres .pb{grid-template-columns:120px minmax(0,1fr) 56px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -635,7 +640,10 @@ const CO={
   m:["Free, and it earns no money. Its value is real engagement and authority for every company in the group.","Grátis, e não fatura. O valor dele é engajamento real e autoridade para todas as empresas do grupo."],
   h:[["Business owners join from a single invitation post","Empresários entram a partir de um único post de convite"],["Every working day, members engage with each other's posts","Todo dia útil, os membros engajam nos posts uns dos outros"],["Rounds start on January 18","Rodadas a partir de 18 de janeiro"]]},
  prumo:{n:"Prumo",logo:"prumo.jpg",s:"inv",d:["An investment AI: it analyzes the market and decides the best investment strategy.","Uma IA de investimento: analisa o mercado e decide a melhor estratégia de investimento."],
-  b:[["Goal: become a regulated investment fund that manages people's money","Objetivo: virar um fundo de investimento regulado, que gerencia o dinheiro das pessoas"],["We are looking for investors","Estamos buscando investidores"],["Built to be #1","Feito para ser o nº 1"]],
+  b:[["H8 strategy line: +440% from 2018 to 2026, against +144% for the best multimarket fund (backtest with costs)","Linha de estratégia H8: +440% de 2018 a 2026, contra +144% do melhor fundo multimercado (backtest com custos)"],["Goal: become a regulated investment fund that manages people's money","Objetivo: virar um fundo de investimento regulado, que gerencia o dinheiro das pessoas"],["We are looking for investors","Estamos buscando investidores"]],
+  r:{rows:[["H8 (Prumo)","H8 (Prumo)",440],["Best multimarket fund","Melhor fundo multimercado",144],["CDI","CDI",115]],
+   kpi:[["21.3%","21,3%",["a year","ao ano"]],["−12.2%","−12,2%",["max drawdown","queda máxima"]]],
+   note:["Backtest with costs, Jan 2018 to Sep 2026. It is a simulation: no fund exists yet, no real money was invested, and past results do not guarantee future ones.","Backtest com custos, de jan/2018 a set/2026. É simulação: ainda não existe fundo, nenhum dinheiro real foi investido e resultado passado não garante resultado futuro."]},
   m:["As a fund: a management fee on the money it manages, plus a performance fee. Until the fund opens, no revenue.","Como fundo: taxa de administração sobre o dinheiro gerido, mais taxa de performance. Até o fundo abrir, sem receita."],
   h:[["The AI reads the market every day","A IA lê o mercado todos os dias"],["It compares strategy lines and picks the best one for the moment","Compara linhas de estratégia e escolhe a melhor para o momento"],["Everything is tested on paper first; real money only once the fund is approved","Tudo é testado no papel primeiro; dinheiro de verdade só com o fundo aprovado"]]},
  his:{n:"Crônica Proibida",logo:"cronica-proibida.jpg",s:"prev",d:["History Shorts with dry, acid humour.","Shorts de história com humor ácido."],
@@ -715,7 +723,7 @@ function renderNew(){
  const order=GROUPS.flatMap(g=>g[2]);
  document.getElementById("dtabs").innerHTML=order.map(id=>`<button type="button" role="tab" data-det="${id}" aria-selected="${det===id}" title="${esc(CO[id].n)}">${logo(id)}<span>${esc(CO[id].n)}</span></button>`).join("");
  const c=CO[det],L3=lang==="pt"?["O que faz","Como fatura","Como funciona"]:["What it does","How it makes money","How it works"];
- document.getElementById("dpanel").innerHTML=`<div class="dhead">${logo(det)}<div><h3>${esc(c.n)}</h3><span class="st ${c.s==="live"?"live":c.s==="soon"?"soon":""}">${esc(stl(c))}</span></div></div><div class="dcols"><div><h4>${L3[0]}</h4><p>${esc(c.d[k()])}</p><ul>${c.b.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul></div><div><h4>${L3[1]}</h4><p>${esc(c.m[k()])}</p></div><div><h4>${L3[2]}</h4><ol>${c.h.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ol></div></div>`;
+ document.getElementById("dpanel").innerHTML=`<div class="dhead">${logo(det)}<div><h3>${esc(c.n)}</h3><span class="st ${c.s==="live"?"live":c.s==="soon"?"soon":""}">${esc(stl(c))}</span></div></div><div class="dcols"><div><h4>${L3[0]}</h4><p>${esc(c.d[k()])}</p><ul>${c.b.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul></div><div><h4>${L3[1]}</h4><p>${esc(c.m[k()])}</p></div><div><h4>${L3[2]}</h4><ol>${c.h.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ol></div></div>${c.r?`<div class="dres"><h4>${lang==="pt"?"Resultado da linha H8, jan/2018 a set/2026":"H8 strategy line, Jan 2018 to Sep 2026"}</h4><div class="dkpi">${c.r.kpi.map(x=>`<div><b>${esc(x[k()])}</b><span>${esc(x[2][k()])}</span></div>`).join("")}</div>${c.r.rows.map((x,i)=>`<div class="pb${i===0?" hl":""}"><span>${esc(x[k()])}</span><span class="track"><i style="width:${(x[2]/c.r.rows[0][2]*100).toFixed(1)}%"></i></span><span>+${x[2]}%</span></div>`).join("")}<p class="hint">${esc(c.r.note[k()])}</p></div>`:""}`;
  drawTrend();
 }
 function drawTrend(){
