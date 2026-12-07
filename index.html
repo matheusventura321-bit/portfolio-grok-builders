@@ -290,6 +290,13 @@ footer p{margin:0 0 6px}
 @media (max-width:480px){.aiteam{grid-template-columns:1fr}}
 .vault-live{display:inline-flex;align-items:center;gap:8px;margin:6px 0 4px;font-weight:600;font-size:15px;color:#7fe0a0}
 .vault-live::before{content:"";width:9px;height:9px;border-radius:50%;background:#1a9e4b;box-shadow:0 0 0 4px rgba(26,158,75,.25)}
+.aicouncil .lab{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--redink);font-weight:700}
+.aicouncil p+p{margin-top:10px}
+.aisp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.aisp div{border-top:4px solid var(--red);padding-top:10px}
+.aisp b{display:block;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1}
+.aisp span{display:block;margin-top:6px;font-size:14px;color:var(--grey)}
+@media (max-width:800px){.aisp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -354,9 +361,11 @@ footer p{margin:0 0 6px}
   <h3 class="aih" data-i="aiFlowT">From idea to live</h3>
   <ol class="aiflow" id="aiflow"></ol>
   <div class="aicouncil">
-    <div><h3 data-i="aiCoT">The AI council</h3><p data-i="aiCoP">When there is a decision to make, we don't trust a single AI. Grok, Claude, Codex, Gemini and a local model answer the same question on their own, read each other's answers, debate and arrive at one joint recommendation. The founders get that recommendation and make the call.</p></div>
+    <div><p class="lab" data-i="aiCoK">The brain behind everything</p><h3 data-i="aiCoT">The AI council: smarter together than any AI alone</h3><p data-i="aiCoP">Every AI is brilliant and every AI makes mistakes, just different ones. So we never bet on a single model. Grok, Claude, Codex, Gemini and a local model answer each question on their own, read each other's answers, challenge them and arrive at one joint recommendation. What one misses, another catches. The founders get a decision that has already survived five critics, in minutes, and make the call.</p><p data-i="aiCoP2">The council is behind every company here: which business to open, what to build first, what to fix, when to launch. Grok's bots then turn those decisions into work, every day.</p></div>
     <ul class="aico" id="aico"></ul>
   </div>
+  <h3 class="aih" data-i="aiSpT">How fast it goes</h3>
+  <div class="aisp" id="aisp"></div>
 </div></section>
 
 <section class="band sec" id="numbers"><div class="wrap">
@@ -388,7 +397,7 @@ footer p{margin:0 0 6px}
 {
 const T={
  en:{},
- pt:{vLive:"No ar e faturando todos os dias",aiTeamT:"Pra que usamos cada IA",nAi:"Como a IA trabalha",aiTitle:"Como a IA toca as nossas empresas",aiSub:"Cada empresa daqui é construída, lançada e tocada por um time de IAs. Os fundadores decidem e aprovam; as IAs fazem o trabalho.",aiFlowT:"Da ideia ao ar",aiCoT:"O conselho de IAs",aiCoP:"Quando há uma decisão a tomar, a gente não confia numa IA só. Grok, Claude, Codex, Gemini e um modelo local respondem à mesma pergunta cada um por conta própria, leem as respostas uns dos outros, debatem e chegam a uma recomendação conjunta. Os fundadores recebem essa recomendação e decidem.",nAssets:"Empresas",
+ pt:{vLive:"No ar e faturando todos os dias",aiTeamT:"Pra que usamos cada IA",nAi:"Como a IA trabalha",aiTitle:"Como a IA toca as nossas empresas",aiSub:"Cada empresa daqui é construída, lançada e tocada por um time de IAs. Os fundadores decidem e aprovam; as IAs fazem o trabalho.",aiFlowT:"Da ideia ao ar",aiCoK:"O cérebro por trás de tudo",aiCoT:"O conselho de IAs: mais inteligente junto do que qualquer IA sozinha",aiCoP:"Toda IA é brilhante e toda IA erra, só que cada uma erra de um jeito. Por isso a gente nunca aposta num modelo só. Grok, Claude, Codex, Gemini e um modelo local respondem cada pergunta por conta própria, leem as respostas uns dos outros, contestam e chegam a uma recomendação conjunta. O que uma deixa passar, a outra pega. Os fundadores recebem, em minutos, uma decisão que já sobreviveu a cinco críticos, e batem o martelo.",aiCoP2:"O conselho está por trás de todas as empresas daqui: qual negócio abrir, o que construir primeiro, o que corrigir, quando lançar. Depois, os bots do Grok transformam essas decisões em trabalho, todos os dias.",aiSpT:"A velocidade",nAssets:"Empresas",
   nBrain:"A inteligência",
   nNumbers:"Projeção",
   aTitle:"Nossas empresas",
@@ -545,7 +554,8 @@ const AIF=[
  [["Approval","Aprovação"],["Nothing goes public without a human yes.","Nada vai a público sem um sim humano."]],
  [["Live","No ar"],["The company launches and the bots run the daily routine, reporting to the founders.","A empresa entra no ar e os bots tocam a rotina, prestando contas aos fundadores."]]
 ];
-const AICO=[["Several AIs, never just one","Várias IAs, nunca uma só"],["Each answers alone first, then they debate","Cada uma responde sozinha antes, depois debatem"],["Current facts checked on the web","Fatos atuais conferidos na web"],["One recommendation; the founders decide","Uma recomendação; os fundadores decidem"]];
+const AICO=[["Five AIs, never just one","Cinco IAs, nunca uma só"],["Each answers alone first, so no one copies the others","Cada uma responde sozinha antes, então ninguém copia ninguém"],["They challenge each other until they agree","Elas se contestam até chegar a um acordo"],["We track who gets it right, so we know whom to trust","A gente acompanha quem acerta, para saber em quem confiar"],["Current facts checked on the web","Fatos atuais conferidos na web"],["One clear recommendation; the founders decide","Uma recomendação clara; os fundadores decidem"]];
+const AISP=[[["54 days","54 dias"],["since our first AI tool went live on Oct 14, 2026","desde que a primeira ferramenta de IA entrou em uso, em 14/10/2026"]],[["4 days","4 dias"],["to build Site Urgente","para construir o Site Urgente"]],[["10 days","10 dias"],["to build MKT do Corretor, site and app","para construir o MKT do Corretor, site e app"]],[["2 weeks","2 semanas"],["to take Splinter Remote from version 0.1 to 0.9","para levar o Splinter Remote da versão 0.1 à 0.9"]]];
 const stl=c=>c.w?(lang==="pt"?"Lança em "+c.w[1]:"Launching "+c.w[0]):ST[c.s][k()];
 let det="krona";
 function renderNew(){
@@ -571,6 +581,7 @@ function renderNew(){
  document.getElementById("dpanel").innerHTML=`<div class="dhead">${logo(det)}<div><h3>${esc(c.n)}</h3><span class="st ${c.s==="live"?"live":c.s==="soon"?"soon":""}">${esc(stl(c))}</span></div></div><div class="dcols"><div><h4>${L3[0]}</h4><p>${esc(c.d[k()])}</p><ul>${c.b.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul></div><div><h4>${L3[1]}</h4><p>${esc(c.m[k()])}</p></div><div><h4>${L3[2]}</h4><ol>${c.h.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ol></div></div>${c.r?`<div class="dres"><h4>${lang==="pt"?"Resultado da linha H8, jan/2018 a set/2026":"H8 strategy line, Jan 2018 to Sep 2026"}</h4><div class="dkpi">${c.r.kpi.map(x=>`<div><b>${esc(x[k()])}</b><span>${esc(x[2][k()])}</span></div>`).join("")}</div>${c.r.rows.map((x,i)=>`<div class="pb${i===0?" hl":""}"><span>${esc(x[k()])}</span><span class="track"><i style="width:${(x[2]/c.r.rows[0][2]*100).toFixed(1)}%"></i></span><span>+${x[2]}%</span></div>`).join("")}<p class="hint">${esc(c.r.note[k()])}</p></div>`:""}`;
  document.getElementById("aiteam").innerHTML=AIT.map(a=>`<div class="aim${a.hot?" hot":""}"><b>${esc(Array.isArray(a.n)?a.n[k()]:a.n)}</b><span>${esc(a.r[k()])}</span><p>${esc(a.d[k()])}</p></div>`).join("");
  document.getElementById("aiflow").innerHTML=AIF.map((f,i)=>`<li><i>${i+1}</i><b>${esc(f[0][k()])}</b><span>${esc(f[1][k()])}</span></li>`).join("");
+ document.getElementById("aisp").innerHTML=AISP.map(x=>`<div><b>${esc(x[0][k()])}</b><span>${esc(x[1][k()])}</span></div>`).join("");
  document.getElementById("aico").innerHTML=AICO.map(x=>`<li>${esc(x[k()])}</li>`).join("");
  drawTrend();
 }
