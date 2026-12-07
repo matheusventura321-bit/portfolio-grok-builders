@@ -263,11 +263,11 @@ footer p{margin:0 0 6px}
 .dres{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
 .dres h4{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey)}
 .dkpi{display:flex;gap:32px;margin-bottom:12px}.dkpi b{display:block;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:30px;line-height:1.1}.dkpi span{color:var(--grey);font-size:14px}
-.dres .pb{grid-template-columns:240px minmax(0,1fr) 90px}
+.dres .pb{grid-template-columns:260px minmax(0,1fr) 170px}
 .dres .pb:not(.hl) .track i{background:var(--grey)}
 .dres .pb small{display:block;font-size:12px;color:var(--grey)}
 .dres .dsub{margin:-6px 0 12px;color:var(--grey);font-size:14px}
-@media (max-width:600px){.dres .pb{grid-template-columns:130px minmax(0,1fr) 78px;font-size:14px}}
+@media (max-width:600px){.dres .pb{grid-template-columns:120px minmax(0,1fr) 92px;font-size:13px}}
 .aiteam{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .aim{border:1px solid var(--line);padding:16px;border-top:4px solid var(--ink)}
 .aim.hot{border-top-color:var(--red);background:var(--soft)}
@@ -382,7 +382,7 @@ footer p{margin:0 0 6px}
     <figure class="trend"><figcaption><b data-i="trT">Monthly revenue, all companies</b><span data-i="trS">Next 24 months, in R$ thousand. Hover to read each month.</span></figcaption>
       <div class="trendbox"><svg id="trend" role="img" aria-label="Monthly revenue projection"></svg><div class="tip" id="tip" hidden></div></div>
     </figure>
-    <p class="projnote" data-i="nuNote">Projection, not a result. Base: our own project spreadsheet (Nov 27, 2026), adjusted upward, plus the MKT do Dentista launch. Krona and the dark channels are our estimates. Prumo earns fund fees only once the fund opens, estimated from Sep 2027. Engajah Club is a community asset, with no revenue. Splinter follows its own projection and is left out of the total.</p>
+    <p class="projnote" data-i="nuNote">Projection, not a result. Base: our own project spreadsheet (Nov 27, 2026), adjusted upward, plus the MKT do Dentista launch. Krona and the dark channels are our estimates. Prumo has no revenue: there is no fund yet. Engajah Club is a community asset, with no revenue. Splinter follows its own projection and is left out of the total.</p>
   </div>
 </div></section>
 
@@ -415,7 +415,7 @@ const T={
   nuSub:"Projeção de faturamento por empresa, cenário realista.",
   trT:"Faturamento mensal, todas as empresas",
   trS:"Próximos 24 meses, em R$ mil. Passe o mouse para ler cada mês.",
-  nuNote:"Projeção, não resultado. Base: nossa planilha de projeção dos projetos (27/11/2026), ajustada para cima, mais o lançamento do MKT do Dentista. Krona e canais dark são estimativas nossas. O Prumo só fatura taxas de fundo quando o fundo abrir, estimado a partir de set/2027. O Engajah Club é um ativo de comunidade, sem faturamento. O Splinter segue a projeção própria dele e fica fora do total.",
+  nuNote:"Projeção, não resultado. Base: nossa planilha de projeção dos projetos (27/11/2026), ajustada para cima, mais o lançamento do MKT do Dentista. Krona e canais dark são estimativas nossas. O Prumo não tem receita: ainda não existe fundo. O Engajah Club é um ativo de comunidade, sem faturamento. O Splinter segue a projeção própria dele e fica fora do total.",
   nDet:"Cada empresa",
   dtTitle:"O que cada empresa faz",
   dtSub:"Escolha uma empresa: o que ela faz, como fatura e como funciona para o cliente. Mostramos o que é feito, nunca como é feito.",
@@ -453,7 +453,7 @@ const figs=[];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // --- restructure data ---
-const ST={live:["Live","No ar"],soon:["Launching soon","Lança em breve"],inv:["Paper testing · raising investors","Em teste · buscando investidores"],new:["Just launched","Acabou de lançar"],prev:["Pilot episodes approved","Pilotos aprovados"],res:["Research, pre-revenue","Pesquisa, sem receita ainda"]};
+const ST={live:["Live","No ar"],soon:["Launching soon","Lança em breve"],inv:["In simulation · live validation in 2027","Em simulação · validação ao vivo em 2027"],new:["Just launched","Acabou de lançar"],prev:["Pilot episodes approved","Pilotos aprovados"],res:["Research, pre-revenue","Pesquisa, sem receita ainda"]};
 const LAUNCH_DEC=["Dec 21","21/12"],LAUNCH_JAN=["Jan 25","25/01"];
 const CO={
  krona:{n:"Krona",logo:"krona.jpg",s:"live",d:["Business advisory for established companies.","Consultoria (advisor) para empresas estabelecidas."],
@@ -480,13 +480,13 @@ const CO={
   b:[["Real engagement, never fake, on every platform of all our companies","Engajamento real, nunca falso, em todas as plataformas de todas as nossas empresas"],["Builds authority for the whole group","Gera autoridade para o grupo todo"],["Goal: 15 companies by January 31","Meta: 15 empresas até 31 de janeiro"]],
   m:["Free, and it earns no money. Its value is real engagement and authority for every company in the group.","Grátis, e não fatura. O valor dele é engajamento real e autoridade para todas as empresas do grupo."],
   h:[["Business owners join from a single invitation post","Empresários entram a partir de um único post de convite"],["Every working day, members engage with each other's posts","Todo dia útil, os membros engajam nos posts uns dos outros"],["Rounds start on January 18","Rodadas a partir de 18 de janeiro"]]},
- prumo:{n:"Prumo",logo:"prumo.jpg",s:"inv",d:["An investment AI: it analyzes the market and decides the best investment strategy.","Uma IA de investimento: analisa o mercado e decide a melhor estratégia de investimento."],
-  b:[["R$ 10k invested in Jan 2018 would be R$ 49.0k by Dec 2025: ahead of the S&P 500, Berkshire Hathaway and every Brazilian fund in the comparison (simulation with costs)","R$ 10 mil aplicados em jan/2018 virariam R$ 49,0 mil em dez/2025: à frente do S&P 500, da Berkshire Hathaway e de todos os fundos brasileiros da comparação (simulação com custos)"],["Goal: become a regulated investment fund that manages people's money","Objetivo: virar um fundo de investimento regulado, que gerencia o dinheiro das pessoas"],["We are looking for investors","Estamos buscando investidores"]],
-  r:{rows:[["Pershing Square (Ackman)","Pershing Square (Ackman)",86.9],["Prumo","Prumo",49.0,1],["S&P 500 with dividends","S&P 500 com dividendos",48.6],["Berkshire Hathaway (Buffett)","Berkshire Hathaway (Buffett)",42.2],["HFRI hedge fund index","Índice HFRI de hedge funds",27.7],["Kapitalo Kappa","Kapitalo Kappa",22.7],["Verde","Verde",21.7],["Ibovespa","Ibovespa",21.1],["CDI","CDI",19.5],["IHFA (Brazilian multimarket)","IHFA (multimercados BR)",19.4]],
-   kpi:[["22.0%","22,0%",["a year","ao ano"]],["−5.5%","−5,5%",["worst year","pior ano"]],["5 of 8","5 de 8",["years beating CDI","anos batendo o CDI"]]],
-   note:["Prumo is a simulation: the rule applied to the past, with costs, before taxes. No fund exists yet and no real money was invested. The funds are real track records, net of their fees; indices have no fees. Foreign funds converted to reais at the year-end PTAX dollar rate. Past results do not guarantee future ones.","O Prumo é simulação: a regra aplicada ao passado, com custos, antes de impostos. Ainda não existe fundo e nenhum dinheiro real foi investido. Os fundos são histórico real, já líquido das taxas deles; índices não têm taxa. Fundos de fora convertidos para reais pelo dólar PTAX do fim de cada ano. Resultado passado não garante resultado futuro."]},
-  m:["As a fund: a management fee on the money it manages, plus a performance fee. Until the fund opens, no revenue.","Como fundo: taxa de administração sobre o dinheiro gerido, mais taxa de performance. Até o fundo abrir, sem receita."],
-  h:[["The AI reads the market every day","A IA lê o mercado todos os dias"],["It compares strategy lines and picks the best one for the moment","Compara linhas de estratégia e escolhe a melhor para o momento"],["Everything is tested on paper first; real money only once the fund is approved","Tudo é testado no papel primeiro; dinheiro de verdade só com o fundo aprovado"]]},
+ prumo:{n:"Prumo",logo:"prumo.jpg",s:"inv",d:["An investment AI in development: a diversified quantitative rule plus a layer that reads the market news every day and can make the portfolio more defensive.","Uma IA de investimentos em desenvolvimento: uma regra quantitativa diversificada mais uma camada que lê as notícias do mercado todo dia e pode deixar a carteira mais defensiva."],
+  b:[["Saturn 1.0 BR, in a backtest from 2018 to 2026: about twice the return of the best multimarket fund in our sample, with a similar maximum drawdown (simulation)","Saturn 1.0 BR, em backtest de 2018 a 2026: cerca do dobro do retorno do melhor multimercado da nossa amostra, com queda máxima parecida (simulação)"],["Live paper portfolios of R$ 10k and US$ 10k since Dec 8, 2026","Carteiras fictícias ao vivo de R$ 10 mil e US$ 10 mil desde 08/12/2026"],["2027 is the year of live validation; the plan is to structure it with a partner asset manager","2027 é o ano de validação ao vivo; o plano é estruturar com uma gestora parceira"],["askprumo.com · @askprumo · Built to be #1.","askprumo.com · @askprumo · Built to be #1."]],
+  r:{rows:[["Prumo · Saturn 1.0 BR","Prumo · Saturn 1.0 BR",54.0,1,["+440% · 21.3% a year","+440% · 21,3% ao ano"]],["Best multimarket fund in our sample","Melhor multimercado da amostra",24.4,0,["+144% · 10.8% a year","+144% · 10,8% ao ano"]],["Ibovespa","Ibovespa",24.4,0,["+144% · 10.7% a year","+144% · 10,7% ao ano"]],["CDI","CDI",21.5,0,["+115% · 9.2% a year","+115% · 9,2% ao ano"]],["IHFA (ANBIMA hedge fund index)","IHFA (índice ANBIMA de hedge funds)",20.8,0,["+108% · 8.7% a year","+108% · 8,7% ao ano"]]],
+   kpi:[["+440%","+440%",["total return","retorno total"]],["21.3%","21,3%",["a year","ao ano"]],["−12.2%","−12,2%",["max drawdown","queda máxima"]]],
+   note:["Simulation (backtest), not a fund: Jan 2018 to Sep 2026 (105 months), with trading costs, before income tax, starting from a hypothetical R$ 10k. Funds and indices: monthly quotas net of fees, before tax; sample of 6 reference multimarket funds plus the IHFA. A large part of the gain came in 2020–2021; in 2018–19 and 2022–23 the best fund did better or tied, and since Jan 2025 it is ahead. The rule was chosen after testing alternatives on the same history, so live results may be worse. There is no fund, registered manager or fundraising. Past returns do not guarantee future returns.","Simulação (backtest), não é fundo: jan/2018 a set/2026 (105 meses), com custos de operação, antes do IR, partindo de R$ 10 mil hipotéticos. Fundos e índices: cotas mensais líquidas de taxas, antes do IR; amostra de 6 multimercados de referência e o IHFA. Uma parte grande do ganho veio de 2020–2021; em 2018–19 e 2022–23 o melhor fundo foi melhor ou empatou, e desde jan/2025 ele está à frente. A regra foi escolhida depois de testar alternativas no mesmo histórico, então o resultado ao vivo pode ser pior. Não existe fundo, gestora registrada nem captação. Rentabilidade passada não garante rentabilidade futura."]},
+  m:["Not defined yet. For reference, multimarket funds usually charge about 2% a year in management fees and 20% of performance above CDI. Today Prumo has no revenue.","Ainda não definido. Como referência, multimercados costumam cobrar cerca de 2% ao ano de administração e 20% de performance sobre o que passar do CDI. Hoje o Prumo não tem receita."],
+  h:[["Every decision is recorded before the result is known","Toda decisão é registrada antes de o resultado sair"],["Everything is tested with costs, to tell skill from luck","Tudo é testado com custos, para separar habilidade de sorte"],["A new strategy is only promoted if it passes tests fixed in advance","Uma estratégia nova só é promovida se passar em testes fixados antes"]]},
  his:{n:"Crônica Proibida",logo:"cronica-proibida.jpg",s:"prev",d:["History Shorts with dry, acid humour.","Shorts de história com humor ácido."],
   b:[["YouTube Shorts, TikTok and Instagram","YouTube Shorts, TikTok e Instagram"],["Script, voice and edit made with AI","Roteiro, voz e edição feitos com IA"]],
   m:["Platform revenue from views on YouTube and TikTok, and sponsorships later on.","Receita das plataformas pelas visualizações no YouTube e no TikTok e, depois, patrocínios."],
@@ -502,9 +502,9 @@ const CO={
 };
 const GROUPS=[
  [["Advisory","Consultoria"],["Strategy for established companies","Estratégia para empresas estabelecidas"],["krona"]],
- [["Marketing for professionals","Marketing para profissionais"],["Same model, two professions","Mesmo modelo, duas profissões"],["corretor","dentista"]],
+ [["The Marketing family","Família Marketing"],["Same model, two professions","Mesmo modelo, duas profissões"],["corretor","dentista"]],
  [["The Urgente family","Família Urgente"],["Digital presence, fast and fixed-price","Presença digital rápida e com preço fechado"],["su","au"]],
- [["AI investing","IA de investimento"],["An AI that picks the strategy, on its way to becoming a fund","Uma IA que escolhe a estratégia, a caminho de virar um fundo"],["prumo"]],
+ [["AI investing","IA de investimento"],["An investment AI in development","Uma IA de investimentos em desenvolvimento"],["prumo"]],
  [["Community","Comunidade"],["Real engagement for the whole group","Engajamento real para o grupo todo"],["engajah"]],
  [["Media","Mídia"],["Faceless channels","Canais dark"],["his","ora","eco"]]
 ];
@@ -528,7 +528,7 @@ const PJ=[
  {id:"eco",s:7,a:700,b:2000,grp:"dark"},
  {id:"his",s:7,a:700,b:2000,grp:"dark"},
  {id:"ora",s:7,a:600,b:2000,grp:"dark"},
- {id:"prumo",s:10,a:10000,b:50000}
+ {id:"prumo",s:99,a:0,b:0}
 ];
 function pjMonth(p,m){if(m<p.s)return 0;if(m<=12){const span=Math.max(1,12-p.s);return p.a*(0.25+0.75*(m-p.s)/span)}if(p.s>12){const span=Math.max(1,24-p.s);return p.b*(0.25+0.75*(m-p.s)/span)}return p.a+(p.b-p.a)*(m-12)/12}
 const MONTHS=Array.from({length:24},(_,i)=>i+1);
@@ -581,7 +581,7 @@ function renderNew(){
  const order=GROUPS.flatMap(g=>g[2]);
  document.getElementById("dtabs").innerHTML=order.map(id=>`<button type="button" role="tab" data-det="${id}" aria-selected="${det===id}" title="${esc(CO[id].n)}">${logo(id)}<span>${esc(CO[id].n)}</span></button>`).join("");
  const c=CO[det],L3=lang==="pt"?["O que faz","Como fatura","Como funciona"]:["What it does","How it makes money","How it works"];
- document.getElementById("dpanel").innerHTML=`<div class="dhead">${logo(det)}<div><h3>${esc(c.n)}</h3><span class="st ${c.s==="live"?"live":c.s==="soon"?"soon":""}">${esc(stl(c))}</span></div></div><div class="dcols"><div><h4>${L3[0]}</h4><p>${esc(c.d[k()])}</p><ul>${c.b.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul></div><div><h4>${L3[1]}</h4><p>${esc(c.m[k()])}</p></div><div><h4>${L3[2]}</h4><ol>${c.h.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ol></div></div>${c.r?`<div class="dres"><h4>${lang==="pt"?"Prumo contra os melhores do mundo":"Prumo against the best in the world"}</h4><p class="dsub">${lang==="pt"?"R$ 10 mil aplicados em jan/2018, em reais, até dez/2025.":"R$ 10k invested in Jan 2018, in reais, until Dec 2025."}</p><div class="dkpi">${c.r.kpi.map(x=>`<div><b>${esc(x[k()])}</b><span>${esc(x[2][k()])}</span></div>`).join("")}</div>${c.r.rows.map(x=>`<div class="pb${x[3]?" hl":""}"><span>${esc(x[k()])}${x[3]?`<small>${lang==="pt"?"simulação":"simulation"}</small>`:""}</span><span class="track"><i style="width:${(x[2]/c.r.rows[0][2]*100).toFixed(1)}%"></i></span><span>R$ ${x[2].toLocaleString(lang==="pt"?"pt-BR":"en",{minimumFractionDigits:1})}${lang==="pt"?" mil":"k"}</span></div>`).join("")}<p class="hint">${esc(c.r.note[k()])}</p></div>`:""}`;
+ document.getElementById("dpanel").innerHTML=`<div class="dhead">${logo(det)}<div><h3>${esc(c.n)}</h3><span class="st ${c.s==="live"?"live":c.s==="soon"?"soon":""}">${esc(stl(c))}</span></div></div><div class="dcols"><div><h4>${L3[0]}</h4><p>${esc(c.d[k()])}</p><ul>${c.b.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul></div><div><h4>${L3[1]}</h4><p>${esc(c.m[k()])}</p></div><div><h4>${L3[2]}</h4><ol>${c.h.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ol></div></div>${c.r?`<div class="dres"><h4>${lang==="pt"?"Saturn 1.0 BR em backtest, jan/2018 a set/2026":"Saturn 1.0 BR backtest, Jan 2018 to Sep 2026"}</h4><p class="dsub">${lang==="pt"?"R$ 10 mil no início, mesmos 105 meses para todos. Simulação.":"R$ 10k at the start, the same 105 months for all. Simulation."}</p><div class="dkpi">${c.r.kpi.map(x=>`<div><b>${esc(x[k()])}</b><span>${esc(x[2][k()])}</span></div>`).join("")}</div>${c.r.rows.map(x=>`<div class="pb${x[3]?" hl":""}"><span>${esc(x[k()])}${x[3]?`<small>${lang==="pt"?"simulação":"simulation"}</small>`:""}</span><span class="track"><i style="width:${(x[2]/c.r.rows[0][2]*100).toFixed(1)}%"></i></span><span>${esc(x[4][k()])}</span></div>`).join("")}<p class="hint">${esc(c.r.note[k()])}</p></div>`:""}`;
  document.getElementById("aiteam").innerHTML=AIT.map(a=>`<div class="aim${a.hot?" hot":""}"><b>${esc(Array.isArray(a.n)?a.n[k()]:a.n)}</b><span>${esc(a.r[k()])}</span><p>${esc(a.d[k()])}</p></div>`).join("");
  document.getElementById("aiflow").innerHTML=AIF.map((f,i)=>`<li><i>${i+1}</i><b>${esc(f[0][k()])}</b><span>${esc(f[1][k()])}</span></li>`).join("");
  document.getElementById("aisp").innerHTML=AISP.map(x=>`<div><b>${esc(x[0][k()])}</b><span>${esc(x[1][k()])}</span></div>`).join("");
