@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splinter Studio Portfolio</title>
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="icon-192.png?v=2" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" sizes="180x180">
+<meta name="description" content="Projects, research and ideas from a small AI-native studio in Brazil: products, studies and media built with AI coding agents and a multi-model AI council.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;112,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a studio's build log shown to engineers, dense and exact
+   IDEA a Swiss railway timetable: each project is a departure with its line, status and stops
+   PICTURE the "how we build" map: AI models feed the council, the council ships the projects
+   COLOUR white ground, black ink, signal red for Grok and what matters, one grey
+   TYPE Archivo wide 800 for display + Archivo for text
+   LAYOUT laptop: title strip, map full width, then timetable rows; phone: stacked rows */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--grey:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f4f4f4,#171717);--red:#e4002b;--redink:light-dark(#c70026,#ff4d6a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{border-top:10px solid var(--red)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);border-bottom:2px solid var(--ink)}
+.brand{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
+.nav a{text-decoration:none;padding:10px 0}
+.nav a:hover{color:var(--redink)}
+.lang{display:inline-flex;border:2px solid var(--ink)}
+.lang button{font:600 14px Archivo,sans-serif;background:none;color:var(--ink);border:0;padding:8px 12px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,.nav a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2{font-family:Archivo;font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px);max-width:20ch}
+h2{font-size:clamp(26px,3.4vw,36px)}
+.lede{font-size:17px;max-width:64ch;margin:18px 0 0}
+.head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.figs{gap:0 16px}.figs div{padding:12px 0 4px}
+.figs b{display:block;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(26px,2.8vw,36px);line-height:1;white-space:nowrap}
+.figs span{font-size:14px;color:var(--grey)}
+.map{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1.1fr) 56px minmax(0,1.3fr);align-items:stretch;background:var(--soft);border-top:2px solid var(--ink);padding:20px}
+.col h3{font-size:14px;font-weight:600;color:var(--grey);margin:0 0 10px}
+.chip{display:flex;justify-content:space-between;gap:8px;align-items:baseline;background:var(--bg);border:1px solid var(--line);padding:9px 12px;margin-bottom:6px;font-size:15px}
+.chip small{color:var(--grey);font-size:13px;text-align:right}
+.chip.g{border:2px solid var(--red)}
+.chip.g strong{color:var(--redink)}
+.arrow{display:flex;align-items:center;justify-content:center}
+.arrow svg{width:40px;height:24px}
+.council{background:var(--ink);color:var(--bg);padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.council strong{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:22px;line-height:1.1}
+.council p{margin:0;font-size:14px;line-height:1.45}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.out .chip{margin:0}
+.sec{border-top:2px solid var(--ink)}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:20px}
+.sechead p{margin:0;color:var(--grey);max-width:60ch}
+.grok{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:1px solid var(--line)}
+.grok div{padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+.grok b{display:block;font-size:17px;margin-bottom:4px}
+.grok b::before{content:"";display:inline-block;width:10px;height:10px;background:var(--red);margin-right:8px}
+.grok p{margin:0;font-size:15px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,.9fr);gap:8px 28px;padding:22px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.line{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:15px}
+.line i{display:block;font-style:normal;font-weight:600;font-stretch:100%;color:var(--grey);font-size:13px;margin-top:4px}
+.row h3{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+.row .what{margin:0 0 8px}
+.row ul{margin:0;padding-left:18px;font-size:15px}
+.row li{margin-bottom:3px}
+.meta{font-size:14px}
+.tag{display:inline-block;border:1px solid var(--line);padding:2px 8px;margin:0 4px 6px 0;white-space:nowrap}
+.tag.g{border-color:var(--red);color:var(--redink);font-weight:600}
+.status{display:block;font-weight:600;margin-bottom:8px}
+.status::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--grey)}
+.status.live::before{background:#1a9e4b}.status.test::before{background:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.filters button{font:600 14px Archivo,sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.filters button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:0 28px}
+.next div{border-top:1px solid var(--line);padding:14px 0}
+.next time{font-weight:600;color:var(--redink);white-space:nowrap}
+.next p{margin:4px 0 0;font-size:15px}
+.rules{columns:2 300px;column-gap:28px;padding-left:18px;margin:0}
+.rules li{break-inside:avoid;margin-bottom:8px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 28px;padding:0;list-style:none}
+.flow li{flex:1 1 120px;background:var(--soft);border-top:4px solid var(--ink);padding:10px 12px;font-size:14px}
+.flow li b{display:block;font-size:16px}
+.flow li:last-child{border-top-color:var(--red)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.trio h3{font-size:20px;margin:0 0 8px;letter-spacing:-.01em;padding-top:12px;border-top:2px solid var(--ink)}
+.trio ul{margin:0;padding-left:18px;font-size:15px}
+.trio li{margin-bottom:6px}
+.roster{margin-top:28px;overflow-x:auto}
+.roster table{width:100%;border-collapse:collapse;font-size:15px}
+.roster th{text-align:left;font-weight:600;color:var(--grey);border-bottom:2px solid var(--ink);padding:8px 12px 8px 0}
+.roster td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
+.roster td:first-child{font-weight:600;white-space:nowrap}
+@media(max-width:900px){.trio{grid-template-columns:minmax(0,1fr)}}
+.stage{background:#0b0b0b;color:#f2f2f2;padding:clamp(28px,5vw,64px) clamp(16px,4vw,56px) 0;overflow:hidden}
+.stage .lab{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#a3a3a3;margin:0 0 6px}
+.stage h3{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(22px,3vw,34px);line-height:1.05;margin:0;max-width:22ch;text-wrap:balance}
+.stage h3 em{font-style:normal;color:#ff4d6a}
+.phones{display:flex;justify-content:center;align-items:flex-end;gap:clamp(10px,3vw,40px);margin-top:clamp(24px,4vw,48px)}
+.phone{flex:0 1 250px;aspect-ratio:39/50;border:8px solid #1c1c1c;border-bottom:0;border-radius:34px 34px 0 0;overflow:hidden;background:#000;box-shadow:0 0 0 1px #333,0 30px 80px rgba(228,0,43,.18);margin:0}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.phone.mid{flex-basis:290px;aspect-ratio:9/18}
+.stagecap{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border:1px solid var(--line);border-top:0;padding:14px clamp(16px,4vw,56px);font-size:14px;color:var(--grey)}
+.stagecap b{display:block;color:var(--ink);font-family:Archivo;font-stretch:112%;font-weight:800;font-size:16px}
+@media(max-width:640px){.stagecap{grid-template-columns:1fr}.phone{border-width:5px;border-radius:20px 20px 0 0}}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:28px;margin-top:36px;align-items:start}
+@media(max-width:820px){.duo{grid-template-columns:1fr}}
+.duo figure{margin:0}
+.duo img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.duo figcaption,.bars figcaption{font-size:14px;margin-top:10px;color:var(--grey)}
+.duo figcaption b,.bars figcaption b{display:block;color:var(--ink);font-family:Archivo;font-stretch:112%;font-weight:800;font-size:17px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:36px}
+.bars{margin:0;border-top:1px solid var(--line);padding-top:16px}
+.brow{display:grid;grid-template-columns:minmax(90px,150px) 1fr 56px;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.brow i{display:block;height:14px;background:var(--grey)}
+.brow.hl i{background:var(--red)}
+.brow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.bars small{display:block;color:var(--grey);font-size:13px;margin-top:8px;overflow-wrap:anywhere}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
+.res div{border-top:1px solid var(--line);padding:16px 0}
+.res b{display:block;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(22px,2.4vw,30px);line-height:1.1}
+.res strong{display:block;margin:6px 0 4px;font-size:16px}
+.res p{margin:0;font-size:15px}
+.res small,.next small{display:block;color:var(--grey);font-size:13px;margin-top:6px;overflow-wrap:anywhere}
+.note{border-left:4px solid var(--red);background:var(--soft);padding:10px 14px;font-size:15px;max-width:86ch;margin:0 0 16px}
+.built{display:block;color:var(--grey);margin-top:2px}
+footer{border-top:10px solid var(--ink);font-size:14px;color:var(--grey)}
+footer p{margin:0 0 6px}
+@media(max-width:900px){.map{grid-template-columns:minmax(0,1fr);gap:4px}.arrow svg{transform:rotate(90deg)}.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}.line{display:flex;gap:10px;align-items:baseline}.line i{margin:0}}
+@media(prefers-reduced-motion:no-preference){.chip.g{animation:pulse 2.4s ease-in-out 3}@keyframes pulse{50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <span class="brand">Splinter Studio</span>
+    <nav class="nav" aria-label="Sections">
+      <a href="#ai" data-i="nGrok">How we use AI</a>
+      <a href="#council" data-i="nCouncil">AI council</a>
+      <a href="#bots" data-i="nBots">Grok bots</a>
+      <a href="#demos" data-i="nDemo">Demos</a>
+      <a href="#projects" data-i="nProj">Projects</a>
+      <a href="#results" data-i="nResu">Results</a>
+      <a href="#research" data-i="nRes">Method</a>
+      <a href="#ideas" data-i="nIdeas">Ideas</a>
+      <a href="#next" data-i="nNext">What's next</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-en" type="button" aria-pressed="true">EN</button>
+      <button id="lang-pt" type="button" aria-pressed="false">PT</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band"><div class="wrap">
+  <div class="head">
+    <div>
+      <h1 data-i="h1">A small Brazilian studio that builds real products and research with AI</h1>
+      <p class="lede" data-i="lede">We run several small businesses at once: express websites, a CRM for real-estate agents, faceless video channels, a consulting brand and a long-running market research study. Every one of them was built with AI: coding agents write and review the code, a council of models debates and forecasts, and AI runs inside the products themselves. Here is what we have built so far, and how.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+
+  <div class="map" aria-label="How we build">
+    <div class="col">
+      <h3 data-i="mModels">Models</h3>
+      <div class="chip"><span>Grok</span><small data-i="mGrok">API, Build CLI, bot, Imagine</small></div>
+      <div class="chip"><span>Claude</span><small data-i="mClaude">Claude Code agents</small></div>
+      <div class="chip"><span>Codex</span><small data-i="mCodex">root agent, reviews</small></div>
+      <div class="chip"><span>Gemini</span><small data-i="mGemini">council member</small></div>
+      <div class="chip"><span>Local Qwen</span><small data-i="mQwen">Ollama, offline</small></div>
+    </div>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12h30M24 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+    <div class="council">
+      <strong data-i="cTitle">Conselho + Tríade</strong>
+      <p data-i="cText">One room where the models answer the same question, vote, forecast and hand work to each other. Every event goes to a hash-chained log. Model output is treated as data, never executed.</p>
+    </div>
+    <div class="arrow" aria-hidden="true"><svg viewBox="0 0 40 24"><path d="M2 12h30M24 4l10 8-10 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></div>
+    <div class="col">
+      <h3 data-i="mOut">What it ships</h3>
+      <div class="out" id="outs"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band sec" id="ai"><div class="wrap">
+  <div class="sechead"><h2 data-i="gTitle">How AI works with us</h2><p data-i="gSub">Five layers, all in daily use.</p></div>
+  <div class="grok" id="grokList"></div>
+</div></section>
+
+<section class="band sec" id="council"><div class="wrap">
+  <div class="sechead"><h2 data-i="kTitle">The AI council and the Tríade, in depth</h2><p data-i="kSub">Our own system for making several AIs think, decide and build together. About 400 automated tests cover it.</p></div>
+  <ol class="flow" id="flow"></ol>
+  <div class="trio" id="trio"></div>
+  <div class="roster"><table class="stack"><thead><tr><th data-i="kM">Member</th><th data-i="kR">How it connects</th><th data-i="kJ">Role</th></tr></thead><tbody id="roster"></tbody></table></div>
+</div></section>
+
+<section class="band sec" id="bots"><div class="wrap">
+  <div class="sechead"><h2 data-i="bTitle">Our Grok bots and how we split the work</h2><p data-i="bSub">Grok is the project manager of our companies. Its bots are organised in assembly lines; each line has a manager bot that owns the deliveries.</p></div>
+  <div class="roster"><table class="stack"><thead><tr><th data-i="bL">Line</th><th data-i="bB">Bots</th><th data-i="bW">What the line does</th></tr></thead><tbody id="botLines"></tbody></table></div>
+  <div class="roster"><table class="stack"><thead><tr><th data-i="bK">Kind of task</th><th data-i="bG">Goes to</th><th data-i="bH">How</th></tr></thead><tbody id="botRoute"></tbody></table></div>
+  <div class="trio" id="botRules" style="margin-top:28px"></div>
+</div></section>
+
+<section class="band sec" id="demos"><div class="wrap">
+  <div class="sechead"><h2 data-i="dTitle">See it</h2><p data-i="dSub">Real screens and pieces from the products below. The sample apps use fictional brands and sample data.</p></div>
+  <div class="stage">
+    <p class="lab" data-i="d0">Installable apps, built on one shared base</p>
+    <h3><span data-i="d0h">Three brands, three looks,</span> <em data-i="d0e">one codebase.</em></h3>
+    <div class="phones">
+      <figure class="phone"><img src="img/phone-amago.jpg" width="520" height="667" loading="lazy" alt="Sample app for a fictional pilates studio, dark with lime accents"></figure>
+      <figure class="phone mid"><img src="img/phone-calida.jpg" width="520" height="1125" loading="lazy" alt="Sample app for a fictional skincare brand, warm peach tones"></figure>
+      <figure class="phone"><img src="img/phone-quintal.jpg" width="520" height="667" loading="lazy" alt="Sample app for a fictional organic market, green and cream"></figure>
+    </div>
+  </div>
+  <div class="stagecap">
+    <div><b data-i="d2a">Clinic</b><span data-i="d2x">Fictional brand, sample data.</span></div>
+    <div><b data-i="d2b">Shop</b><span data-i="d2y">Catalogue, bag and weekly ritual.</span></div>
+    <div><b data-i="d2c">Weekly market</b><span data-i="d2z">Orders with a cut-off time.</span></div>
+  </div>
+  <div class="duo">
+    <figure><img src="img/app-urgente.jpg" width="640" height="1023" loading="lazy" alt="App Urgente landing page showing a sample installable app on a phone"><figcaption><b>App Urgente</b><span data-i="d1">Landing page with live sample apps the visitor can switch between.</span></figcaption></figure>
+    <figure><img src="img/site-urgente-posts.jpg" width="1400" height="583" loading="lazy" alt="Three social media covers for Site Urgente in a collage style"><figcaption><b>Site Urgente</b><span data-i="d3">Launch covers: AI-generated images, composed and reviewed by the AI team, approved by the founders.</span></figcaption></figure>
+  </div>
+  <div class="charts">
+    <figure class="bars"><figcaption><b data-i="c1t">Forecast scoreboard (Brier score, lower is better)</b></figcaption>
+      <div class="brow hl"><span data-i="c1a">Council</span><i style="width:46.8%"></i><span>0.195</span></div>
+      <div class="brow"><span data-i="c1b">Base rate</span><i style="width:65.7%"></i><span>0.274</span></div>
+      <div class="brow"><span data-i="c1c">Best member</span><i style="width:34.8%"></i><span>0.145</span></div>
+      <div class="brow"><span data-i="c1d">Local 9B model</span><i style="width:55.2%"></i><span>0.230</span></div>
+      <div class="brow"><span data-i="c1e">Local 4B model</span><i style="width:100%"></i><span>0.417</span></div>
+      <small data-i="c1n">14 resolved questions; small sample, preliminary. Source: data/collaboration/ai-council-v3/previsoes.jsonl</small></figure>
+    <figure class="bars"><figcaption><b data-i="c2t">Direction accuracy across 54 assets</b></figcaption>
+      <div class="brow hl"><span data-i="c2a">Model</span><i style="width:54.33%"></i><span>54.33%</span></div>
+      <div class="brow"><span data-i="c2b">Baseline</span><i style="width:53.66%"></i><span>53.66%</span></div>
+      <small data-i="c2n">22,120 of 40,711 calls right. A small edge, shown as it is. Source: docs/MULTIDOMINIO-INVESTIMENTOS.md</small></figure>
+  </div>
+</div></section>
+
+<section class="band sec" id="projects"><div class="wrap">
+  <div class="sechead"><h2 data-i="pTitle">Projects</h2><p data-i="pSub">Source code is private; we are happy to walk the Grok team through any repository.</p></div>
+  <div class="filters" id="filters" role="group" aria-label="Filter"></div>
+  <div id="list"></div>
+</div></section>
+
+<section class="band sec" id="results"><div class="wrap">
+  <div class="sechead"><h2 data-i="sTitle">Prumo: results so far</h2><p data-i="sSub">Every number comes from a report in the study's repository; the file is named under each one.</p></div>
+  <p class="note" data-i="sNote">Read this first. Everything here is simulation on paper: R$ 10,000 hypothetical per scenario, before tax, costs stated in each report. Most periods had already been seen when the rules were chosen, so these are preliminary findings, not proof. No strategy is approved, no real order was ever placed, and past results do not guarantee future ones.</p>
+  <div class="res" id="resList"></div>
+</div></section>
+
+<section class="band sec" id="research"><div class="wrap">
+  <div class="sechead"><h2 data-i="rTitle">How we keep research honest</h2><p data-i="rSub">Prumo is run like a preregistered study, not a backtest hunt.</p></div>
+  <ul class="rules" id="rules"></ul>
+</div></section>
+
+<section class="band sec" id="ideas"><div class="wrap">
+  <div class="sechead"><h2 data-i="iTitle">Ideas</h2><p data-i="iSub">Not built yet. Listed so nobody mistakes them for results.</p></div>
+  <div class="next" id="ideaList"></div>
+</div></section>
+
+<section class="band sec" id="next"><div class="wrap">
+  <div class="sechead"><h2 data-i="xTitle">What's next</h2><p data-i="xSub">Dates are our current plan.</p></div>
+  <div class="next" id="nextList"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p data-i="f1">Splinter Studio, Brazil. Built with AI: Claude, Codex, Grok, Gemini, Cursor and local models.</p>
+  <p data-i="f2">This page lives in a GitHub repository and is updated as the projects move. Last update: December 2026.</p>
+</div></footer>
+
+<script>
+{
+const T={
+ en:{},
+ pt:{nDemo:"Demonstrações",dTitle:"Veja funcionando",dSub:"Telas e peças reais dos produtos abaixo. Os apps de exemplo usam marcas fictícias e dados de exemplo.",d1:"Página de vendas com apps de exemplo ao vivo, que o visitante troca na hora.",d0:"Apps instaláveis, feitos sobre uma base comum",d0h:"Três marcas, três visuais,",d0e:"um só código.",d2a:"Clínica",d2x:"Marca fictícia, dados de exemplo.",d2b:"Loja",d2y:"Catálogo, sacola e ritual da semana.",d2c:"Feira semanal",d2z:"Pedidos com horário de corte.",d3:"Capas de lançamento: imagens geradas por IA, compostas e revisadas pelo time de IAs, aprovadas pelos fundadores.",c1t:"Placar de previsões (Brier, quanto menor, melhor)",c1a:"Conselho",c1b:"Taxa base",c1c:"Melhor membro",c1d:"Modelo local 9B",c1e:"Modelo local 4B",c1n:"14 perguntas resolvidas; amostra pequena, preliminar. Fonte: data/collaboration/ai-council-v3/previsoes.jsonl",c2t:"Acerto de direção em 54 ativos",c2a:"Modelo",c2b:"Referência",c2n:"22.120 acertos em 40.711 chamadas. Vantagem pequena, mostrada como é. Fonte: docs/MULTIDOMINIO-INVESTIMENTOS.md",nGrok:"Como usamos IA",nProj:"Projetos",nResu:"Resultados",nRes:"Método",nIdeas:"Ideias",nNext:"Próximos passos",nCouncil:"Conselho de IAs",nBots:"Bots do Grok",bTitle:"Nossos bots do Grok e como dividimos o trabalho",bSub:"O Grok é o gestor de projetos das nossas empresas. Os bots são organizados em esteiras; cada esteira tem um bot gerente, dono das entregas.",bL:"Esteira",bB:"Bots",bW:"O que a esteira faz",bK:"Tipo de tarefa",bG:"Vai para",bH:"Como",kTitle:"O conselho de IAs e a Tríade, em detalhe",kSub:"Nosso próprio sistema para fazer várias IAs pensarem, decidirem e construírem juntas. Cerca de 400 testes automáticos cobrem esse sistema.",kM:"Membro",kR:"Como se conecta",kJ:"Papel",
+  h1:"Um pequeno estúdio brasileiro que constrói produtos e pesquisas reais com IA",
+  lede:"Tocamos vários negócios ao mesmo tempo: sites expressos, um CRM para corretores de imóveis, canais de vídeo sem rosto, uma marca de consultoria e um estudo de mercado de longo prazo. Tudo isso foi construído com IA: agentes de código escrevem e revisam, um conselho de modelos debate e faz previsões, e a IA roda dentro dos próprios produtos. Aqui está o que já construímos, e como.",
+  mModels:"Modelos",mGrok:"API, Build CLI, bot, Imagine",mClaude:"agentes Claude Code",mCodex:"agente raiz, revisões",mGemini:"membro do conselho",mQwen:"Ollama, offline",
+  cTitle:"Conselho + Tríade",cText:"Uma sala onde os modelos respondem à mesma pergunta, votam, fazem previsões e passam trabalho uns aos outros. Cada evento vai para um registro encadeado por hash. A saída dos modelos é tratada como dado, nunca executada.",
+  mOut:"O que sai dali",gTitle:"Como a IA trabalha com a gente",gSub:"Cinco camadas, todas em uso no dia a dia.",
+  pTitle:"Projetos",pSub:"O código é privado; mostramos qualquer repositório ao time do Grok com prazer.",
+  rTitle:"Como mantemos a pesquisa honesta",rSub:"O Prumo funciona como estudo pré-registrado, não como caça a backtest.",
+  sTitle:"Prumo: resultados até agora",sSub:"Cada número sai de um relatório no repositório do estudo; o arquivo aparece embaixo de cada um.",
+  sNote:"Leia isto antes. Tudo aqui é simulação no papel: R$ 10.000 hipotéticos por cenário, antes de impostos, com os custos declarados em cada relatório. A maior parte dos períodos já tinha sido vista quando as regras foram escolhidas, então são achados preliminares, não prova. Nenhuma estratégia está aprovada, nenhuma ordem real foi feita, e resultado passado não garante resultado futuro.",
+  iTitle:"Ideias",iSub:"Ainda não construídas. Ficam aqui para ninguém confundir com resultado.",
+  xTitle:"Próximos passos",xSub:"As datas são o plano atual.",
+  f1:"Splinter Studio, Brasil. Feito com IA: Claude, Codex, Grok, Gemini, Cursor e modelos locais.",
+  f2:"Esta página fica num repositório do GitHub e é atualizada conforme os projetos avançam. Última atualização: dezembro de 2026."}
+};
+document.querySelectorAll('[data-i]').forEach(e=>{T.en[e.dataset.i]=e.textContent});
+
+const L={all:["All","Todos"],ai:["AI systems","Sistemas de IA"],biz:["Products","Produtos"],media:["Media","Mídia"],ops:["Internal tools","Ferramentas internas"],
+ live:["In use","Em uso"],test:["Testing","Em teste"],build:["Building","Em construção"],research:["Research running","Pesquisa em andamento"],done:["Completed","Concluído"],
+ built:["Built","Construção"],src:["Source","Fonte"],idea:["Idea","Ideia"],talk:["In discussion","Em discussão"]};
+
+const figs=[["2,700+",["automated tests across the studio","testes automáticos no estúdio"]],["5",["models in the council","modelos no conselho"]],["19",["projects and studies","projetos e estudos"]],["4",["AI coding agents on our repos","agentes de IA programando nos repositórios"]]];
+
+const grok=[
+ [["AI coding agents build everything","Agentes de IA constroem tudo"],["Claude Code, Codex, Cursor and Grok Build write, test and review the code of every product here, each on its own branch, under contracts set by a root agent.","Claude Code, Codex, Cursor e Grok Build escrevem, testam e revisam o código de todos os produtos daqui, cada um na sua branch, sob contratos definidos por um agente raiz."]],
+ [["A council of models decides and forecasts","Um conselho de modelos decide e prevê"],["Grok (xAI API, Build CLI and a bot over MCP), Claude, Codex, Gemini and a local Qwen answer, vote and make scored forecasts in one audited room.","Grok (API da xAI, Build CLI e um bot via MCP), Claude, Codex, Gemini e um Qwen local respondem, votam e fazem previsões pontuadas numa sala auditada."]],
+ [["AI inside the products","IA dentro dos produtos"],["Site previews generated from a briefing, client messages and listing ads for real-estate agents, spreadsheets described in plain Portuguese.","Prévias de sites geradas a partir do briefing, mensagens e anúncios para corretores, planilhas descritas em português."]],
+ [["AI-made media","Mídia feita com IA"],["Clips from Grok Imagine, local text-to-speech, word-level captions from Whisper and programmatic motion videos for our channels and brands.","Clipes do Grok Imagine, narração local por TTS, legendas palavra a palavra com Whisper e vídeos animados programáticos para nossos canais e marcas."]],
+ [["Grok bots manage the projects","Bots do Grok gerenciam os projetos"],["Our companies are organised in assembly lines of Grok bots, each with a manager. One bot is the single contact with the coding agents; the founders only decide and approve.","Nossas empresas são organizadas em esteiras de bots do Grok, cada uma com um gerente. Um bot é o único contato com os agentes de código; os fundadores só decidem e aprovam."]]
+];
+
+const P=[
+ {g:"ai",s:"live",n:"Splinter Conselho + Tríade",line:"AI-01",grok:1,
+  en:["A multi-model council and an agent-to-agent delivery layer.",["Rooms where Grok, Claude, Codex, Gemini and a local Qwen answer the same question","Proposal, vote, runoff, joint draft and consensus with a quorum of 3","Forecasts scored with Brier and log scores; the council's blend weights each member by past accuracy","Tríade: addressed, persistent hand-offs between Codex, Claude and Grok, with a cap against bot ping-pong","Live web check pulls public sources before answering current-events questions","A desktop chat window, a read-only progress panel and a watchdog that restarts the bridge after a reboot"]],
+  pt:["Um conselho de vários modelos e uma camada de entrega entre agentes.",["Salas onde Grok, Claude, Codex, Gemini e um Qwen local respondem à mesma pergunta","Proposta, voto, segundo turno, rascunho conjunto e consenso com quórum de 3","Previsões pontuadas com Brier e log score; a média do conselho pesa cada membro pelo acerto passado","Tríade: entregas endereçadas e persistentes entre Codex, Claude e Grok, com limite contra pingue-pongue de bots","Checagem na web busca fontes públicas antes de responder sobre fatos atuais","Uma janela de conversa no desktop, um painel de progresso só de leitura e um vigia que religa a ponte depois de reiniciar o PC"]],
+  t:["Python","xAI API","Grok Build","MCP","Claude Code","Codex CLI","Gemini API","Ollama","~400 tests"],
+  b:["Forecast scoreboard Oct 22, shared room Oct 25, Tríade Nov 21, 2026 (dated design docs)","Placar de previsões em 22/10, sala compartilhada em 25/10, Tríade em 21/11/2026 (documentos datados)"]},
+ {g:"ai",s:"research",n:"Prumo",line:"AI-02",grok:1,
+  en:["Prumo (formerly Splinter Análise): paper-only research on whether simple, causal signals beat a baseline in crypto, US stocks and IPOs.",["1, 7 and 30-day horizons with a stated target of 70% directional accuracy, confirmed on an independent sample","Point-in-time SEC EDGAR fundamentals, Binance, CoinMetrics, FRED, ECB rates and public news and attention data","Simulated BRL portfolios measured against CDI and SPY, with 1% rebalance cost","The first prospective paper test (Oct 23 to Dec 4, 2026) was closed for an operational failure; no strategy is approved yet","Execution is blocked in code: no AI profile may trade or move money"]],
+  pt:["Prumo (antes Splinter Análise): pesquisa só no papel sobre se sinais simples e causais batem uma referência em cripto, ações dos EUA e IPOs.",["Horizontes de 1, 7 e 30 dias com meta declarada de 70% de acerto de direção, confirmada em amostra independente","Fundamentos da SEC EDGAR no ponto do tempo, Binance, CoinMetrics, FRED, câmbio do BCE e dados públicos de notícias e atenção","Carteiras simuladas em reais, medidas contra CDI e SPY, com custo de 1% por rebalanceamento","O primeiro teste prospectivo no papel (23/10 a 04/12/2026) foi encerrado por falha operacional; nenhuma estratégia aprovada ainda","Execução bloqueada no código: nenhum perfil de IA pode operar ou movimentar dinheiro"]],
+  t:["Python","scikit-learn","SEC EDGAR","CoinMetrics","~1,760 tests"],
+  b:["Protocols and reports dated Oct 15 to Dec 4, 2026","Protocolos e relatórios datados de 15/10 a 04/12/2026"]},
+ {g:"biz",s:"test",n:"Site Urgente",line:"BIZ-01",
+  en:["Express websites for small businesses: a fixed package, live in 48 business hours.",["Order, domain check (.com / .com.br), Pix payment and a structured briefing in one flow","AI-generated site preview from the briefing, run as a job queue on a cron, with customer revisions","Delivery clock that tracks the 48-hour promise and pauses while waiting on the customer","Production panel for approving previews and publishing","Ad creatives generated by script as previews for approval"]],
+  pt:["Sites expressos para pequenos negócios: pacote fechado, no ar em 48 horas úteis.",["Pedido, consulta de domínio (.com / .com.br), pagamento por Pix e briefing estruturado num fluxo só","Prévia do site gerada por IA a partir do briefing, numa fila de jobs com cron, com revisões do cliente","Relógio de entrega que acompanha a promessa de 48 horas e pausa enquanto espera o cliente","Painel de produção para aprovar prévias e publicar","Criativos de anúncio gerados por script, como prévias para aprovação"]],
+  t:["Cloudflare Workers","D1","Cron","Pix (Asaas)","LLM previews","Vitest"],
+  b:["Version 0.3.0: commits from Nov 26 to Nov 29, 2026","Versão 0.3.0: commits de 26/11 a 29/11/2026"]},
+ {g:"biz",s:"test",n:"App Urgente + MKT do Corretor",line:"BIZ-02",
+  en:["A reusable PWA template; its first product is a pocket CRM for Brazilian real-estate agents.",["Brand, entities, pipeline stages and dashboard come from one config file","Clients, pipeline from new lead to closed, follow-up reminders, visit schedule and WhatsApp links","Financing calculator, guided listing form, deal checklists and AI-written client messages and listing ads","LGPD built in: consent, my-data download, account deletion and access log","Promo Reels rendered from HTML with Playwright and ffmpeg","Lara, an in-app secretary for the agent: floating chat and reminders (building)","App Urgente base: 126 end-to-end checks passing locally on Nov 26, 2026"]],
+  pt:["Um modelo de PWA reutilizável; o primeiro produto é um CRM de bolso para corretores de imóveis.",["Marca, entidades, etapas do funil e painel saem de um único arquivo de configuração","Clientes, funil do lead ao fechamento, lembretes de retorno, agenda de visitas e links de WhatsApp","Calculadora de financiamento, cadastro guiado de imóvel, checklists de negócio e mensagens e anúncios escritos por IA","LGPD de fábrica: consentimento, download dos meus dados, exclusão de conta e registro de acesso","Reels promocionais renderizados de HTML com Playwright e ffmpeg","Lara, a secretária do corretor dentro do app: conversa flutuante e lembretes (em construção)","Base do App Urgente: 126 verificações de ponta a ponta passando localmente em 26/11/2026"]],
+  t:["Preact","Vite","Hono","Cloudflare Pages","D1","PWA"],
+  b:["MKT do Corretor: commits from Nov 26 to Dec 5, 2026","MKT do Corretor: commits de 26/11 a 05/12/2026"]},
+ {g:"media",s:"live",n:"Canais Dark",line:"MED-01",grok:1,
+  en:["Production pipelines for faceless YouTube Shorts and TikTok channels: history, horror and more.",["Script to video: local TTS narration normalised to -16 LUFS","Word-level timing with faster-whisper drives animated word-by-word captions","Clips from Grok Imagine, cut every 2.5 to 7 seconds into 9:16","GPU upscaling, hardware encoding and QA scripts for text margins and edit plans"]],
+  pt:["Pipelines de produção para canais sem rosto no YouTube Shorts e TikTok: história, terror e mais.",["Do roteiro ao vídeo: narração TTS local normalizada em -16 LUFS","Tempo por palavra com faster-whisper gera legendas animadas palavra por palavra","Clipes do Grok Imagine, cortados a cada 2,5 a 7 segundos em 9:16","Upscaling na GPU, codificação por hardware e scripts de QA para margens de texto e planos de edição"]],
+  t:["Grok Imagine","Python","Kokoro / Piper TTS","faster-whisper","ffmpeg"],
+  b:["Approved preview batch dated Nov 27, 2026","Lote de prévias aprovado em 27/11/2026"]},
+ {g:"media",s:"test",n:"Publicador de Reels",line:"MED-02",
+  en:["Free, automatic Instagram Reels publishing from an approved queue.",["Reads the queue from Google Sheets and the video and caption from Drive","State machine per post with retries, locks and recovery","Signed, expiring video URLs for the official Instagram Graph API","Caption checks against Meta limits and a dry-run plan route"]],
+  pt:["Publicação automática e gratuita de Reels no Instagram a partir de uma fila aprovada.",["Lê a fila no Google Sheets e o vídeo e a legenda no Drive","Máquina de estados por post com tentativas, travas e recuperação","URLs de vídeo assinadas e com validade para a Graph API oficial do Instagram","Checagem da legenda pelos limites da Meta e rota de simulação"]],
+  t:["Cloudflare Workers","D1","Graph API","Vitest"]},
+ {g:"media",s:"build",n:"Krona",line:"MED-03",
+  en:["Website and motion pieces for our business advisory brand.",["Site with bottom-sheet content, an interactive 3D cube and the mascot Kroninha","Programmatic 1080×1920 motion videos: HTML animation rendered frame by frame","Music and sound effects synthesised in code; versioned, approved drafts"]],
+  pt:["Site e peças animadas da nossa marca de consultoria empresarial.",["Site com conteúdo em painéis, cubo 3D interativo e o mascote Kroninha","Vídeos animados programáticos em 1080×1920: animação HTML renderizada quadro a quadro","Música e efeitos sonoros sintetizados em código; versões aprovadas guardadas"]],
+  t:["HTML/CSS/JS","Playwright","ffmpeg","numpy audio"],
+  b:["75-second motion briefed on Dec 3, 2026","Motion de 75 segundos com briefing de 03/12/2026"]},
+ {g:"ai",s:"live",n:"Splinter Remote",line:"AI-03",grok:1,
+  en:["An iPhone app to run our own PC, the AI council and our AI subscriptions from anywhere.",["Passkey login with Face ID, per-device sessions and revocation","Live CPU, RAM and GPU readings; remote desktop with touch gestures; file editing with conflict checks","Usage tracking for the Grok, Claude, Codex and Gemini plans","Mobile client for the Conselho and the Grok-bot hand-off","Modules written by Claude Code sessions under contracts set by a Codex root agent"]],
+  pt:["Um app de iPhone para comandar nosso próprio PC, o conselho de IAs e as assinaturas de IA de qualquer lugar.",["Login por passkey com Face ID, sessões por aparelho e revogação","CPU, RAM e GPU ao vivo; área de trabalho remota com gestos; edição de arquivos com checagem de conflito","Acompanhamento de uso dos planos Grok, Claude, Codex e Gemini","Cliente móvel do Conselho e da passagem de tarefas ao bot do Grok","Módulos escritos por sessões do Claude Code sob contratos definidos por um agente raiz do Codex"]],
+  t:["FastAPI","PWA","WebAuthn","~630 tests"],
+  b:["Version 0.1.0 on Nov 22, version 0.9.17 on Dec 5, 2026: two weeks (changelog)","Versão 0.1.0 em 22/11, versão 0.9.17 em 05/12/2026: duas semanas (changelog)"]},
+ {g:"ai",s:"build",n:"Assistente de Planilhas",line:"AI-04",
+  en:["Describe a spreadsheet in Portuguese and get a ready Excel file.",["The model returns a declarative JSON spec, never executable code","Strict validation: whitelisted formulas, no external links, size limits","Up to 6 tabs, cross-tab references, dropdowns, formats and charts","Unsupported requests come back as questions instead of silent substitutions"]],
+  pt:["Descreva uma planilha em português e receba um Excel pronto.",["O modelo devolve uma especificação JSON declarativa, nunca código executável","Validação rígida: fórmulas em lista permitida, sem links externos, limites de tamanho","Até 6 abas, referências entre abas, listas suspensas, formatos e gráficos","Pedidos não suportados voltam como perguntas, sem trocas silenciosas"]],
+  t:["Python","Node","Local LLM"]},
+ {g:"ops",s:"test",n:"Diário de Anúncios",line:"OPS-01",
+  en:["One daily log of paid-traffic numbers across all our companies.",["Normalised rows: São Paulo time, money in cents, explicit zeros","Idempotent upserts with conflict detection","Profit after ads, CPA and spend-ceiling alerts per company","Safe by default: dry-run plans, no live writes until switched on"]],
+  pt:["Um registro diário dos números de tráfego pago de todas as empresas.",["Linhas normalizadas: horário de São Paulo, dinheiro em centavos, zeros explícitos","Gravações idempotentes com detecção de conflito","Lucro após anúncios, CPA e alertas de teto de gasto por empresa","Seguro por padrão: planos de simulação, sem gravação real até ser ligado"]],
+  t:["Node.js","node:test","Sheets API"]},
+ {g:"ops",s:"build",n:"Central",line:"OPS-02",
+  en:["Our day-to-day command center: today's tasks, projects, messages and approvals.",["Free-text commands in Portuguese become typed, validated actions","Trusted-device login, Argon2id passwords and an audit trail","Runs on Node + Postgres or on Cloudflare Workers + D1","Optional LLM path for commands, off unless configured"]],
+  pt:["Nossa central do dia a dia: tarefas de hoje, projetos, mensagens e aprovações.",["Comandos em texto livre em português viram ações tipadas e validadas","Login por dispositivo confiável, senhas Argon2id e trilha de auditoria","Roda em Node + Postgres ou em Cloudflare Workers + D1","Caminho opcional por LLM para os comandos, desligado sem configuração"]],
+  t:["React 19","Fastify","Postgres","Cloudflare","CI"]},
+ {g:"ops",s:"live",n:"Station",line:"OPS-03",
+  en:["A management PWA over Google Sheets where tasks are assigned to people and to AI agents.",["Projects, tasks and approvals, with a reviewed-by-AI field","New projects from templates, with tasks routed to Claude, Gemini, Codex or Grok","Passkey login and a FastAPI bridge to Apps Script with an audited trail"]],
+  pt:["Um PWA de gestão sobre Google Sheets em que tarefas vão para pessoas e para agentes de IA.",["Projetos, tarefas e aprovações, com campo de revisão por IA","Novos projetos a partir de modelos, com tarefas para Claude, Gemini, Codex ou Grok","Login por passkey e ponte FastAPI para o Apps Script com trilha auditada"]],
+  t:["FastAPI","Apps Script","PWA","WebAuthn"]},
+ {g:"ai",s:"live",n:"Coordenação Codex–Claude",line:"AI-05",
+  en:["A file-based mailbox that lets two coding agents propose, review and sign off each other's work with no human relaying messages.",["Every message is a file with its real UTC time and SHA-256","Received is not reviewed: each review is recorded with a decision and a reason","Checkpoints hash the plan and the code before a critical step; a new message or changed code invalidates them","Agents reserve a shared file before editing and release it after","A hook reminds each session of pending messages without locking anything"]],
+  pt:["Uma caixa de mensagens em arquivos que permite a dois agentes de código propor, revisar e aprovar o trabalho um do outro sem um humano repassando mensagens.",["Cada mensagem é um arquivo com hora UTC real e SHA-256","Recebido não é revisado: cada revisão fica registrada com decisão e motivo","Checkpoints calculam o hash do plano e do código antes de uma etapa crítica; mensagem nova ou código alterado os invalida","Os agentes reservam um arquivo compartilhado antes de editar e liberam ao terminar","Um hook lembra cada sessão das mensagens pendentes sem travar nada"]],
+  t:["Python","SHA-256","Claude Code hooks","Codex CLI"],
+  b:["In use since Oct 14, 2026; fast flow adopted Oct 16","Em uso desde 14/10/2026; fluxo rápido adotado em 16/10"]},
+ {g:"ai",s:"live",n:"IA Local",line:"AI-06",
+  en:["A local AI client for Ollama and LM Studio, with modes you switch by command.",["Four modes: fast, balanced, coding and analysis","Switching a mode unloads the models from both servers before loading the new one","Prototype that turns commercial CSV files into reports","The council's local Qwen is loaded by hand; when it is not loaded the round records it as unavailable and goes on"]],
+  pt:["Um cliente de IA local para Ollama e LM Studio, com modos trocados por comando.",["Quatro modos: rápida, equilibrada, programação e análise","Trocar de modo descarrega os modelos dos dois servidores antes de carregar o novo","Protótipo que transforma CSVs comerciais em relatórios","O Qwen local do conselho é carregado à mão; sem ele carregado, a rodada registra a indisponibilidade e segue"]],
+  t:["Python","Ollama","LM Studio","Qwen"]},
+ {g:"ai",s:"done",n:"Bateria de capacidades de modelos",line:"AI-07",
+  en:["A nine-test battery to decide which model gets which job, checked locally instead of by agreement between models.",["Finance maths: 3 of 3 right, recomputed in Python","Code review: found the 3 planted bugs (look-ahead, linear CDI, wrong drawdown divisor) and invented none","Web research: refused to make up a regulation that does not exist","Data analysis on 240 rows: 7 of 7 exact figures; chart reading: 8 values correct","Outcome: Gemini took static ad creatives, sourced research, extraction and image reading"]],
+  pt:["Uma bateria de nove testes para decidir qual modelo faz qual trabalho, conferida localmente e não por concordância entre modelos.",["Matemática financeira: 3 de 3 certos, recalculados em Python","Revisão de código: achou os 3 bugs plantados (look-ahead, CDI linear, divisor errado da queda) e não inventou nenhum","Pesquisa na web: recusou inventar uma norma que não existe","Análise de 240 linhas de dados: 7 de 7 números exatos; leitura de gráfico: 8 valores corretos","Resultado: o Gemini ficou com criativos estáticos, pesquisa com fonte, extração e leitura de imagens"]],
+  t:["Gemini","Claude Code","Python"],
+  b:["One day: Nov 22, 2026","Um dia: 22/11/2026"]},
+ {g:"ops",s:"live",n:"Esteiras de bots no Grok",line:"OPS-04",grok:1,
+  en:["Grok is the project manager of our companies: bots organised in assembly lines, each line with a manager.",["Lines for programming, social media, faceless channels, reception, production and delivery, ads management, control and information","One bot, Lucius, is the single contact between the coding agents and the Grok bots, through the Tríade","A finance bot receives every newly approved cost; two assistant bots bring decisions and the weekly report to the founders","People decide, approve, pay and publish; bots prepare everything else"]],
+  pt:["O Grok é o gestor de projetos das nossas empresas: bots organizados em esteiras, cada esteira com um gerente.",["Esteiras de programação, social media, canais sem rosto, recepção, produção e entrega, gestão de anúncios, controle e informação","Um bot, o Lucius, é o único contato entre os agentes de código e os bots do Grok, pela Tríade","Um bot financeiro recebe todo custo novo aprovado; dois bots assistentes levam decisões e o relatório semanal aos fundadores","Pessoas decidem, aprovam, pagam e publicam; os bots preparam todo o resto"]],
+  t:["Grok bots","MCP","Google Drive"],
+  b:["Structure recorded on Nov 22, 2026","Estrutura registrada em 22/11/2026"]},
+ {g:"ops",s:"live",n:"Painel Empresas",line:"OPS-05",
+  en:["The companies' operating panel on Google Sheets and Apps Script: the data layer behind Station.",["63 Apps Script files: rules, schema, store, agenda and audit","Timed triggers every minute, every 15 minutes, every hour and at midnight build the agenda and apply answers","An audit module checks who changed what and keeps receipts","Authenticated read routes serve the Station app"]],
+  pt:["O painel de operação das empresas em Google Sheets e Apps Script: a camada de dados por trás do Station.",["63 arquivos de Apps Script: regras, esquema, armazenamento, agenda e auditoria","Gatilhos a cada minuto, a cada 15 minutos, a cada hora e à meia-noite montam a agenda e aplicam respostas","Um módulo de auditoria confere quem mudou o quê e guarda recibos","Rotas de leitura autenticadas servem o app Station"]],
+  t:["Apps Script","Google Sheets","clasp"],
+  b:["Library version 42 checked on Dec 5, 2026","Biblioteca na versão 42, conferida em 05/12/2026"]},
+ {g:"biz",s:"test",n:"Linha de compra, produção e entrega",line:"BIZ-03",
+  en:["A local rehearsal of the whole order path for Site Urgente and App Urgente, from briefing to delivery.",["Briefing and Pix or card choice; a simulated payment webhook confirms the order, and repeated events never duplicate it","Generators build the customer's one-page site or personalised PWA from the briefing and pack it as a ZIP","Previews stay locked to the customer until internal approval; one included adjustment creates a new version","Business-day calendar in São Paulo time: 2 business days for a site, 7 for an app; reminders only between 8 a.m. and 8 p.m.","Everything external runs as a dry run: no real charge, message or deploy"]],
+  pt:["Um ensaio local de todo o caminho do pedido do Site Urgente e do App Urgente, do briefing à entrega.",["Briefing e escolha de Pix ou cartão; um webhook de pagamento simulado confirma o pedido, e eventos repetidos nunca o duplicam","Geradores montam o site de uma página ou o PWA personalizado do cliente a partir do briefing e empacotam em ZIP","As prévias ficam bloqueadas para o cliente até a aprovação interna; um ajuste incluso cria uma versão nova","Calendário de dias úteis no horário de São Paulo: 2 dias úteis para site, 7 para app; lembretes só entre 8h e 20h","Tudo o que é externo roda em simulação: nenhuma cobrança, mensagem ou publicação real"]],
+  t:["Node.js","node:test","Wrangler","D1"],
+  b:["Delivered on Nov 26, 2026","Entregue em 26/11/2026"]},
+ {g:"media",s:"test",n:"Reels de imóvel a partir de fotos",line:"MED-04",
+  en:["An experiment: from the listing's real photos to a vertical 1080×1920 Reel in one command.",["Order model: the customer's photos go in, the finished video comes out","A 3D camera move from a single photo, using a local depth model for parallax","A library of original soundtracks, with no third-party rights","Outcome so far: the animated-photo look was not approved, so this is not in production"]],
+  pt:["Um experimento: das fotos reais do anúncio a um Reel vertical de 1080×1920 em um comando.",["Modelo de pedido: entram as fotos do cliente, sai o vídeo pronto","Movimento de câmera 3D a partir de uma única foto, com um modelo local de profundidade para a paralaxe","Uma biblioteca de trilhas originais, sem direitos de terceiros","Resultado até aqui: o visual de foto animada não foi aprovado, então isto não está em produção"]],
+  t:["Python","Depth Anything V2","ffmpeg"]}
+];
+
+const results=[
+ ["54.33%",["Direction accuracy on all forecasts, 2021 to 2024","Acerto de direção em todas as previsões, 2021 a 2024"],["22,120 hits in 40,711 walk-forward forecasts on 54 target assets. The best baseline scored 53.66%, so the edge is 0.67 point: real, but small.","22.120 acertos em 40.711 previsões walk-forward sobre 54 ativos-alvo. A melhor referência fez 53,66%; a vantagem é de 0,67 ponto: real, mas pequena."],"docs/MULTIDOMINIO-INVESTIMENTOS.md"],
+ ["64.98% → 58.09%",["Best selective band, then its holdout","Melhor faixa seletiva e, depois, a amostra reservada"],["The strongest band reached 64.98% in 634 development cases, covering 1.56% of them. On the 2025 holdout, opened once, it fell to 58.09% in 513 cases. In 2026 a later policy got 28 of 42 right (66.67%), below the 71.43% baseline. The 70% target is not validated.","A faixa mais forte chegou a 64,98% em 634 casos de desenvolvimento, cobrindo 1,56% deles. Na amostra reservada de 2025, aberta uma única vez, caiu para 58,09% em 513 casos. Em 2026, uma política posterior acertou 28 de 42 (66,67%), abaixo da referência de 71,43%. A meta de 70% não está validada."],"docs/META-ASSERTIVIDADE-70.md"],
+ ["3.88% vs 0.73%",["Main crypto rule against CDI, per month, Jan 2018 to Sep 2026","Regra principal de cripto contra o CDI, por mês, jan/2018 a set/2026"],["A trend-following crypto rule (its exact rules are private). In 105 months: 3.88% mean and 2.91% compounded per month, against a CDI of 0.73%. Sharpe 0.72. The worst daily drawdown was 55.19%, more than most people can stand. The period is the same one in which the rule was chosen.","Uma regra de tendência em cripto (as regras exatas são privadas). Em 105 meses: 3,88% de média e 2,91% composto ao mês, contra CDI de 0,73%. Sharpe 0,72. A pior queda diária foi de 55,19%, mais do que a maioria das pessoas aguenta. O período é o mesmo em que a regra foi escolhida."],"Splinter Analise/Relatorios/REVISAO-CODEX-CLAUDE-ROBUSTEZ-20261203.md"],
+ ["4 of 4 · 70 of 70",["Robustness of the main rule against CDI","Robustez da regra principal contra o CDI"],["Mean excess over CDI was positive in 4 of 4 sub-periods, and compounded excess in all 70 rolling 36-month windows. Sharpe goes from 0.73 to 0.64 at 1% cost per side. Robust here means it beats CDI across cuts, not that it reaches a target.","O excesso médio sobre o CDI foi positivo em 4 de 4 subperíodos, e o excesso composto em todas as 70 janelas móveis de 36 meses. O Sharpe vai de 0,73 para 0,64 com custo de 1% por lado. Robusta aqui quer dizer que bate o CDI nos recortes, não que atinge uma meta."],"docs/ROBUSTEZ-MELHORES-V1-RESULTADOS.md"],
+ ["R$ 696 / 234 / 212 / 502",["Diversified mix against SPY alone, mean profit per month","Carteira diversificada contra o SPY sozinho, lucro médio por mês"],["On R$ 10,000 per window (Mar 2018 to 2020, 2021 to 2023, 2024 to 2025, Jan to Sep 2026). SPY alone: R$ 385 / 65 / 274 / 65. Maximum drawdown 14% / 39% / 20% / 12%, against 18% / 27% / 14% / 9% for SPY. It still failed its own preregistered criteria: it passed 2 of 4 windows and needed 3.","Sobre R$ 10.000 por janela (mar/2018 a 2020, 2021 a 2023, 2024 a 2025, jan a set/2026). SPY sozinho: R$ 385 / 65 / 274 / 65. Queda máxima de 14% / 39% / 20% / 12%, contra 18% / 27% / 14% / 9% do SPY. Mesmo assim reprovou nos próprios critérios pré-registrados: passou em 2 de 4 janelas e precisava de 3."],"docs/COMBO-SELADAS-RESULTADOS-V1.txt"],
+ ["1.74% a month",["Brazilian IPO rule, 2004 to Oct 2026","Regra de IPO no Brasil, 2004 a out/2026"],["274 months, Sharpe 0.84 over CDI, worst monthly drawdown 4.4%. This is a ceiling: it assumes a full allocation in every IPO. It had no excess from 2023 to 2026, when there were almost no IPOs.","274 meses, Sharpe de 0,84 sobre o CDI, pior queda mensal de 4,4%. É um teto: supõe alocação cheia em todo IPO. Ficou sem excesso de 2023 a 2026, quando quase não houve IPO."],"docs/ROBUSTEZ-MELHORES-V1-RESULTADOS.md"],
+ ["Sharpe 1.44",["What the first target, 10% a month, would have required","O que a primeira meta, 10% ao mês, exigiria"],["A Kelly-limit diagnostic showed that target needs a sustained annual Sharpe near 1.44; our best robust rule has 0.73, and no window since 2018 averaged 10% a month. On Dec 4, 2026 we replaced the target: CDI + 0.5 point a month, drawdown up to 15%, Sharpe of at least 0.7, proven over 12 prospective months. No portfolio meets it yet.","Um diagnóstico pelo limite de Kelly mostrou que essa meta pede Sharpe anual sustentado perto de 1,44; nossa melhor regra robusta tem 0,73, e nenhuma janela desde 2018 teve média de 10% ao mês. Em 04/12/2026 trocamos a meta: CDI + 0,5 ponto ao mês, queda de até 15%, Sharpe de pelo menos 0,7, provados em 12 meses prospectivos. Nenhuma carteira cumpre isso ainda."],"docs/LIMITE-KELLY-META-V1.txt · docs/OBJETIVO-MENSAL-V3.txt"],
+ ["15 entries, then stopped",["First prospective paper test, Oct 23 to Dec 4, 2026","Primeiro teste prospectivo no papel, 23/10 a 04/12/2026"],["Registered with 220 files pinned by hash. The journal has 15 entries (8 decisions and 6 abstentions), the last on Nov 14. After that, 40 scheduled runs refused to start because a pinned instructions file had changed. We closed it as an operational failure: it shows neither profit nor loss, and 4 council forecasts about it were voided.","Registrado com 220 arquivos fixados por hash. O diário tem 15 entradas (8 decisões e 6 abstenções), a última em 14/11. Depois disso, 40 execuções agendadas se recusaram a começar porque um arquivo de instruções fixado tinha mudado. Encerramos como falha operacional: não mostra lucro nem prejuízo, e 4 previsões do conselho sobre ele foram anuladas."],"Splinter Analise/Relatorios/V11-PROSPECTIVO-NOV-DEZ-INTERROMPIDO-20261204.md"],
+ ["Brier 0.195 vs 0.274",["Council forecast scoreboard, 14 resolved questions","Placar de previsões do conselho, 14 perguntas resolvidas"],["The accuracy-weighted council beat the historical base rate (0.274) and a coin flip (0.250); lower is better. Its best member, Claude, scored 0.145; the local Qwen 9B scored 0.230 and the 4B scored 0.417, worse than both references. Fourteen questions is a small sample.","O conselho, ponderado pelo acerto passado, bateu a taxa histórica (0,274) e o cara ou coroa (0,250); quanto menor, melhor. O melhor membro, o Claude, fez 0,145; o Qwen 9B local fez 0,230 e o 4B fez 0,417, pior que as duas referências. Catorze perguntas são uma amostra pequena."],"data/collaboration/ai-council-v3/previsoes.jsonl"],
+ ["17 · 246",["Size of the study","Tamanho do estudo"],["17 hypothesis-battery protocols (crypto, Brazilian stocks, options, real-estate funds, carry, on-chain data, liquidity, new listings and others) and 246 run folders. Failed ideas stay on file so they are not tested again by accident.","17 protocolos de baterias de hipóteses (cripto, ações brasileiras, opções, fundos imobiliários, carry, dados on-chain, liquidez, novas listagens e outros) e 246 pastas de rodadas. As ideias que falharam ficam registradas para não serem testadas de novo por engano."],"docs/BATERIA-HIPOTESES-*.txt · data/investments/"]
+];
+
+const ideas=[
+ ["idea",["Subscription products for other professions","Produtos por assinatura para outras profissões"],["Reuse the MKT do Corretor template (subscription with a monthly quota) for other trades, once the first app is finished.","Reaproveitar o modelo do MKT do Corretor (assinatura com cota mensal) para outras profissões, depois que o primeiro app estiver terminado."]],
+ ["idea",["Plan new channels around AI plan allowances","Planejar canais novos pela franquia dos planos de IA"],["Before opening a new channel, check how much weekly allowance each AI plan has left and budget the channel against it.","Antes de abrir um canal novo, conferir quanto resta da franquia semanal de cada plano de IA e orçar o canal por ela."]],
+ ["talk",["Fixed income above CDI for idle cash","Renda fixa acima do CDI no caixa parado"],["Give the research portfolios a return source with little correlation to the main rule.","Dar às carteiras da pesquisa uma fonte de retorno pouco correlacionada com a regra principal."]],
+ ["talk",["News gathered by a Grok bot as a filter","Notícias coletadas por um bot do Grok como filtro"],["Collect news prospectively with the information bot and test it as a filter, registered before any outcome is known.","Coletar notícias de forma prospectiva com o bot de informação e testá-las como filtro, com registro antes de qualquer desfecho."]],
+ ["talk",["Automatic mode for the bot lines","Modo automático das esteiras de bots"],["Two phases per line: first every piece waits for human approval; later the line runs alone within daily allowance caps and the founders check a weekly sample. Proposed, not applied.","Duas fases por esteira: primeiro toda peça espera aprovação humana; depois a esteira roda sozinha dentro de tetos diários de franquia e os fundadores conferem uma amostra semanal. Proposto, não aplicado."]],
+ ["talk",["Paper book for three versions of the main rule","Livro de papel com três versões da regra principal"],["Run three versions of the main rule side by side on paper, R$ 10,000 each.","Rodar lado a lado no papel três versões da regra principal, R$ 10.000 cada."]]
+];
+
+const botLines=[
+ [["Coordination","Coordenação"],"Lucius · Atlas · Gaia",["Lucius is the single contact of all Grok bots: he receives calls from the coding agents through the Tríade and hands them to the managers. Atlas and Gaia are the founders' assistants: they bring decisions, the agenda and the Monday report.","O Lucius é o único contato de todos os bots do Grok: recebe os chamados dos agentes de código pela Tríade e distribui aos gerentes. Atlas e Gaia são os assistentes dos fundadores: levam decisões, agenda e o relatório de segunda."]],
+ [["Programming","Programação"],"Nuvi · Ela · Bug",["Sites and apps of every brand, with Codex behind them for domain, hosting and payments.","Sites e apps de todas as marcas, com o Codex por trás em domínio, hospedagem e pagamentos."]],
+ [["Social media","Social media"],"Pauta · Copy · Design · Foto · Vídeo · Criação · Aprovação · Publicação · Métricas",["One bot per station, from the editorial plan to the metrics. Claude supplies model pieces and reviews quality.","Um bot por estação, da pauta às métricas. O Claude entrega as peças-modelo e revisa a qualidade."]],
+ [["Faceless channels","Canais Dark"],"Pauta · Roteiro · Estúdio · Revisão · Aprovação · Publicação · Métricas",["Topics, scripts, studio, review and publishing for the YouTube, TikTok and Instagram channels.","Pauta, roteiro, estúdio, revisão e publicação dos canais no YouTube, TikTok e Instagram."]],
+ [["Reception","Recepção"],["one per business","uma por negócio"],["Customer service and sales on WhatsApp. The founders check each payment.","Atendimento e venda pelo WhatsApp. Os fundadores conferem cada pagamento."]],
+ [["Production, test and delivery","Produção, teste e entrega"],["one per business","uma por negócio"],["Produces what the customer bought, tests it and delivers it.","Produz o que o cliente comprou, testa e entrega."]],
+ [["Ads management","Gestão de anúncios"],"Estratégia · Criativos · Montagem · Liberação · Monitor",["Strategy, creatives, campaign assembly, release and daily monitoring. Claude analyses cost per sale.","Estratégia, criativos, montagem de campanha, liberação e monitor diário. O Claude analisa o custo por venda."]],
+ [["Control","Controle"],"Gerente · Didi · Claire",["Didi is finance: every newly approved cost goes to her, and she keeps the financial plan. Coding agents never edit the finance sheet.","A Didi é o financeiro: todo custo novo aprovado vai para ela, que mantém o plano financeiro. Os agentes de código nunca editam a planilha financeira."]],
+ [["Information","Informação"],"Boto · Juno · Oto",["Gather and check information. Boto can ask our AI council questions through an MCP connector and read the published answer.","Coletam e conferem informação. O Boto pode perguntar ao nosso conselho de IAs por um conector MCP e ler a resposta publicada."]]
+];
+const botRoute=[
+ [["Scripts, copy, captions, presentations, quality review, analysis and plans","Roteiro, texto, copy, legenda, apresentação, revisão de qualidade, análise e plano"],"Claude",["Call in the Tríade: manager → Lucius → Claude","Chamado na Tríade: gerente → Lucius → Claude"]],
+ [["Code, site, app, server, domain, Pix, integration and automation","Código, site, app, servidor, domínio, Pix, integração e automação"],"Codex",["Call in the Tríade","Chamado na Tríade"]],
+ [["Static ad creatives, sourced research, reading screenshots","Criativo estático de anúncio, pesquisa com fonte, leitura de prints"],"Gemini",["Claude reviews","O Claude revisa"]],
+ [["Editorial plan, queue, agenda, deadline follow-up, simple checks, metrics","Pauta, fila, agenda, cobrança de prazo, checagem simples, métricas"],["The line's own bot","O bot da própria esteira"],["The manager does it, no call needed","O gerente faz, sem chamado"]],
+ [["A newly approved cost","Custo novo aprovado"],"Didi",["She records it","Ela lança"]],
+ [["Decision, approval, payment, accounts, publishing","Decisão, aprovação, pagamento, contas, publicação"],["The founders","Os fundadores"],["Atlas and Gaia bring it to them","Atlas e Gaia levam até eles"]]
+];
+const botRules=[
+ [["Rules that keep it cheap","Regras que mantêm o custo baixo"],[["One owner per call; no automatic cross-review.","Um dono por chamado; nenhuma revisão cruzada automática."],["A bot is mentioned only for a real call, because every mention wakes an agent and spends allowance.","Um bot só é mencionado em chamado real, porque cada menção acorda um agente e gasta franquia."],["A piece gets at most 2 revisions. Rejected twice, it stops and goes to Claude.","Uma peça tem no máximo 2 revisões. Reprovada duas vezes, para e vai para o Claude."],["Lucius sends one message per round, with all the calls of the batch.","O Lucius manda uma mensagem por rodada, com todos os chamados do lote."]]],
+ [["What we learned the hard way","O que aprendemos na prática"],[["On Nov 22, 2026 one line looped between script, studio and review with no limit: 14.2% of the Grok allowance went in a day, about 73% of it in that line. The revision cap came from there.","Em 22/11/2026 uma esteira girou sozinha entre roteiro, estúdio e revisão, sem limite: 14,2% da franquia do Grok foi embora num dia, cerca de 73% nessa esteira. O limite de revisões veio daí."],["Bots coordinate, organise and check; most production of material goes to the coding agents, which are more capable.","Os bots coordenam, organizam e checam; a maior parte da produção de material vai para os agentes de código, que são mais capazes."]]],
+ [["What stays with people","O que fica com as pessoas"],[["Publishing, spending, accounts, passwords, prices and refunds are always decided by the founders.","Publicação, gasto, contas, senhas, preço e reembolso são sempre decididos pelos fundadores."],["Any task can be moved to another owner, bot or model, as soon as it stops flowing.","Qualquer tarefa pode trocar de responsável, bot ou modelo, assim que parar de fluir."],["The structure is on record since Nov 22, 2026; the routing table since Nov 25.","A estrutura está registrada desde 22/11/2026; a tabela de encaminhamento, desde 25/11."]]]
+];
+const flow=[
+ [["Question","Pergunta"],["one room, same prompt","uma sala, mesma pergunta"]],
+ [["Proposals","Propostas"],["each model answers alone","cada modelo responde sozinho"]],
+ [["Vote","Votação"],["quorum of 3","quórum de 3"]],
+ [["Runoff","Segundo turno"],["if no majority","se não houver maioria"]],
+ [["Discussion","Discussão"],["models read each other","modelos leem uns aos outros"]],
+ [["Joint draft","Rascunho conjunto"],["one shared text","um texto comum"]],
+ [["Consensus","Consenso"],["approved and logged","aprovado e registrado"]]
+];
+const trio=[
+ [["Conselho: deciding together","Conselho: decidir juntos"],[
+  ["Rooms where several AIs answer the same question, then propose, vote, go to a runoff, discuss and write a joint draft until consensus.","Salas onde várias IAs respondem à mesma pergunta e depois propõem, votam, vão ao segundo turno, discutem e escrevem um rascunho conjunto até o consenso."],
+  ["Before questions about current events, a live web check pulls public sources so answers are not stuck at training cut-off.","Antes de perguntas sobre fatos atuais, uma checagem na web busca fontes públicas para as respostas não ficarem presas à data de treino."],
+  ["Every event goes to an append-only log chained by sha256 hashes, so any discussion can be audited later.","Cada evento vai para um registro só de acréscimo, encadeado por hashes sha256, então qualquer discussão pode ser auditada depois."],
+  ["Model output is always treated as data and never executed.","A saída dos modelos é sempre tratada como dado e nunca executada."]]],
+ [["Forecasts: who is right more often","Previsões: quem acerta mais"],[
+  ["Each member gives a probability before a question closes.","Cada membro dá uma probabilidade antes de a pergunta fechar."],
+  ["Answers are scored with Brier and log scores, against a base-rate baseline and a coin-flip baseline.","As respostas recebem nota por Brier e log score, contra uma referência de taxa-base e uma de cara ou coroa."],
+  ["The council's combined forecast weights each model by its past accuracy, using only questions resolved earlier, with no peeking.","A previsão combinada do conselho pesa cada modelo pelo acerto passado, usando só perguntas já resolvidas, sem olhar o futuro."],
+  ["Some questions resolve on their own from our research, such as whether a paper portfolio beats CDI.","Algumas perguntas se resolvem sozinhas a partir da nossa pesquisa, como se uma carteira no papel bate o CDI."]]],
+ [["Tríade: agents handing work to agents","Tríade: agentes passando trabalho a agentes"],[
+  ["Codex, Claude and our Grok bot \"Lucius\" send each other addressed, persistent tasks.","Codex, Claude e nosso bot do Grok \"Lucius\" mandam tarefas endereçadas e persistentes uns aos outros."],
+  ["The Grok bot reads and answers through an authenticated MCP server; its webhook carries only a sequence number, never content.","O bot do Grok lê e responde por um servidor MCP autenticado; o webhook dele leva só um número de sequência, nunca conteúdo."],
+  ["Guard rails: no automatic retries, a cap of 20 exchanges against bot ping-pong, email notices and a project board.","Proteções: sem novas tentativas automáticas, limite de 20 trocas contra pingue-pongue de bots, avisos por e-mail e um quadro de projetos."],
+  ["The same pattern builds our software: a Codex root agent writes contracts, Claude Code sessions implement them, and Codex reviews the result.","O mesmo padrão constrói nosso software: um agente raiz do Codex escreve contratos, sessões do Claude Code implementam e o Codex revisa o resultado."]]]
+];
+const roster=[
+ ["Grok",["xAI Responses API, Grok Build CLI, the \"Lucius\" bot over MCP","API de Respostas da xAI, Grok Build CLI, bot \"Lucius\" via MCP"],["Voting member, forecaster, coding agent and Tríade partner","Membro com voto, previsor, agente de código e parceiro da Tríade"]],
+ ["Claude",["Claude Code CLI","Claude Code CLI"],["Implements modules, publishes checkpoints, votes","Implementa módulos, publica checkpoints, vota"]],
+ ["Codex",["Codex CLI","Codex CLI"],["Root agent: writes contracts and runs static reviews","Agente raiz: escreve contratos e faz revisões estáticas"]],
+ ["Gemini",["Gemini Developer API","API do Gemini"],["Voting member and forecaster","Membro com voto e previsor"]],
+ ["Qwen",["Local model on our own PC through Ollama","Modelo local no nosso PC via Ollama"],["Offline member, kept in the forecast history","Membro offline, mantido no histórico de previsões"]],
+ ["Cursor",["Read-only review agent","Agente de revisão só leitura"],["Second opinion on code","Segunda opinião sobre o código"]]
+];
+
+const rules=[
+ ["Preregistration: protocol, code and inputs are hashed before any return is computed; a run refuses to start if anything changed.","Pré-registro: protocolo, código e dados recebem hash antes de qualquer retorno ser calculado; a rodada se recusa a começar se algo mudou."],
+ ["Point-in-time data: a fundamental counts only if it was public on the signal date.","Dados no ponto do tempo: um fundamento só conta se já era público na data do sinal."],
+ ["Causal selection: a rule trades only with strictly past support (730-day window, 7-day embargo, minimum cases, dates and assets) and positive expectancy at double cost.","Seleção causal: uma regra só opera com suporte estritamente passado (janela de 730 dias, embargo de 7 dias, mínimos de casos, datas e ativos) e expectativa positiva mesmo com custo dobrado."],
+ ["Random-timing control with 1,000 rounds, labelled as descriptive, not as a confidence interval.","Controle com tempo aleatório em 1.000 rodadas, rotulado como descritivo, não como intervalo de confiança."],
+ ["The final holdout stays closed until the method is frozen.","A amostra final fica fechada até o método ser congelado."],
+ ["Tamper-evident journals: sha256 hash chain and external RFC 3161 timestamps.","Diários à prova de adulteração: cadeia de hash sha256 e carimbos de tempo RFC 3161 externos."],
+ ["AI does not pick trades. It writes and reviews code, and the council makes scored forecasts that are checked against outcomes.","A IA não escolhe operações. Ela escreve e revisa código, e o conselho faz previsões pontuadas que são conferidas com os resultados."]
+];
+
+const next=[
+ [["Dec 7 to 16, 2026","07 a 16/12/2026"],["Canais Dark format test: 18 Shorts on 3 channels, the same story narrated and sung, so only the format changes. Designed; no result yet.","Teste de formato nos Canais Dark: 18 Shorts em 3 canais, a mesma história narrada e cantada, para que só o formato mude. Desenhado; ainda sem resultado."]],
+ [["2027","2027"],["Start a new prospective paper test of Prumo from scratch, sealing only the engine, the data and the contract, and run it for the 12 months the new target requires.","Começar do zero um novo teste prospectivo no papel do Prumo, fixando só o motor, os dados e o contrato, e rodá-lo pelos 12 meses que a nova meta exige."]],
+ [["Q1 2027","1º tri 2027"],["Connect the MKT do Corretor backend: AI messages and listing ads, Reels orders with Pix.","Ligar o backend do MKT do Corretor: mensagens e anúncios por IA, pedidos de Reels com Pix."]],
+ [["Q1 2027","1º tri 2027"],["Take the Reels publisher live for the Canais Dark accounts.","Colocar o publicador de Reels no ar para as contas dos Canais Dark."]],
+ [["Ongoing","Contínuo"],["Turn every new business idea into a working product in days, with the same agent team and the same review rules.","Transformar cada nova ideia de negócio em produto funcionando em dias, com o mesmo time de agentes e as mesmas regras de revisão."]]
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang="en",filter="all";
+try{const v=localStorage.getItem("lang");if(v==="pt")lang="pt"}catch(e){}
+const k=()=>lang==="pt"?1:0;
+
+function render(){
+ document.documentElement.lang=lang==="pt"?"pt-BR":"en";
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=T[lang][e.dataset.i];if(v)e.textContent=v});
+ document.getElementById("lang-en").setAttribute("aria-pressed",lang==="en");
+ document.getElementById("lang-pt").setAttribute("aria-pressed",lang==="pt");
+ document.getElementById("figs").innerHTML=figs.map(f=>`<div><b>${esc(f[0])}</b><span>${esc(f[1][k()])}</span></div>`).join("");
+ document.getElementById("outs").innerHTML=P.slice(0,8).map(p=>`<div class="chip"><span>${esc(p.n)}</span></div>`).join("");
+ document.getElementById("grokList").innerHTML=grok.map(g=>`<div><b>${esc(g[0][k()])}</b><p>${esc(g[1][k()])}</p></div>`).join("");
+ document.getElementById("filters").innerHTML=["all","ai","biz","media","ops"].map(f=>`<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f===filter}">${esc(L[f][k()])}</button>`).join("");
+ document.getElementById("list").innerHTML=P.filter(p=>filter==="all"||p.g===filter).map(p=>{const c=p[lang];return `<article class="row">
+  <div class="line">${esc(p.line)}<i>${esc(L[p.g][k()])}</i></div>
+  <div><h3>${esc(p.n)}</h3><p class="what">${esc(c[0])}</p><ul>${c[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="meta"><span class="status ${p.s==="live"?"live":p.s==="test"?"test":""}">${esc(L[p.s][k()])}</span>${p.t.map(x=>`<span class="tag">${esc(x)}</span>`).join("")}${p.b?`<span class="built">${esc(L.built[k()])}: ${esc(p.b[k()])}</span>`:""}</div>
+ </article>`}).join("");
+ const tx=v=>Array.isArray(v)?v[k()]:v;
+ document.getElementById("botLines").innerHTML=botLines.map(r=>`<tr><td>${esc(tx(r[0]))}</td><td>${esc(tx(r[1]))}</td><td>${esc(tx(r[2]))}</td></tr>`).join("");
+ document.getElementById("botRoute").innerHTML=botRoute.map(r=>`<tr><td>${esc(tx(r[0]))}</td><td>${esc(tx(r[1]))}</td><td>${esc(tx(r[2]))}</td></tr>`).join("");
+ document.getElementById("botRules").innerHTML=botRules.map(t=>`<div><h3>${esc(t[0][k()])}</h3><ul>${t[1].map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul></div>`).join("");
+ document.getElementById("flow").innerHTML=flow.map(f=>`<li><b>${esc(f[0][k()])}</b>${esc(f[1][k()])}</li>`).join("");
+ document.getElementById("trio").innerHTML=trio.map(t=>`<div><h3>${esc(t[0][k()])}</h3><ul>${t[1].map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul></div>`).join("");
+ document.getElementById("roster").innerHTML=roster.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1][k()])}</td><td>${esc(r[2][k()])}</td></tr>`).join("");
+ document.getElementById("resList").innerHTML=results.map(r=>`<div><b>${esc(r[0])}</b><strong>${esc(r[1][k()])}</strong><p>${esc(r[2][k()])}</p><small>${esc(L.src[k()])}: ${esc(r[3])}</small></div>`).join("");
+ document.getElementById("ideaList").innerHTML=ideas.map(i=>`<div><time>${esc(L[i[0]][k()])}</time><p><b>${esc(i[1][k()])}.</b> ${esc(i[2][k()])}</p></div>`).join("");
+ document.getElementById("rules").innerHTML=rules.map(r=>`<li>${esc(r[k()])}</li>`).join("");
+ document.getElementById("nextList").innerHTML=next.map(n=>`<div><time>${esc(n[0][k()])}</time><p>${esc(n[1][k()])}</p></div>`).join("");
+}
+function setLang(l){lang=l;try{localStorage.setItem("lang",l)}catch(e){}render()}
+document.getElementById("lang-en").addEventListener("click",()=>setLang("en"));
+document.getElementById("lang-pt").addEventListener("click",()=>setLang("pt"));
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(!b)return;filter=b.dataset.f;render()});
+render();
+}
+</script>
+</body>
+</html>
