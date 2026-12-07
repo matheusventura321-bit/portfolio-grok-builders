@@ -206,7 +206,7 @@ footer p{margin:0 0 6px}
 .projtotal b{display:block;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(32px,4.4vw,52px);line-height:1;font-variant-numeric:tabular-nums}
 .projtotal span{font-size:14px;color:var(--grey)}
 .pbars{border-top:2px solid var(--ink)}
-.pb{display:grid;grid-template-columns:28px minmax(110px,190px) minmax(0,1fr) 92px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.pb{display:grid;grid-template-columns:28px minmax(110px,190px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
 .pb img,.pb .mono{width:28px;height:28px;border-radius:7px;display:block}
 .pb .mono{display:flex;align-items:center;justify-content:center;background:#123c3a;color:#e9f1ea;font:800 14px Archivo,sans-serif}
 .pb .track{height:16px;position:relative}
@@ -216,7 +216,8 @@ footer p{margin:0 0 6px}
 .pb.pre span:last-child{font-weight:400;color:var(--grey);font-size:13px}
 .pb.secret{background:#0b0b0b;color:#f2f2f2;padding-left:8px;padding-right:8px;border-bottom:0;margin-top:6px}
 .pb.secret .track i{background:repeating-linear-gradient(45deg,#3a3a3a 0 6px,#222 6px 12px);width:100%;filter:blur(1px)}
-.pb.secret span:last-child{color:#ff4d6a;font-size:13px}
+.pb.secret span:last-child{color:#ff4d6a;font-size:14px;font-weight:600}
+.vault-range .vy{display:block;margin-top:8px;font-size:14px;letter-spacing:0;text-transform:none;color:#bdbdbd}
 .pb .lk{width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#ff4d6a}
 .trend{margin:26px 0 0}
 .trend figcaption b{display:block;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:17px}
@@ -281,7 +282,7 @@ footer p{margin:0 0 6px}
       <p class="vault-lab"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span data-i="vLab">Confidential asset</span></p>
       <h3 id="vaultName">Splinter</h3>
       <p class="vault-big" data-i="vBig">Our largest asset</p>
-      <div class="vault-range"><small data-i="vRangeL">Revenue range</small><b id="vaultRange"></b></div>
+      <div class="vault-range"><small data-i="vRangeL">Revenue range</small><b id="vaultRange"></b><small id="vaultYear" class="vy"></small></div>
       <p class="vault-nda" data-i="vNda">What Splinter is and how it works is only discussed in a meeting, after a confidentiality agreement (NDA) is signed.</p>
     </div>
   </article>
@@ -306,7 +307,7 @@ footer p{margin:0 0 6px}
     <figure class="trend"><figcaption><b data-i="trT">Monthly revenue, all companies</b><span data-i="trS">Next 24 months, in R$ thousand. Hover to read each month.</span></figcaption>
       <div class="trendbox"><svg id="trend" role="img" aria-label="Monthly revenue projection"></svg><div class="tip" id="tip" hidden></div></div>
     </figure>
-    <p class="projnote" data-i="nuNote">Projection, not a result. Base: our own project spreadsheet (Nov 27, 2026), adjusted upward, plus the MKT do Dentista launch. Krona, dark channels and Engajah are our estimates. Prumo is still pre-revenue. Splinter is left out of the total.</p>
+    <p class="projnote" data-i="nuNote">Projection, not a result. Base: our own project spreadsheet (Nov 27, 2026), adjusted upward, plus the MKT do Dentista launch. Krona and the dark channels are our estimates. Prumo is still pre-revenue and Engajah Club is a community asset, with no revenue. Splinter follows its own projection and is left out of the total.</p>
   </div>
 </div></section>
 
@@ -406,7 +407,7 @@ footer p{margin:0 0 6px}
 {
 const T={
  en:{},
- pt:{nAssets:"Empresas",nBrain:"A inteligência",nNumbers:"Projeção",nDeep:"Detalhe técnico",aTitle:"Nossas empresas",aSub:"Negócios reais que criamos e tocamos. Toque em qualquer uma para ver mais.",vLab:"Ativo confidencial",vBig:"Nosso maior ativo",vRangeL:"Faixa de faturamento",vNda:"O que é o Splinter e como ele funciona só é conversado em reunião, depois de assinado um acordo de confidencialidade (NDA).",brTitle:"A inteligência por trás das empresas",brSub:"Ferramentas nossas, ligadas num sistema só. Toque num bloco para ver o que ele faz.",nuTitle:"Para onde estamos indo",nuSub:"Projeção de faturamento por empresa, cenário realista.",trT:"Faturamento mensal, todas as empresas",trS:"Próximos 24 meses, em R$ mil. Passe o mouse para ler cada mês.",nuNote:"Projeção, não resultado. Base: nossa planilha de projeção dos projetos (27/11/2026), ajustada para cima, mais o lançamento do MKT do Dentista. Krona, canais dark e Engajah são estimativas nossas. O Prumo ainda não gera receita. O Splinter fica fora do total.",dpTitle:"Detalhe técnico",dpSub:"O conselho, os bots, todos os projetos e o estudo do Prumo, para quem quer ir mais fundo.",nDemo:"Demonstrações",dTitle:"Veja funcionando",dSub:"Telas e peças reais dos produtos abaixo. Os apps de exemplo usam marcas fictícias e dados de exemplo.",d1:"Página de vendas com apps de exemplo ao vivo, que o visitante troca na hora.",d0:"Apps instaláveis, feitos sobre uma base comum",d0h:"Três marcas, três visuais,",d0e:"um só código.",d2a:"Clínica",d2x:"Marca fictícia, dados de exemplo.",d2b:"Loja",d2y:"Catálogo, sacola e ritual da semana.",d2c:"Feira semanal",d2z:"Pedidos com horário de corte.",d3:"Capas de lançamento: imagens geradas por IA, compostas e revisadas pelo time de IAs, aprovadas pelos fundadores.",c1t:"Placar de previsões (Brier, quanto menor, melhor)",c1a:"Conselho",c1b:"Taxa base",c1c:"Melhor membro",c1d:"Modelo local 9B",c1e:"Modelo local 4B",c1n:"14 perguntas resolvidas; amostra pequena, preliminar. Fonte: data/collaboration/ai-council-v3/previsoes.jsonl",c2t:"Acerto de direção em 54 ativos",c2a:"Modelo",c2b:"Referência",c2n:"22.120 acertos em 40.711 chamadas. Vantagem pequena, mostrada como é. Fonte: docs/MULTIDOMINIO-INVESTIMENTOS.md",nGrok:"Como usamos IA",nProj:"Projetos",nResu:"Resultados",nRes:"Método",nIdeas:"Ideias",nNext:"Próximos passos",nCouncil:"Conselho de IAs",nBots:"Bots do Grok",bTitle:"Nossos bots do Grok e como dividimos o trabalho",bSub:"O Grok é o gestor de projetos das nossas empresas. Os bots são organizados em esteiras; cada esteira tem um bot gerente, dono das entregas.",bL:"Esteira",bB:"Bots",bW:"O que a esteira faz",bK:"Tipo de tarefa",bG:"Vai para",bH:"Como",kTitle:"O conselho de IAs e a Tríade, em detalhe",kSub:"Nosso próprio sistema para fazer várias IAs pensarem, decidirem e construírem juntas. Cerca de 400 testes automáticos cobrem esse sistema.",kM:"Membro",kR:"Como se conecta",kJ:"Papel",
+ pt:{nAssets:"Empresas",nBrain:"A inteligência",nNumbers:"Projeção",nDeep:"Detalhe técnico",aTitle:"Nossas empresas",aSub:"Negócios reais que criamos e tocamos. Toque em qualquer uma para ver mais.",vLab:"Ativo confidencial",vBig:"Nosso maior ativo",vRangeL:"Faixa de faturamento",vNda:"O que é o Splinter e como ele funciona só é conversado em reunião, depois de assinado um acordo de confidencialidade (NDA).",brTitle:"A inteligência por trás das empresas",brSub:"Ferramentas nossas, ligadas num sistema só. Toque num bloco para ver o que ele faz.",nuTitle:"Para onde estamos indo",nuSub:"Projeção de faturamento por empresa, cenário realista.",trT:"Faturamento mensal, todas as empresas",trS:"Próximos 24 meses, em R$ mil. Passe o mouse para ler cada mês.",nuNote:"Projeção, não resultado. Base: nossa planilha de projeção dos projetos (27/11/2026), ajustada para cima, mais o lançamento do MKT do Dentista. Krona e canais dark são estimativas nossas. O Prumo ainda não gera receita e o Engajah Club é um ativo de comunidade, sem faturamento. O Splinter segue a projeção própria dele e fica fora do total.",dpTitle:"Detalhe técnico",dpSub:"O conselho, os bots, todos os projetos e o estudo do Prumo, para quem quer ir mais fundo.",nDemo:"Demonstrações",dTitle:"Veja funcionando",dSub:"Telas e peças reais dos produtos abaixo. Os apps de exemplo usam marcas fictícias e dados de exemplo.",d1:"Página de vendas com apps de exemplo ao vivo, que o visitante troca na hora.",d0:"Apps instaláveis, feitos sobre uma base comum",d0h:"Três marcas, três visuais,",d0e:"um só código.",d2a:"Clínica",d2x:"Marca fictícia, dados de exemplo.",d2b:"Loja",d2y:"Catálogo, sacola e ritual da semana.",d2c:"Feira semanal",d2z:"Pedidos com horário de corte.",d3:"Capas de lançamento: imagens geradas por IA, compostas e revisadas pelo time de IAs, aprovadas pelos fundadores.",c1t:"Placar de previsões (Brier, quanto menor, melhor)",c1a:"Conselho",c1b:"Taxa base",c1c:"Melhor membro",c1d:"Modelo local 9B",c1e:"Modelo local 4B",c1n:"14 perguntas resolvidas; amostra pequena, preliminar. Fonte: data/collaboration/ai-council-v3/previsoes.jsonl",c2t:"Acerto de direção em 54 ativos",c2a:"Modelo",c2b:"Referência",c2n:"22.120 acertos em 40.711 chamadas. Vantagem pequena, mostrada como é. Fonte: docs/MULTIDOMINIO-INVESTIMENTOS.md",nGrok:"Como usamos IA",nProj:"Projetos",nResu:"Resultados",nRes:"Método",nIdeas:"Ideias",nNext:"Próximos passos",nCouncil:"Conselho de IAs",nBots:"Bots do Grok",bTitle:"Nossos bots do Grok e como dividimos o trabalho",bSub:"O Grok é o gestor de projetos das nossas empresas. Os bots são organizados em esteiras; cada esteira tem um bot gerente, dono das entregas.",bL:"Esteira",bB:"Bots",bW:"O que a esteira faz",bK:"Tipo de tarefa",bG:"Vai para",bH:"Como",kTitle:"O conselho de IAs e a Tríade, em detalhe",kSub:"Nosso próprio sistema para fazer várias IAs pensarem, decidirem e construírem juntas. Cerca de 400 testes automáticos cobrem esse sistema.",kM:"Membro",kR:"Como se conecta",kJ:"Papel",
   h1:"Um pequeno estúdio brasileiro que cria empresas reais e as opera com a própria IA",
   lede:"Onze empresas e canais, um ativo confidencial e um sistema de IA próprio que ajuda a tocar todos eles. Aqui está o portfólio, a inteligência por trás e para onde estamos indo.",
   mModels:"Modelos",mGrok:"API, Build CLI, bot, Imagine",mClaude:"agentes Claude Code",mCodex:"agente raiz, revisões",mGemini:"membro do conselho",mQwen:"Ollama, offline",
@@ -641,9 +642,9 @@ const CO={
   b:[["Ordered and paid on the phone, no meeting","Pedido e pago pelo celular, sem reunião"],["AI drafts the site from the customer's briefing","A IA monta o site a partir do briefing do cliente"],["siteurgente.com","siteurgente.com"]]},
  au:{n:"App Urgente",logo:"app-urgente.jpg",s:"soon",d:["A complete app for any business, installed from a link: under R$ 2k, in 7 business days.","Um app completo para qualquer negócio, instalado pelo link: menos de R$ 2 mil, em 7 dias úteis."],
   b:[["Two plans: Essential and Complete","Dois planos: Essencial e Completo"],["One shared base, a new brand in days","Uma base comum, uma marca nova em dias"],["appurgente.com","appurgente.com"]]},
- engajah:{n:"Engajah Club",logo:"engajah.jpg",s:"soon",d:["A free club where businesses boost each other's posts every working day.","Um clube grátis em que empresas engajam os posts umas das outras todo dia útil."],
-  b:[["Rounds run in a WhatsApp group","As rodadas acontecem num grupo de WhatsApp"],["Goal: 15 companies by January 31","Meta: 15 empresas até 31 de janeiro"],["Feeds clients to our other companies","Leva clientes para as nossas outras empresas"]]},
- prumo:{n:"Prumo",mono:"P",s:"res",d:["Market research powered by our AI council, tested only on paper.","Pesquisa de mercado movida pelo nosso conselho de IAs, testada só no papel."],
+ engajah:{n:"Engajah Club",logo:"engajah.jpg",s:"soon",d:["A community asset, not a money asset: a free club of business owners who engage with each other every working day.","Um ativo de comunidade, não de dinheiro: um clube grátis de empresários que se engajam todo dia útil."],
+  b:[["Real engagement, never fake, on every platform of all our companies","Engajamento real, nunca falso, em todas as plataformas de todas as nossas empresas"],["Builds authority for the whole group","Gera autoridade para o grupo todo"],["Goal: 15 companies by January 31","Meta: 15 empresas até 31 de janeiro"]]},
+ prumo:{n:"Prumo",logo:"prumo.jpg",s:"res",d:["Market research powered by our AI council, tested only on paper.","Pesquisa de mercado movida pelo nosso conselho de IAs, testada só no papel."],
   b:[["Crypto, US stocks and IPOs","Cripto, ações dos EUA e IPOs"],["Runs like a preregistered study","Funciona como estudo pré-registrado"],["Details in the technical section below","Detalhes na seção técnica abaixo"]]},
  his:{n:"Crônica Proibida",logo:"cronica-proibida.jpg",s:"prev",d:["History Shorts with dry, acid humour.","Shorts de história com humor ácido."],
   b:[["YouTube Shorts, TikTok and Instagram","YouTube Shorts, TikTok e Instagram"],["Script, voice and edit made with AI","Roteiro, voz e edição feitos com IA"]]},
@@ -659,7 +660,7 @@ const GROUPS=[
  [["Own products","Produtos próprios"],["Community and research","Comunidade e pesquisa"],["engajah","prumo"]],
  [["Media","Mídia"],["Faceless channels","Canais dark"],["his","ora","eco"]]
 ];
-const SPLINTER_RANGE=["R$ ●●● – ●●● k / month","R$ ●●● – ●●● mil / mês"]; // TODO: faixa real a confirmar com os fundadores
+const SPLINTER_RANGE=["R$ 130k – 150k / month","R$ 130 – 150 mil / mês"],SPLINTER_YEAR=["About R$ 1.7M projected over the next 12 months","Cerca de R$ 1,7 mi projetados nos próximos 12 meses"]; // fonte: projeção diária da planilha principal do Splinter (jan–jun/2027), mantida no mesmo ritmo depois
 const NODES={
  founders:{t:["Founders","Fundadores"],s:["decide & approve","decidem e aprovam"],d:["Matheus and Bárbara set the direction, approve every launch and every piece that goes public. Nothing ships without a human yes.","Matheus e Bárbara definem a direção e aprovam cada lançamento e cada peça que vai a público. Nada sai sem um sim humano."],x:[["Direction","Direção"],["Final approval","Aprovação final"]]},
  remote:{t:["Splinter Remote","Splinter Remote"],s:["control from anywhere","controle de qualquer lugar"],d:["Our iPhone app to run the whole system from anywhere: machines, AI council and AI subscriptions, with Face ID.","Nosso app de iPhone para tocar o sistema todo de qualquer lugar: máquinas, conselho de IAs e assinaturas de IA, com Face ID."],x:[["iPhone app","App de iPhone"],["Face ID","Face ID"],["Live status","Status ao vivo"]]},
@@ -673,13 +674,12 @@ const NODES={
 const PJ=[
  {id:"corretor",s:2,a:15000,b:26000},
  {id:"dentista",s:2,a:13000,b:22000},
- {id:"krona",s:1,a:12000,b:18000},
+ {id:"krona",s:1,a:90000,b:120000},
  {id:"au",s:1,a:7000,b:10000},
  {id:"su",s:1,a:2600,b:4000},
  {id:"eco",s:7,a:700,b:2000,grp:"dark"},
  {id:"his",s:7,a:700,b:2000,grp:"dark"},
  {id:"ora",s:7,a:600,b:2000,grp:"dark"},
- {id:"engajah",s:13,a:0,b:3000},
  {id:"prumo",s:99,a:0,b:0}
 ];
 function pjMonth(p,m){if(m<p.s)return 0;if(m<=12){const span=Math.max(1,12-p.s);return p.a*(0.25+0.75*(m-p.s)/span)}if(p.s>12){const span=Math.max(1,24-p.s);return p.b*(0.25+0.75*(m-p.s)/span)}return p.a+(p.b-p.a)*(m-12)/12}
@@ -697,7 +697,7 @@ const openCo=new Set();
 function renderNew(){
 
  document.getElementById("groups").innerHTML=GROUPS.map(g=>`<div class="grp"><h3><b>${esc(g[0][k()])}</b>${esc(g[1][k()])}</h3><div class="cards">${g[2].map(id=>{const c=CO[id],ex=openCo.has(id);return `<button type="button" class="co" data-co="${id}" aria-expanded="${ex}">${logo(id)}<strong>${esc(c.n)}</strong><span class="st ${c.s==="live"||c.s==="new"?"live":c.s==="soon"?"soon":""}">${esc(ST[c.s][k()])}</span><span class="more"><span class="d">${esc(c.d[k()])}</span>${c.b.map(x=>`<span class="li">${esc(x[k()])}</span>`).join("")}</span></button>`}).join("")}</div></div>`).join("");
- document.getElementById("vaultRange").textContent=SPLINTER_RANGE[k()];
+ document.getElementById("vaultRange").textContent=SPLINTER_RANGE[k()];document.getElementById("vaultYear").textContent=SPLINTER_YEAR[k()];
  const N=id=>{const n=NODES[id];return `<button type="button" class="node${n.hot?" hot":""}${id==="remote"?" side":""}" data-node="${id}" aria-pressed="${node===id}">${esc(n.t[k()])}<small>${esc(n.s[k()])}</small></button>`};
  const all=GROUPS.flatMap(g=>g[2]);
  document.getElementById("org").innerHTML=`<div class="tier">${N("founders")}${N("remote")}</div><div class="conn"></div><div class="tier">${N("council")}</div><div class="conn"></div><div class="tier">${N("station")}${N("coders")}</div><div class="conn"></div><div class="tier">${N("lines")}</div><div class="conn"></div><div class="tier">${N("companies")}</div><div class="logos">${all.map(id=>logo(id)).join("")}<span class="lock" title="Splinter">${LOCK}</span></div>`;
@@ -710,7 +710,7 @@ function renderNew(){
  const dark=PJ.filter(p=>p.grp==="dark");rows.push({id:"his",n:lang==="pt"?"Canais dark (3)":"Dark channels (3)",v:dark.reduce((t,p)=>t+yearOf(p,year),0),dark:1});
  rows.sort((a,b)=>b.v-a.v);
  const max=Math.max(...PJ.map(p=>yearOf(p,2)));
- document.getElementById("pbars").innerHTML=rows.map((r,i)=>`<div class="pb${i===0?" hl":""}${r.v===0?" pre":""}" title="${esc(r.n)}: ${esc(brl(r.v))}">${r.dark?`<span class="mono" aria-hidden="true">▶</span>`:logo(r.id)}<span>${esc(r.n)}</span><span class="track"><i style="width:${(r.v/max*100).toFixed(1)}%"></i></span><span>${r.v?esc(brl(r.v)):esc(lang==="pt"?(r.id==="prumo"?"pré-receita":"a partir do ano 2"):(r.id==="prumo"?"pre-revenue":"from year 2"))}</span></div>`).join("")+`<div class="pb secret"><span class="lk">${LOCK}</span><span>Splinter</span><span class="track"><i></i></span><span>${esc(lang==="pt"?"sob NDA":"under NDA")}</span></div>`;
+ document.getElementById("pbars").innerHTML=rows.map((r,i)=>`<div class="pb${i===0?" hl":""}${r.v===0?" pre":""}" title="${esc(r.n)}: ${esc(brl(r.v))}">${r.dark?`<span class="mono" aria-hidden="true">▶</span>`:logo(r.id)}<span>${esc(r.n)}</span><span class="track"><i style="width:${(r.v/max*100).toFixed(1)}%"></i></span><span>${r.v?esc(brl(r.v)):esc(lang==="pt"?"pré-receita":"pre-revenue")}</span></div>`).join("")+`<div class="pb secret"><span class="lk">${LOCK}</span><span>Splinter</span><span class="track"><i></i></span><span>${esc(SPLINTER_RANGE[k()].replace(" / month","/mo").replace(" / mês","/mês"))}</span></div>`+`<div class="pb pre">${logo("engajah")}<span>Engajah Club</span><span class="track"></span><span>${esc(lang==="pt"?"ativo de comunidade":"community asset")}</span></div>`;
  drawTrend();
 }
 function drawTrend(){
