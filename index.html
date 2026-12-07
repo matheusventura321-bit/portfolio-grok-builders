@@ -288,6 +288,8 @@ footer p{margin:0 0 6px}
 .aico li{background:var(--soft);padding:10px 14px;font-weight:600;font-size:15px;border-left:4px solid var(--red)}
 @media (max-width:900px){.aiteam{grid-template-columns:repeat(2,minmax(0,1fr))}.aiflow{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.aiflow li::after{content:""}.aicouncil{grid-template-columns:1fr}}
 @media (max-width:480px){.aiteam{grid-template-columns:1fr}}
+.vault-live{display:inline-flex;align-items:center;gap:8px;margin:6px 0 4px;font-weight:600;font-size:15px;color:#7fe0a0}
+.vault-live::before{content:"";width:9px;height:9px;border-radius:50%;background:#1a9e4b;box-shadow:0 0 0 4px rgba(26,158,75,.25)}
 </style>
 </head>
 <body>
@@ -329,6 +331,7 @@ footer p{margin:0 0 6px}
     <div class="vault-body">
       <p class="vault-lab"><span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span data-i="vLab">Confidential asset</span></p>
       <h3 id="vaultName">Splinter</h3>
+      <p class="vault-live"><span data-i="vLive">Live and generating revenue every day</span></p>
       <p class="vault-big" data-i="vBig">Our largest asset</p>
       <div class="vault-range"><small data-i="vRangeL">Revenue range</small><b id="vaultRange"></b><small id="vaultYear" class="vy"></small></div>
       <p class="vault-nda" data-i="vNda">What Splinter is and how it works is only discussed in a meeting, after a confidentiality agreement (NDA) is signed.</p>
@@ -385,7 +388,7 @@ footer p{margin:0 0 6px}
 {
 const T={
  en:{},
- pt:{aiTeamT:"Pra que usamos cada IA",nAi:"Como a IA trabalha",aiTitle:"Como a IA toca as nossas empresas",aiSub:"Cada empresa daqui é construída, lançada e tocada por um time de IAs. Os fundadores decidem e aprovam; as IAs fazem o trabalho.",aiFlowT:"Da ideia ao ar",aiCoT:"O conselho de IAs",aiCoP:"Quando há uma decisão a tomar, a gente não confia numa IA só. Grok, Claude, Codex, Gemini e um modelo local respondem à mesma pergunta cada um por conta própria, leem as respostas uns dos outros, debatem e chegam a uma recomendação conjunta. Os fundadores recebem essa recomendação e decidem.",nAssets:"Empresas",
+ pt:{vLive:"No ar e faturando todos os dias",aiTeamT:"Pra que usamos cada IA",nAi:"Como a IA trabalha",aiTitle:"Como a IA toca as nossas empresas",aiSub:"Cada empresa daqui é construída, lançada e tocada por um time de IAs. Os fundadores decidem e aprovam; as IAs fazem o trabalho.",aiFlowT:"Da ideia ao ar",aiCoT:"O conselho de IAs",aiCoP:"Quando há uma decisão a tomar, a gente não confia numa IA só. Grok, Claude, Codex, Gemini e um modelo local respondem à mesma pergunta cada um por conta própria, leem as respostas uns dos outros, debatem e chegam a uma recomendação conjunta. Os fundadores recebem essa recomendação e decidem.",nAssets:"Empresas",
   nBrain:"A inteligência",
   nNumbers:"Projeção",
   aTitle:"Nossas empresas",
