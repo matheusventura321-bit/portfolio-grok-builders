@@ -99,7 +99,7 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 - About 400 automated tests.
 - Built: forecast scoreboard on Oct 22, shared room on Oct 25, Tríade on Nov 21, 2026 (dated design docs).
 
-**Splinter Análise** (research running). This is paper-only research on whether simple, causal signals beat a baseline in crypto, US stocks and IPOs.
+**Prumo** (research running; formerly Splinter Análise). This is paper-only research on whether simple, causal signals beat a baseline in crypto, US stocks and IPOs.
 - Horizons are 1, 7 and 30 days. The stated target is 70% directional accuracy, confirmed on an independent sample.
 - Simulated BRL portfolios are measured against CDI and SPY.
 - Rigor:
@@ -111,7 +111,7 @@ Grok is the project manager of our companies. Its bots are organised in assembly
   - Tamper-evident journals with RFC 3161 timestamps.
 - About 1,760 automated tests.
 - The first prospective paper test (Oct 23 to Dec 4, 2026) was closed for an operational failure. No strategy is approved. Execution is blocked in code.
-- Results so far are in [their own section](#splinter-análise-results-so-far).
+- Results so far are in [their own section](#prumo-results-so-far).
 
 **Splinter Remote** (in use). An iPhone PWA that runs our own PC, the AI council and our AI subscriptions from anywhere.
 - Passkey (Face ID) login, live hardware readings, remote desktop and file editing.
@@ -188,7 +188,7 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 - One bot, Lucius, is the single contact between the coding agents and the Grok bots, through the Tríade.
 - A finance bot receives every newly approved cost. People decide, approve, pay and publish.
 
-## Splinter Análise: results so far
+## Prumo: results so far
 
 **Read this first.** Everything here is simulation on paper: R$ 10,000 hypothetical per scenario, before tax, with costs stated in each report. Most periods had already been seen when the rules were chosen, so these are preliminary findings, not proof. No strategy is approved, no real order was ever placed, and past results do not guarantee future ones.
 
@@ -219,7 +219,7 @@ Not built yet.
 ## What's next
 
 - **Dec 7 to 16, 2026:** Canais Dark format test: 18 Shorts on 3 channels, the same story narrated and sung. Designed; no result yet.
-- **2027:** start a new Splinter Análise prospective paper test from scratch, sealing only the engine, the data and the contract, for the 12 months the new target requires.
+- **2027:** start a new Prumo prospective paper test from scratch, sealing only the engine, the data and the contract, for the 12 months the new target requires.
 - **Q1 2027:** connect the MKT do Corretor backend (AI messages, Reels orders with Pix).
 - **Q1 2027:** put the Reels publisher live for the Canais Dark accounts.
 - **Ongoing:** turn each new business idea into a working product in days, with the same agent team and review rules.

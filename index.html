@@ -258,13 +258,13 @@ footer p{margin:0 0 6px}
 </div></section>
 
 <section class="band sec" id="results"><div class="wrap">
-  <div class="sechead"><h2 data-i="sTitle">Splinter Análise: results so far</h2><p data-i="sSub">Every number comes from a report in the study's repository; the file is named under each one.</p></div>
+  <div class="sechead"><h2 data-i="sTitle">Prumo: results so far</h2><p data-i="sSub">Every number comes from a report in the study's repository; the file is named under each one.</p></div>
   <p class="note" data-i="sNote">Read this first. Everything here is simulation on paper: R$ 10,000 hypothetical per scenario, before tax, costs stated in each report. Most periods had already been seen when the rules were chosen, so these are preliminary findings, not proof. No strategy is approved, no real order was ever placed, and past results do not guarantee future ones.</p>
   <div class="res" id="resList"></div>
 </div></section>
 
 <section class="band sec" id="research"><div class="wrap">
-  <div class="sechead"><h2 data-i="rTitle">How we keep research honest</h2><p data-i="rSub">Splinter Análise is run like a preregistered study, not a backtest hunt.</p></div>
+  <div class="sechead"><h2 data-i="rTitle">How we keep research honest</h2><p data-i="rSub">Prumo is run like a preregistered study, not a backtest hunt.</p></div>
   <ul class="rules" id="rules"></ul>
 </div></section>
 
@@ -295,8 +295,8 @@ const T={
   cTitle:"Conselho + Tríade",cText:"Uma sala onde os modelos respondem à mesma pergunta, votam, fazem previsões e passam trabalho uns aos outros. Cada evento vai para um registro encadeado por hash. A saída dos modelos é tratada como dado, nunca executada.",
   mOut:"O que sai dali",gTitle:"Como a IA trabalha com a gente",gSub:"Cinco camadas, todas em uso no dia a dia.",
   pTitle:"Projetos",pSub:"O código é privado; mostramos qualquer repositório ao time do Grok com prazer.",
-  rTitle:"Como mantemos a pesquisa honesta",rSub:"O Splinter Análise funciona como estudo pré-registrado, não como caça a backtest.",
-  sTitle:"Splinter Análise: resultados até agora",sSub:"Cada número sai de um relatório no repositório do estudo; o arquivo aparece embaixo de cada um.",
+  rTitle:"Como mantemos a pesquisa honesta",rSub:"O Prumo funciona como estudo pré-registrado, não como caça a backtest.",
+  sTitle:"Prumo: resultados até agora",sSub:"Cada número sai de um relatório no repositório do estudo; o arquivo aparece embaixo de cada um.",
   sNote:"Leia isto antes. Tudo aqui é simulação no papel: R$ 10.000 hipotéticos por cenário, antes de impostos, com os custos declarados em cada relatório. A maior parte dos períodos já tinha sido vista quando as regras foram escolhidas, então são achados preliminares, não prova. Nenhuma estratégia está aprovada, nenhuma ordem real foi feita, e resultado passado não garante resultado futuro.",
   iTitle:"Ideias",iSub:"Ainda não construídas. Ficam aqui para ninguém confundir com resultado.",
   xTitle:"Próximos passos",xSub:"As datas são o plano atual.",
@@ -325,9 +325,9 @@ const P=[
   pt:["Um conselho de vários modelos e uma camada de entrega entre agentes.",["Salas onde Grok, Claude, Codex, Gemini e um Qwen local respondem à mesma pergunta","Proposta, voto, segundo turno, rascunho conjunto e consenso com quórum de 3","Previsões pontuadas com Brier e log score; a média do conselho pesa cada membro pelo acerto passado","Tríade: entregas endereçadas e persistentes entre Codex, Claude e Grok, com limite contra pingue-pongue de bots","Checagem na web busca fontes públicas antes de responder sobre fatos atuais","Uma janela de conversa no desktop, um painel de progresso só de leitura e um vigia que religa a ponte depois de reiniciar o PC"]],
   t:["Python","xAI API","Grok Build","MCP","Claude Code","Codex CLI","Gemini API","Ollama","~400 tests"],
   b:["Forecast scoreboard Oct 22, shared room Oct 25, Tríade Nov 21, 2026 (dated design docs)","Placar de previsões em 22/10, sala compartilhada em 25/10, Tríade em 21/11/2026 (documentos datados)"]},
- {g:"ai",s:"research",n:"Splinter Análise",line:"AI-02",grok:1,
-  en:["Paper-only research on whether simple, causal signals beat a baseline in crypto, US stocks and IPOs.",["1, 7 and 30-day horizons with a stated target of 70% directional accuracy, confirmed on an independent sample","Point-in-time SEC EDGAR fundamentals, Binance, CoinMetrics, FRED, ECB rates and public news and attention data","Simulated BRL portfolios measured against CDI and SPY, with 1% rebalance cost","The first prospective paper test (Oct 23 to Dec 4, 2026) was closed for an operational failure; no strategy is approved yet","Execution is blocked in code: no AI profile may trade or move money"]],
-  pt:["Pesquisa só no papel sobre se sinais simples e causais batem uma referência em cripto, ações dos EUA e IPOs.",["Horizontes de 1, 7 e 30 dias com meta declarada de 70% de acerto de direção, confirmada em amostra independente","Fundamentos da SEC EDGAR no ponto do tempo, Binance, CoinMetrics, FRED, câmbio do BCE e dados públicos de notícias e atenção","Carteiras simuladas em reais, medidas contra CDI e SPY, com custo de 1% por rebalanceamento","O primeiro teste prospectivo no papel (23/10 a 04/12/2026) foi encerrado por falha operacional; nenhuma estratégia aprovada ainda","Execução bloqueada no código: nenhum perfil de IA pode operar ou movimentar dinheiro"]],
+ {g:"ai",s:"research",n:"Prumo",line:"AI-02",grok:1,
+  en:["Prumo (formerly Splinter Análise): paper-only research on whether simple, causal signals beat a baseline in crypto, US stocks and IPOs.",["1, 7 and 30-day horizons with a stated target of 70% directional accuracy, confirmed on an independent sample","Point-in-time SEC EDGAR fundamentals, Binance, CoinMetrics, FRED, ECB rates and public news and attention data","Simulated BRL portfolios measured against CDI and SPY, with 1% rebalance cost","The first prospective paper test (Oct 23 to Dec 4, 2026) was closed for an operational failure; no strategy is approved yet","Execution is blocked in code: no AI profile may trade or move money"]],
+  pt:["Prumo (antes Splinter Análise): pesquisa só no papel sobre se sinais simples e causais batem uma referência em cripto, ações dos EUA e IPOs.",["Horizontes de 1, 7 e 30 dias com meta declarada de 70% de acerto de direção, confirmada em amostra independente","Fundamentos da SEC EDGAR no ponto do tempo, Binance, CoinMetrics, FRED, câmbio do BCE e dados públicos de notícias e atenção","Carteiras simuladas em reais, medidas contra CDI e SPY, com custo de 1% por rebalanceamento","O primeiro teste prospectivo no papel (23/10 a 04/12/2026) foi encerrado por falha operacional; nenhuma estratégia aprovada ainda","Execução bloqueada no código: nenhum perfil de IA pode operar ou movimentar dinheiro"]],
   t:["Python","scikit-learn","SEC EDGAR","CoinMetrics","~1,760 tests"],
   b:["Protocols and reports dated Oct 15 to Dec 4, 2026","Protocolos e relatórios datados de 15/10 a 04/12/2026"]},
  {g:"biz",s:"test",n:"Site Urgente",line:"BIZ-01",
@@ -503,7 +503,7 @@ const rules=[
 
 const next=[
  [["Dec 7 to 16, 2026","07 a 16/12/2026"],["Canais Dark format test: 18 Shorts on 3 channels, the same story narrated and sung, so only the format changes. Designed; no result yet.","Teste de formato nos Canais Dark: 18 Shorts em 3 canais, a mesma história narrada e cantada, para que só o formato mude. Desenhado; ainda sem resultado."]],
- [["2027","2027"],["Start a new prospective paper test of Splinter Análise from scratch, sealing only the engine, the data and the contract, and run it for the 12 months the new target requires.","Começar do zero um novo teste prospectivo no papel do Splinter Análise, fixando só o motor, os dados e o contrato, e rodá-lo pelos 12 meses que a nova meta exige."]],
+ [["2027","2027"],["Start a new prospective paper test of Prumo from scratch, sealing only the engine, the data and the contract, and run it for the 12 months the new target requires.","Começar do zero um novo teste prospectivo no papel do Prumo, fixando só o motor, os dados e o contrato, e rodá-lo pelos 12 meses que a nova meta exige."]],
  [["Q1 2027","1º tri 2027"],["Connect the MKT do Corretor backend: AI messages and listing ads, Reels orders with Pix.","Ligar o backend do MKT do Corretor: mensagens e anúncios por IA, pedidos de Reels com Pix."]],
  [["Q1 2027","1º tri 2027"],["Take the Reels publisher live for the Canais Dark accounts.","Colocar o publicador de Reels no ar para as contas dos Canais Dark."]],
  [["Ongoing","Contínuo"],["Turn every new business idea into a working product in days, with the same agent team and the same review rules.","Transformar cada nova ideia de negócio em produto funcionando em dias, com o mesmo time de agentes e as mesmas regras de revisão."]]
