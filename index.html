@@ -240,6 +240,26 @@ footer p{margin:0 0 6px}
 .deep summary small{color:var(--grey);font-size:15px}
 .deep summary:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 .deep .in{padding-left:0;padding-right:0}
+
+.dtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.dtabs button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border:1px solid var(--line);cursor:pointer;font:600 14px Archivo,sans-serif;min-height:44px}
+.dtabs button img,.dtabs button .mono{width:32px;height:32px;border-radius:8px;object-fit:cover;display:block}
+.dtabs button:hover{border-color:var(--ink)}
+.dtabs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.dtabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dpanel{border-top:4px solid var(--red);padding-top:18px}
+.dhead{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.dhead img,.dhead .mono{width:72px;height:72px;border-radius:16px;object-fit:cover}
+.dhead h3{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:28px;margin:0 0 4px;line-height:1.1}
+.dhead .st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grey)}
+.dhead .st.live::before{background:#1a9e4b}.dhead .st.soon::before{background:var(--red)}
+.dcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.dcols>div{background:var(--soft);padding:18px}
+.dcols h4{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey)}
+.dcols p{margin:0 0 10px}
+.dcols ul,.dcols ol{margin:0;padding-left:20px}
+.dcols li{margin-bottom:6px}
+@media (max-width:800px){.dcols{grid-template-columns:1fr}.dtabs button span{display:none}.dtabs button{padding:6px}}
 </style>
 </head>
 <body>
@@ -250,7 +270,7 @@ footer p{margin:0 0 6px}
       <a href="#assets" data-i="nAssets">Companies</a>
       <a href="#brain" data-i="nBrain">The intelligence</a>
       <a href="#numbers" data-i="nNumbers">Projection</a>
-      <a href="#demos" data-i="nDemo">Demos</a>
+      <a href="#details" data-i="nDet">Each company</a>
       <a href="#deep" data-i="nDeep">Technical detail</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -307,46 +327,17 @@ footer p{margin:0 0 6px}
     <figure class="trend"><figcaption><b data-i="trT">Monthly revenue, all companies</b><span data-i="trS">Next 24 months, in R$ thousand. Hover to read each month.</span></figcaption>
       <div class="trendbox"><svg id="trend" role="img" aria-label="Monthly revenue projection"></svg><div class="tip" id="tip" hidden></div></div>
     </figure>
-    <p class="projnote" data-i="nuNote">Projection, not a result. Base: our own project spreadsheet (Nov 27, 2026), adjusted upward, plus the MKT do Dentista launch. Krona and the dark channels are our estimates. Prumo is still pre-revenue and Engajah Club is a community asset, with no revenue. Splinter follows its own projection and is left out of the total.</p>
+    <p class="projnote" data-i="nuNote">Projection, not a result. Base: our own project spreadsheet (Nov 27, 2026), adjusted upward, plus the MKT do Dentista launch. Krona and the dark channels are our estimates. Prumo earns fund fees only once the fund opens, estimated from Sep 2027. Engajah Club is a community asset, with no revenue. Splinter follows its own projection and is left out of the total.</p>
   </div>
 </div></section>
 
-<section class="band sec" id="demos"><div class="wrap">
-  <div class="sechead"><h2 data-i="dTitle">See it</h2><p data-i="dSub">Real screens and pieces from the products below. The sample apps use fictional brands and sample data.</p></div>
-  <div class="stage">
-    <p class="lab" data-i="d0">Installable apps, built on one shared base</p>
-    <h3><span data-i="d0h">Three brands, three looks,</span> <em data-i="d0e">one codebase.</em></h3>
-    <div class="phones">
-      <figure class="phone"><img src="img/phone-amago.jpg" width="520" height="667" loading="lazy" alt="Sample app for a fictional pilates studio, dark with lime accents"></figure>
-      <figure class="phone mid"><img src="img/phone-calida.jpg" width="520" height="1125" loading="lazy" alt="Sample app for a fictional skincare brand, warm peach tones"></figure>
-      <figure class="phone"><img src="img/phone-quintal.jpg" width="520" height="667" loading="lazy" alt="Sample app for a fictional organic market, green and cream"></figure>
-    </div>
-  </div>
-  <div class="stagecap">
-    <div><b data-i="d2a">Clinic</b><span data-i="d2x">Fictional brand, sample data.</span></div>
-    <div><b data-i="d2b">Shop</b><span data-i="d2y">Catalogue, bag and weekly ritual.</span></div>
-    <div><b data-i="d2c">Weekly market</b><span data-i="d2z">Orders with a cut-off time.</span></div>
-  </div>
-  <div class="duo">
-    <figure><img src="img/app-urgente.jpg" width="640" height="1023" loading="lazy" alt="App Urgente landing page showing a sample installable app on a phone"><figcaption><b>App Urgente</b><span data-i="d1">Landing page with live sample apps the visitor can switch between.</span></figcaption></figure>
-    <figure><img src="img/site-urgente-posts.jpg" width="1400" height="583" loading="lazy" alt="Three social media covers for Site Urgente in a collage style"><figcaption><b>Site Urgente</b><span data-i="d3">Launch covers: AI-generated images, composed and reviewed by the AI team, approved by the founders.</span></figcaption></figure>
-  </div>
-  <div class="charts">
-    <figure class="bars"><figcaption><b data-i="c1t">Forecast scoreboard (Brier score, lower is better)</b></figcaption>
-      <div class="brow hl"><span data-i="c1a">Council</span><i style="width:46.8%"></i><span>0.195</span></div>
-      <div class="brow"><span data-i="c1b">Base rate</span><i style="width:65.7%"></i><span>0.274</span></div>
-      <div class="brow"><span data-i="c1c">Best member</span><i style="width:34.8%"></i><span>0.145</span></div>
-      <div class="brow"><span data-i="c1d">Local 9B model</span><i style="width:55.2%"></i><span>0.230</span></div>
-      <div class="brow"><span data-i="c1e">Local 4B model</span><i style="width:100%"></i><span>0.417</span></div>
-      <small data-i="c1n">14 resolved questions; small sample, preliminary. Source: data/collaboration/ai-council-v3/previsoes.jsonl</small></figure>
-    <figure class="bars"><figcaption><b data-i="c2t">Direction accuracy across 54 assets</b></figcaption>
-      <div class="brow hl"><span data-i="c2a">Model</span><i style="width:54.33%"></i><span>54.33%</span></div>
-      <div class="brow"><span data-i="c2b">Baseline</span><i style="width:53.66%"></i><span>53.66%</span></div>
-      <small data-i="c2n">22,120 of 40,711 calls right. A small edge, shown as it is. Source: docs/MULTIDOMINIO-INVESTIMENTOS.md</small></figure>
-  </div>
+<section class="band sec" id="details"><div class="wrap">
+  <div class="sechead"><h2 data-i="dtTitle">What each company does</h2><p data-i="dtSub">Pick a company: what it does, how it makes money and how it works for the customer. We show what is done, never how it is built.</p></div>
+  <div class="dtabs" id="dtabs" role="tablist" aria-label="Companies"></div>
+  <div class="dpanel" id="dpanel" role="tabpanel"></div>
 </div></section>
 <section class="band sec" id="deep"><div class="wrap">
-  <details class="deep"><summary><span data-i="dpTitle">Technical detail</span><small data-i="dpSub">The council, the bots, every project and the Prumo study, for anyone who wants to go deeper.</small></summary>
+  <details class="deep"><summary><span data-i="dpTitle">Technical detail</span><small data-i="dpSub">The council, the bots and every project, for anyone who wants to go deeper.</small></summary>
 <section class="band sec in" id="ai"><div class="wrap">
   <div class="sechead"><h2 data-i="gTitle">How AI works with us</h2><p data-i="gSub">Five layers, all in daily use.</p></div>
   <div class="grok" id="grokList"></div>
@@ -368,15 +359,7 @@ footer p{margin:0 0 6px}
   <div class="filters" id="filters" role="group" aria-label="Filter"></div>
   <div id="list"></div>
 </div></section>
-<section class="band sec in" id="results"><div class="wrap">
-  <div class="sechead"><h2 data-i="sTitle">Prumo: results so far</h2><p data-i="sSub">Every number comes from a report in the study's repository; the file is named under each one.</p></div>
-  <p class="note" data-i="sNote">Read this first. Everything here is simulation on paper: R$ 10,000 hypothetical per scenario, before tax, costs stated in each report. Most periods had already been seen when the rules were chosen, so these are preliminary findings, not proof. No strategy is approved, no real order was ever placed, and past results do not guarantee future ones.</p>
-  <div class="res" id="resList"></div>
-</div></section>
-<section class="band sec in" id="research"><div class="wrap">
-  <div class="sechead"><h2 data-i="rTitle">How we keep research honest</h2><p data-i="rSub">Prumo is run like a preregistered study, not a backtest hunt.</p></div>
-  <ul class="rules" id="rules"></ul>
-</div></section>
+
 <section class="band sec in" id="ideas"><div class="wrap">
   <div class="sechead"><h2 data-i="iTitle">Ideas</h2><p data-i="iSub">Not built yet. Listed so nobody mistakes them for results.</p></div>
   <div class="next" id="ideaList"></div>
@@ -407,7 +390,7 @@ footer p{margin:0 0 6px}
 {
 const T={
  en:{},
- pt:{nAssets:"Empresas",nBrain:"A inteligência",nNumbers:"Projeção",nDeep:"Detalhe técnico",aTitle:"Nossas empresas",aSub:"Negócios reais que criamos e tocamos. Toque em qualquer uma para ver mais.",vLab:"Ativo confidencial",vBig:"Nosso maior ativo",vRangeL:"Faixa de faturamento",vNda:"O que é o Splinter e como ele funciona só é conversado em reunião, depois de assinado um acordo de confidencialidade (NDA).",brTitle:"A inteligência por trás das empresas",brSub:"Ferramentas nossas, ligadas num sistema só. Toque num bloco para ver o que ele faz.",nuTitle:"Para onde estamos indo",nuSub:"Projeção de faturamento por empresa, cenário realista.",trT:"Faturamento mensal, todas as empresas",trS:"Próximos 24 meses, em R$ mil. Passe o mouse para ler cada mês.",nuNote:"Projeção, não resultado. Base: nossa planilha de projeção dos projetos (27/11/2026), ajustada para cima, mais o lançamento do MKT do Dentista. Krona e canais dark são estimativas nossas. O Prumo ainda não gera receita e o Engajah Club é um ativo de comunidade, sem faturamento. O Splinter segue a projeção própria dele e fica fora do total.",dpTitle:"Detalhe técnico",dpSub:"O conselho, os bots, todos os projetos e o estudo do Prumo, para quem quer ir mais fundo.",nDemo:"Demonstrações",dTitle:"Veja funcionando",dSub:"Telas e peças reais dos produtos abaixo. Os apps de exemplo usam marcas fictícias e dados de exemplo.",d1:"Página de vendas com apps de exemplo ao vivo, que o visitante troca na hora.",d0:"Apps instaláveis, feitos sobre uma base comum",d0h:"Três marcas, três visuais,",d0e:"um só código.",d2a:"Clínica",d2x:"Marca fictícia, dados de exemplo.",d2b:"Loja",d2y:"Catálogo, sacola e ritual da semana.",d2c:"Feira semanal",d2z:"Pedidos com horário de corte.",d3:"Capas de lançamento: imagens geradas por IA, compostas e revisadas pelo time de IAs, aprovadas pelos fundadores.",c1t:"Placar de previsões (Brier, quanto menor, melhor)",c1a:"Conselho",c1b:"Taxa base",c1c:"Melhor membro",c1d:"Modelo local 9B",c1e:"Modelo local 4B",c1n:"14 perguntas resolvidas; amostra pequena, preliminar. Fonte: data/collaboration/ai-council-v3/previsoes.jsonl",c2t:"Acerto de direção em 54 ativos",c2a:"Modelo",c2b:"Referência",c2n:"22.120 acertos em 40.711 chamadas. Vantagem pequena, mostrada como é. Fonte: docs/MULTIDOMINIO-INVESTIMENTOS.md",nGrok:"Como usamos IA",nProj:"Projetos",nResu:"Resultados",nRes:"Método",nIdeas:"Ideias",nNext:"Próximos passos",nCouncil:"Conselho de IAs",nBots:"Bots do Grok",bTitle:"Nossos bots do Grok e como dividimos o trabalho",bSub:"O Grok é o gestor de projetos das nossas empresas. Os bots são organizados em esteiras; cada esteira tem um bot gerente, dono das entregas.",bL:"Esteira",bB:"Bots",bW:"O que a esteira faz",bK:"Tipo de tarefa",bG:"Vai para",bH:"Como",kTitle:"O conselho de IAs e a Tríade, em detalhe",kSub:"Nosso próprio sistema para fazer várias IAs pensarem, decidirem e construírem juntas. Cerca de 400 testes automáticos cobrem esse sistema.",kM:"Membro",kR:"Como se conecta",kJ:"Papel",
+ pt:{nAssets:"Empresas",nBrain:"A inteligência",nNumbers:"Projeção",nDeep:"Detalhe técnico",aTitle:"Nossas empresas",aSub:"Negócios reais que criamos e tocamos. Toque em qualquer uma para ver mais.",vLab:"Ativo confidencial",vBig:"Nosso maior ativo",vRangeL:"Faixa de faturamento",vNda:"O que é o Splinter e como ele funciona só é conversado em reunião, depois de assinado um acordo de confidencialidade (NDA).",brTitle:"A inteligência por trás das empresas",brSub:"Ferramentas nossas, ligadas num sistema só. Toque num bloco para ver o que ele faz.",nuTitle:"Para onde estamos indo",nuSub:"Projeção de faturamento por empresa, cenário realista.",trT:"Faturamento mensal, todas as empresas",trS:"Próximos 24 meses, em R$ mil. Passe o mouse para ler cada mês.",nuNote:"Projeção, não resultado. Base: nossa planilha de projeção dos projetos (27/11/2026), ajustada para cima, mais o lançamento do MKT do Dentista. Krona e canais dark são estimativas nossas. O Prumo só fatura taxas de fundo quando o fundo abrir, estimado a partir de set/2027. O Engajah Club é um ativo de comunidade, sem faturamento. O Splinter segue a projeção própria dele e fica fora do total.",dpTitle:"Detalhe técnico",dpSub:"O conselho, os bots e todos os projetos, para quem quer ir mais fundo.",nDemo:"Demonstrações",nDet:"Cada empresa",dtTitle:"O que cada empresa faz",dtSub:"Escolha uma empresa: o que ela faz, como fatura e como funciona para o cliente. Mostramos o que é feito, nunca como é feito.",dTitle:"Veja funcionando",dSub:"Telas e peças reais dos produtos abaixo. Os apps de exemplo usam marcas fictícias e dados de exemplo.",d1:"Página de vendas com apps de exemplo ao vivo, que o visitante troca na hora.",d0:"Apps instaláveis, feitos sobre uma base comum",d0h:"Três marcas, três visuais,",d0e:"um só código.",d2a:"Clínica",d2x:"Marca fictícia, dados de exemplo.",d2b:"Loja",d2y:"Catálogo, sacola e ritual da semana.",d2c:"Feira semanal",d2z:"Pedidos com horário de corte.",d3:"Capas de lançamento: imagens geradas por IA, compostas e revisadas pelo time de IAs, aprovadas pelos fundadores.",c1t:"Placar de previsões (Brier, quanto menor, melhor)",c1a:"Conselho",c1b:"Taxa base",c1c:"Melhor membro",c1d:"Modelo local 9B",c1e:"Modelo local 4B",c1n:"14 perguntas resolvidas; amostra pequena, preliminar. Fonte: data/collaboration/ai-council-v3/previsoes.jsonl",c2t:"Acerto de direção em 54 ativos",c2a:"Modelo",c2b:"Referência",c2n:"22.120 acertos em 40.711 chamadas. Vantagem pequena, mostrada como é. Fonte: docs/MULTIDOMINIO-INVESTIMENTOS.md",nGrok:"Como usamos IA",nProj:"Projetos",nResu:"Resultados",nRes:"Método",nIdeas:"Ideias",nNext:"Próximos passos",nCouncil:"Conselho de IAs",nBots:"Bots do Grok",bTitle:"Nossos bots do Grok e como dividimos o trabalho",bSub:"O Grok é o gestor de projetos das nossas empresas. Os bots são organizados em esteiras; cada esteira tem um bot gerente, dono das entregas.",bL:"Esteira",bB:"Bots",bW:"O que a esteira faz",bK:"Tipo de tarefa",bG:"Vai para",bH:"Como",kTitle:"O conselho de IAs e a Tríade, em detalhe",kSub:"Nosso próprio sistema para fazer várias IAs pensarem, decidirem e construírem juntas. Cerca de 400 testes automáticos cobrem esse sistema.",kM:"Membro",kR:"Como se conecta",kJ:"Papel",
   h1:"Um pequeno estúdio brasileiro que cria empresas reais e as opera com a própria IA",
   lede:"Onze empresas e canais, um ativo confidencial e um sistema de IA próprio que ajuda a tocar todos eles. Aqui está o portfólio, a inteligência por trás e para onde estamos indo.",
   mModels:"Modelos",mGrok:"API, Build CLI, bot, Imagine",mClaude:"agentes Claude Code",mCodex:"agente raiz, revisões",mGemini:"membro do conselho",mQwen:"Ollama, offline",
@@ -444,11 +427,6 @@ const P=[
   pt:["Um conselho de vários modelos e uma camada de entrega entre agentes.",["Salas onde Grok, Claude, Codex, Gemini e um Qwen local respondem à mesma pergunta","Proposta, voto, segundo turno, rascunho conjunto e consenso com quórum de 3","Previsões pontuadas com Brier e log score; a média do conselho pesa cada membro pelo acerto passado","Tríade: entregas endereçadas e persistentes entre Codex, Claude e Grok, com limite contra pingue-pongue de bots","Checagem na web busca fontes públicas antes de responder sobre fatos atuais","Uma janela de conversa no desktop, um painel de progresso só de leitura e um vigia que religa a ponte depois de reiniciar o PC"]],
   t:["Python","xAI API","Grok Build","MCP","Claude Code","Codex CLI","Gemini API","Ollama","~400 tests"],
   b:["Forecast scoreboard Oct 22, shared room Oct 25, Tríade Nov 21, 2026 (dated design docs)","Placar de previsões em 22/10, sala compartilhada em 25/10, Tríade em 21/11/2026 (documentos datados)"]},
- {g:"ai",s:"research",n:"Prumo",line:"AI-02",grok:1,
-  en:["Prumo (formerly Splinter Análise): paper-only research on whether simple, causal signals beat a baseline in crypto, US stocks and IPOs.",["1, 7 and 30-day horizons with a stated target of 70% directional accuracy, confirmed on an independent sample","Point-in-time SEC EDGAR fundamentals, Binance, CoinMetrics, FRED, ECB rates and public news and attention data","Simulated BRL portfolios measured against CDI and SPY, with 1% rebalance cost","The first prospective paper test (Oct 23 to Dec 4, 2026) was closed for an operational failure; no strategy is approved yet","Execution is blocked in code: no AI profile may trade or move money"]],
-  pt:["Prumo (antes Splinter Análise): pesquisa só no papel sobre se sinais simples e causais batem uma referência em cripto, ações dos EUA e IPOs.",["Horizontes de 1, 7 e 30 dias com meta declarada de 70% de acerto de direção, confirmada em amostra independente","Fundamentos da SEC EDGAR no ponto do tempo, Binance, CoinMetrics, FRED, câmbio do BCE e dados públicos de notícias e atenção","Carteiras simuladas em reais, medidas contra CDI e SPY, com custo de 1% por rebalanceamento","O primeiro teste prospectivo no papel (23/10 a 04/12/2026) foi encerrado por falha operacional; nenhuma estratégia aprovada ainda","Execução bloqueada no código: nenhum perfil de IA pode operar ou movimentar dinheiro"]],
-  t:["Python","scikit-learn","SEC EDGAR","CoinMetrics","~1,760 tests"],
-  b:["Protocols and reports dated Oct 15 to Dec 4, 2026","Protocolos e relatórios datados de 15/10 a 04/12/2026"]},
  {g:"biz",s:"test",n:"Site Urgente",line:"BIZ-01",
   en:["Express websites for small businesses: a fixed package, live in 48 business hours.",["Order, domain check (.com / .com.br), Pix payment and a structured briefing in one flow","AI-generated site preview from the briefing, run as a job queue on a cron, with customer revisions","Delivery clock that tracks the 48-hour promise and pauses while waiting on the customer","Production panel for approving previews and publishing","Ad creatives generated by script as previews for approval"]],
   pt:["Sites expressos para pequenos negócios: pacote fechado, no ar em 48 horas úteis.",["Pedido, consulta de domínio (.com / .com.br), pagamento por Pix e briefing estruturado num fluxo só","Prévia do site gerada por IA a partir do briefing, numa fila de jobs com cron, com revisões do cliente","Relógio de entrega que acompanha a promessa de 48 horas e pausa enquanto espera o cliente","Painel de produção para aprovar prévias e publicar","Criativos de anúncio gerados por script, como prévias para aprovação"]],
@@ -622,7 +600,6 @@ const rules=[
 
 const next=[
  [["Dec 7 to 16, 2026","07 a 16/12/2026"],["Canais Dark format test: 18 Shorts on 3 channels, the same story narrated and sung, so only the format changes. Designed; no result yet.","Teste de formato nos Canais Dark: 18 Shorts em 3 canais, a mesma história narrada e cantada, para que só o formato mude. Desenhado; ainda sem resultado."]],
- [["2027","2027"],["Start a new prospective paper test of Prumo from scratch, sealing only the engine, the data and the contract, and run it for the 12 months the new target requires.","Começar do zero um novo teste prospectivo no papel do Prumo, fixando só o motor, os dados e o contrato, e rodá-lo pelos 12 meses que a nova meta exige."]],
  [["Q1 2027","1º tri 2027"],["Connect the MKT do Corretor backend: AI messages and listing ads, Reels orders with Pix.","Ligar o backend do MKT do Corretor: mensagens e anúncios por IA, pedidos de Reels com Pix."]],
  [["Q1 2027","1º tri 2027"],["Take the Reels publisher live for the Canais Dark accounts.","Colocar o publicador de Reels no ar para as contas dos Canais Dark."]],
  [["Ongoing","Contínuo"],["Turn every new business idea into a working product in days, with the same agent team and the same review rules.","Transformar cada nova ideia de negócio em produto funcionando em dias, com o mesmo time de agentes e as mesmas regras de revisão."]]
@@ -630,34 +607,56 @@ const next=[
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // --- restructure data ---
-const ST={live:["Live","No ar"],soon:["Launching Dec 14","Lança em 14/12"],new:["Just launched","Acabou de lançar"],prev:["Pilot episodes approved","Pilotos aprovados"],res:["Research, pre-revenue","Pesquisa, sem receita ainda"]};
+const ST={live:["Live","No ar"],soon:["Launching soon","Lança em breve"],inv:["Paper testing · raising investors","Em teste · buscando investidores"],new:["Just launched","Acabou de lançar"],prev:["Pilot episodes approved","Pilotos aprovados"],res:["Research, pre-revenue","Pesquisa, sem receita ainda"]};
+const LAUNCH_DEC=["Dec 14","14/12"],LAUNCH_JAN=["Jan 25","25/01"];
 const CO={
  krona:{n:"Krona",logo:"krona.jpg",s:"live",d:["Business advisory for established companies.","Consultoria (advisor) para empresas estabelecidas."],
-  b:[["Advisor projects from R$ 15k","Projetos de Advisor a partir de R$ 15 mil"],["Krona Aplica: implementation plus a monthly app subscription","Krona Aplica: implantação mais assinatura mensal do aplicativo"],["Client data is never shown in public","Dados de clientes nunca aparecem em público"]]},
- corretor:{n:"MKT do Corretor",logo:"mkt-corretor.jpg",s:"soon",d:["Agency-level marketing for real-estate agents, at an agent's price.","Marketing de agência para corretores, com preço de corretor."],
-  b:[["Reels, photos and posts made for each listing","Reels, fotos e posts feitos para cada imóvel"],["An app with clients, schedule and an AI secretary","Um app com clientes, agenda e uma secretária de IA"],["marketingdocorretor.com","marketingdocorretor.com"]]},
- dentista:{n:"MKT do Dentista",logo:"mkt-dentista.jpg",s:"new",d:["The same model, built for dental clinics.","O mesmo modelo, feito para consultórios odontológicos."],
-  b:[["Content for the clinic: reels, photos and posts","Conteúdo para o consultório: reels, fotos e posts"],["An app with patients, appointments and a secretary","Um app com pacientes, consultas e secretária"],["Follows the dental council's advertising rules","Segue as regras de publicidade do CFO"]]},
- su:{n:"Site Urgente",logo:"site-urgente.jpg",s:"soon",d:["A custom website for small businesses: R$ 500, live in 48 hours.","Site personalizado para pequenos negócios: R$ 500, no ar em 48 horas."],
-  b:[["Ordered and paid on the phone, no meeting","Pedido e pago pelo celular, sem reunião"],["AI drafts the site from the customer's briefing","A IA monta o site a partir do briefing do cliente"],["siteurgente.com","siteurgente.com"]]},
- au:{n:"App Urgente",logo:"app-urgente.jpg",s:"soon",d:["A complete app for any business, installed from a link: under R$ 2k, in 7 business days.","Um app completo para qualquer negócio, instalado pelo link: menos de R$ 2 mil, em 7 dias úteis."],
-  b:[["Two plans: Essential and Complete","Dois planos: Essencial e Completo"],["One shared base, a new brand in days","Uma base comum, uma marca nova em dias"],["appurgente.com","appurgente.com"]]},
- engajah:{n:"Engajah Club",logo:"engajah.jpg",s:"soon",d:["A community asset, not a money asset: a free club of business owners who engage with each other every working day.","Um ativo de comunidade, não de dinheiro: um clube grátis de empresários que se engajam todo dia útil."],
-  b:[["Real engagement, never fake, on every platform of all our companies","Engajamento real, nunca falso, em todas as plataformas de todas as nossas empresas"],["Builds authority for the whole group","Gera autoridade para o grupo todo"],["Goal: 15 companies by January 31","Meta: 15 empresas até 31 de janeiro"]]},
- prumo:{n:"Prumo",logo:"prumo.jpg",s:"res",d:["Market research powered by our AI council, tested only on paper.","Pesquisa de mercado movida pelo nosso conselho de IAs, testada só no papel."],
-  b:[["Crypto, US stocks and IPOs","Cripto, ações dos EUA e IPOs"],["Runs like a preregistered study","Funciona como estudo pré-registrado"],["Details in the technical section below","Detalhes na seção técnica abaixo"]]},
+  b:[["Advisor projects from R$ 15k","Projetos de Advisor a partir de R$ 15 mil"],["Krona Aplica: implementation plus a monthly app subscription","Krona Aplica: implantação mais assinatura mensal do aplicativo"],["Client data is never shown in public","Dados de clientes nunca aparecem em público"]],
+  m:["Advisor projects from R$ 15k, plus Krona Aplica: an implementation fee and a monthly app subscription.","Projetos de Advisor a partir de R$ 15 mil, mais o Krona Aplica: taxa de implantação e assinatura mensal do aplicativo."],
+  h:[["A diagnosis of the business with its owners","Um diagnóstico do negócio com os donos"],["A clear plan, with priorities and numbers","Um plano claro, com prioridades e números"],["Krona Aplica puts the plan to work inside the company, with its own app","O Krona Aplica coloca o plano para rodar dentro da empresa, com aplicativo próprio"]]},
+ corretor:{n:"MKT do Corretor",logo:"mkt-corretor.jpg",s:"soon",w:LAUNCH_JAN,d:["Agency-level marketing for real-estate agents, at an agent's price.","Marketing de agência para corretores, com preço de corretor."],
+  b:[["Reels, photos and posts made for each listing","Reels, fotos e posts feitos para cada imóvel"],["An app with clients, schedule and an AI secretary","Um app com clientes, agenda e uma secretária de IA"],["marketingdocorretor.com","marketingdocorretor.com"]],
+  m:["Monthly subscription with a quota of reels, a 7-day free trial and a 3-month minimum.","Assinatura mensal com cota de reels, teste grátis de 7 dias e permanência mínima de 3 meses."],
+  h:[["The agent signs up and tests everything free for 7 days","O corretor se cadastra e testa tudo grátis por 7 dias"],["Asks for a reel or photos of a listing in the app and approves the preview","Pede no app um reel ou fotos de um imóvel e aprova a prévia"],["Gets content ready to post, with clients, schedule and secretary in one place","Recebe o conteúdo pronto para postar, com clientes, agenda e secretária num lugar só"]]},
+ dentista:{n:"MKT do Dentista",logo:"mkt-dentista.jpg",s:"soon",w:LAUNCH_JAN,d:["The same model, built for dental clinics.","O mesmo modelo, feito para consultórios odontológicos."],
+  b:[["Content for the clinic: reels, photos and posts","Conteúdo para o consultório: reels, fotos e posts"],["An app with patients, appointments and a secretary","Um app com pacientes, consultas e secretária"],["Follows the dental council's advertising rules","Segue as regras de publicidade do CFO"]],
+  m:["From R$ 499/month per dentist and R$ 999/month for clinics with up to 5 accounts, after a 7-day trial.","A partir de R$ 499/mês por dentista e R$ 999/mês para clínicas com até 5 contas, depois de um teste de 7 dias."],
+  h:[["A 7-day trial with the full app and one sample reel","Teste de 7 dias com o app inteiro e 1 reel de amostra"],["Each content request is tracked from received to delivered and approved in writing","Cada pedido de conteúdo é acompanhado de recebido a entregue e aprovado por escrito"],["Appointment reminders, and every piece signed with the dentist's name and CRO","Lembretes de consulta, e toda peça assinada com nome e CRO do dentista"]]},
+ su:{n:"Site Urgente",logo:"site-urgente.jpg",s:"soon",w:LAUNCH_DEC,d:["A custom website for small businesses: R$ 500, live in 48 hours.","Site personalizado para pequenos negócios: R$ 500, no ar em 48 horas."],
+  b:[["Ordered and paid on the phone, no meeting","Pedido e pago pelo celular, sem reunião"],["One round of adjustments included","Uma rodada de ajustes incluída"],["siteurgente.com","siteurgente.com"]],
+  m:["R$ 500 per site, paid once by Pix, card or digital wallet.","R$ 500 por site, pagamento único por Pix, cartão ou carteira digital."],
+  h:[["The customer orders and pays on the phone","O cliente pede e paga pelo celular"],["Fills in a short briefing and follows the order on its own page","Preenche um briefing curto e acompanha o pedido numa página própria"],["Approves the preview, gets one round of adjustments, and the site is live in 48 hours","Aprova a prévia, tem uma rodada de ajustes e o site entra no ar em 48 horas"]]},
+ au:{n:"App Urgente",logo:"app-urgente.jpg",s:"soon",w:LAUNCH_DEC,d:["A complete app for any business, installed from a link: from R$ 1,990, in 7 business days.","Um app completo para qualquer negócio, instalado pelo link: a partir de R$ 1.990, em 7 dias úteis."],
+  b:[["Two plans: Essential and Complete","Dois planos: Essencial e Completo"],["No app store needed","Sem precisar de loja de apps"],["appurgente.com","appurgente.com"]],
+  m:["Two one-off plans: Essential R$ 1,990 and Complete R$ 3,490.","Dois planos de pagamento único: Essencial R$ 1.990 e Completo R$ 3.490."],
+  h:[["The customer picks a plan and pays online","O cliente escolhe o plano e paga online"],["Sends the brand and what the app needs to do","Manda a marca e o que o app precisa fazer"],["In 7 business days the app installs from a link on any phone","Em 7 dias úteis o app é instalado pelo link em qualquer celular"]]},
+ engajah:{n:"Engajah Club",logo:"engajah.jpg",s:"soon",w:LAUNCH_DEC,d:["A community asset, not a money asset: a free club of business owners who engage with each other every working day.","Um ativo de comunidade, não de dinheiro: um clube grátis de empresários que se engajam todo dia útil."],
+  b:[["Real engagement, never fake, on every platform of all our companies","Engajamento real, nunca falso, em todas as plataformas de todas as nossas empresas"],["Builds authority for the whole group","Gera autoridade para o grupo todo"],["Goal: 15 companies by January 31","Meta: 15 empresas até 31 de janeiro"]],
+  m:["Free, and it earns no money. Its value is real engagement and authority for every company in the group.","Grátis, e não fatura. O valor dele é engajamento real e autoridade para todas as empresas do grupo."],
+  h:[["Business owners join from a single invitation post","Empresários entram a partir de um único post de convite"],["Every working day, members engage with each other's posts","Todo dia útil, os membros engajam nos posts uns dos outros"],["Rounds start on January 18","Rodadas a partir de 18 de janeiro"]]},
+ prumo:{n:"Prumo",logo:"prumo.jpg",s:"inv",d:["An investment AI: it analyzes the market and decides the best investment strategy.","Uma IA de investimento: analisa o mercado e decide a melhor estratégia de investimento."],
+  b:[["Goal: become a regulated investment fund that manages people's money","Objetivo: virar um fundo de investimento regulado, que gerencia o dinheiro das pessoas"],["We are looking for investors","Estamos buscando investidores"],["Built to be #1","Feito para ser o nº 1"]],
+  m:["As a fund: a management fee on the money it manages, plus a performance fee. Until the fund opens, no revenue.","Como fundo: taxa de administração sobre o dinheiro gerido, mais taxa de performance. Até o fundo abrir, sem receita."],
+  h:[["The AI reads the market every day","A IA lê o mercado todos os dias"],["It compares strategy lines and picks the best one for the moment","Compara linhas de estratégia e escolhe a melhor para o momento"],["Everything is tested on paper first; real money only once the fund is approved","Tudo é testado no papel primeiro; dinheiro de verdade só com o fundo aprovado"]]},
  his:{n:"Crônica Proibida",logo:"cronica-proibida.jpg",s:"prev",d:["History Shorts with dry, acid humour.","Shorts de história com humor ácido."],
-  b:[["YouTube Shorts, TikTok and Instagram","YouTube Shorts, TikTok e Instagram"],["Script, voice and edit made with AI","Roteiro, voz e edição feitos com IA"]]},
+  b:[["YouTube Shorts, TikTok and Instagram","YouTube Shorts, TikTok e Instagram"],["Script, voice and edit made with AI","Roteiro, voz e edição feitos com IA"]],
+  m:["Platform revenue from views on YouTube and TikTok, and sponsorships later on.","Receita das plataformas pelas visualizações no YouTube e no TikTok e, depois, patrocínios."],
+  h:[["Short history stories, told with acid humour","Histórias curtas da história, contadas com humor ácido"],["Facts checked before every episode","Fatos conferidos antes de cada episódio"],["Approved by the founders before it goes out","Aprovado pelos fundadores antes de sair"]]},
  ora:{n:"Uma Prece por Você",logo:"uma-prece.jpg",s:"prev",d:["Night prayers and short reflections of faith.","Orações da noite e reflexões curtas de fé."],
-  b:[["YouTube, TikTok and Instagram","YouTube, TikTok e Instagram"],["Warm, close tone","Tom leve e próximo"]]},
+  b:[["YouTube, TikTok and Instagram","YouTube, TikTok e Instagram"],["Warm, close tone","Tom leve e próximo"]],
+  m:["Platform revenue from views on YouTube and TikTok, and sponsorships later on.","Receita das plataformas pelas visualizações no YouTube e no TikTok e, depois, patrocínios."],
+  h:[["A prayer for the night, every night","Uma oração para a noite, toda noite"],["Short reflections of faith in a warm voice","Reflexões curtas de fé, com voz acolhedora"],["Approved by the founders before it goes out","Aprovado pelos fundadores antes de sair"]]},
  eco:{n:"Radiografia do Lucro",logo:"radiografia-lucro.jpg",s:"prev",d:["Money and business, explained with humour.","Dinheiro e negócios explicados com humor."],
-  b:[["YouTube Shorts, TikTok and Instagram","YouTube Shorts, TikTok e Instagram"],["Same AI production line as the other channels","A mesma esteira de IA dos outros canais"]]}
+  b:[["YouTube Shorts, TikTok and Instagram","YouTube Shorts, TikTok e Instagram"],["Same AI production line as the other channels","A mesma esteira de IA dos outros canais"]],
+  m:["Platform revenue from views on YouTube and TikTok, and sponsorships later on.","Receita das plataformas pelas visualizações no YouTube e no TikTok e, depois, patrocínios."],
+  h:[["How companies and people make (and lose) money","Como empresas e pessoas ganham (e perdem) dinheiro"],["Explained simply, with humour","Explicado de forma simples, com humor"],["Approved by the founders before it goes out","Aprovado pelos fundadores antes de sair"]]}
 };
 const GROUPS=[
  [["Advisory","Consultoria"],["Strategy for established companies","Estratégia para empresas estabelecidas"],["krona"]],
  [["Marketing for professionals","Marketing para profissionais"],["Same model, two professions","Mesmo modelo, duas profissões"],["corretor","dentista"]],
  [["The Urgente family","Família Urgente"],["Digital presence, fast and fixed-price","Presença digital rápida e com preço fechado"],["su","au"]],
- [["Own products","Produtos próprios"],["Community and research","Comunidade e pesquisa"],["engajah","prumo"]],
+ [["AI investing","IA de investimento"],["An AI that picks the strategy, on its way to becoming a fund","Uma IA que escolhe a estratégia, a caminho de virar um fundo"],["prumo"]],
+ [["Community","Comunidade"],["Real engagement for the whole group","Engajamento real para o grupo todo"],["engajah"]],
  [["Media","Mídia"],["Faceless channels","Canais dark"],["his","ora","eco"]]
 ];
 const SPLINTER_RANGE=["R$ 130k – 150k / month","R$ 130 – 150 mil / mês"],SPLINTER_YEAR=["About R$ 1.7M projected over the next 12 months","Cerca de R$ 1,7 mi projetados nos próximos 12 meses"]; // fonte: projeção diária da planilha principal do Splinter (jan–jun/2027), mantida no mesmo ritmo depois
@@ -680,7 +679,7 @@ const PJ=[
  {id:"eco",s:7,a:700,b:2000,grp:"dark"},
  {id:"his",s:7,a:700,b:2000,grp:"dark"},
  {id:"ora",s:7,a:600,b:2000,grp:"dark"},
- {id:"prumo",s:99,a:0,b:0}
+ {id:"prumo",s:10,a:10000,b:50000}
 ];
 function pjMonth(p,m){if(m<p.s)return 0;if(m<=12){const span=Math.max(1,12-p.s);return p.a*(0.25+0.75*(m-p.s)/span)}if(p.s>12){const span=Math.max(1,24-p.s);return p.b*(0.25+0.75*(m-p.s)/span)}return p.a+(p.b-p.a)*(m-12)/12}
 const MONTHS=Array.from({length:24},(_,i)=>i+1);
@@ -694,9 +693,11 @@ const logo=(id,cls)=>{const c=CO[id];return c.logo?`<img src="img/logos/${c.logo
 const LOCK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 figs.push(["10 + 1",["companies and channels, one confidential","empresas e canais, uma confidencial"]],["5",["AI models in our council","modelos de IA no conselho"]],[["2,700+","2.700+"],["automated tests across the studio","testes automáticos no estúdio"]],[null,["projected revenue, next 24 months","receita projetada, próximos 24 meses"]]);
 const openCo=new Set();
+const stl=c=>c.w?(lang==="pt"?"Lança em "+c.w[1]:"Launching "+c.w[0]):ST[c.s][k()];
+let det="krona";
 function renderNew(){
 
- document.getElementById("groups").innerHTML=GROUPS.map(g=>`<div class="grp"><h3><b>${esc(g[0][k()])}</b>${esc(g[1][k()])}</h3><div class="cards">${g[2].map(id=>{const c=CO[id],ex=openCo.has(id);return `<button type="button" class="co" data-co="${id}" aria-expanded="${ex}">${logo(id)}<strong>${esc(c.n)}</strong><span class="st ${c.s==="live"||c.s==="new"?"live":c.s==="soon"?"soon":""}">${esc(ST[c.s][k()])}</span><span class="more"><span class="d">${esc(c.d[k()])}</span>${c.b.map(x=>`<span class="li">${esc(x[k()])}</span>`).join("")}</span></button>`}).join("")}</div></div>`).join("");
+ document.getElementById("groups").innerHTML=GROUPS.map(g=>`<div class="grp"><h3><b>${esc(g[0][k()])}</b>${esc(g[1][k()])}</h3><div class="cards">${g[2].map(id=>{const c=CO[id],ex=openCo.has(id);return `<button type="button" class="co" data-co="${id}" aria-expanded="${ex}">${logo(id)}<strong>${esc(c.n)}</strong><span class="st ${c.s==="live"||c.s==="new"?"live":c.s==="soon"?"soon":""}">${esc(stl(c))}</span><span class="more"><span class="d">${esc(c.d[k()])}</span>${c.b.map(x=>`<span class="li">${esc(x[k()])}</span>`).join("")}</span></button>`}).join("")}</div></div>`).join("");
  document.getElementById("vaultRange").textContent=SPLINTER_RANGE[k()];document.getElementById("vaultYear").textContent=SPLINTER_YEAR[k()];
  const N=id=>{const n=NODES[id];return `<button type="button" class="node${n.hot?" hot":""}${id==="remote"?" side":""}" data-node="${id}" aria-pressed="${node===id}">${esc(n.t[k()])}<small>${esc(n.s[k()])}</small></button>`};
  const all=GROUPS.flatMap(g=>g[2]);
@@ -711,6 +712,10 @@ function renderNew(){
  rows.sort((a,b)=>b.v-a.v);
  const max=Math.max(...PJ.map(p=>yearOf(p,2)));
  document.getElementById("pbars").innerHTML=rows.map((r,i)=>`<div class="pb${i===0?" hl":""}${r.v===0?" pre":""}" title="${esc(r.n)}: ${esc(brl(r.v))}">${r.dark?`<span class="mono" aria-hidden="true">▶</span>`:logo(r.id)}<span>${esc(r.n)}</span><span class="track"><i style="width:${(r.v/max*100).toFixed(1)}%"></i></span><span>${r.v?esc(brl(r.v)):esc(lang==="pt"?"pré-receita":"pre-revenue")}</span></div>`).join("")+`<div class="pb secret"><span class="lk">${LOCK}</span><span>Splinter</span><span class="track"><i></i></span><span>${esc(SPLINTER_RANGE[k()].replace(" / month","/mo").replace(" / mês","/mês"))}</span></div>`+`<div class="pb pre">${logo("engajah")}<span>Engajah Club</span><span class="track"></span><span>${esc(lang==="pt"?"ativo de comunidade":"community asset")}</span></div>`;
+ const order=GROUPS.flatMap(g=>g[2]);
+ document.getElementById("dtabs").innerHTML=order.map(id=>`<button type="button" role="tab" data-det="${id}" aria-selected="${det===id}" title="${esc(CO[id].n)}">${logo(id)}<span>${esc(CO[id].n)}</span></button>`).join("");
+ const c=CO[det],L3=lang==="pt"?["O que faz","Como fatura","Como funciona"]:["What it does","How it makes money","How it works"];
+ document.getElementById("dpanel").innerHTML=`<div class="dhead">${logo(det)}<div><h3>${esc(c.n)}</h3><span class="st ${c.s==="live"?"live":c.s==="soon"?"soon":""}">${esc(stl(c))}</span></div></div><div class="dcols"><div><h4>${L3[0]}</h4><p>${esc(c.d[k()])}</p><ul>${c.b.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul></div><div><h4>${L3[1]}</h4><p>${esc(c.m[k()])}</p></div><div><h4>${L3[2]}</h4><ol>${c.h.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ol></div></div>`;
  drawTrend();
 }
 function drawTrend(){
@@ -731,6 +736,9 @@ function bindNew(){
  document.getElementById("groups").addEventListener("click",e=>{const b=e.target.closest("[data-co]");if(!b)return;const id=b.dataset.co;openCo.has(id)?openCo.delete(id):openCo.add(id);b.setAttribute("aria-expanded",openCo.has(id))});
  document.getElementById("org").addEventListener("click",e=>{const b=e.target.closest("[data-node]");if(!b)return;node=b.dataset.node;renderNew();document.querySelector(`[data-node="${node}"]`).focus()});
  document.getElementById("yearSeg").addEventListener("click",e=>{const b=e.target.closest("[data-y]");if(!b)return;year=+b.dataset.y;renderNew()});
+ const dt=document.getElementById("dtabs");
+ dt.addEventListener("click",e=>{const b=e.target.closest("[data-det]");if(!b)return;det=b.dataset.det;renderNew();dt.querySelector(`[data-det="${det}"]`).focus()});
+ dt.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const o=GROUPS.flatMap(g=>g[2]);let i=o.indexOf(det)+(e.key==="ArrowRight"?1:-1);det=o[(i+o.length)%o.length];renderNew();dt.querySelector(`[data-det="${det}"]`).focus();e.preventDefault()});
 }
 
 let lang="en",filter="all";
@@ -759,9 +767,7 @@ function render(){
  document.getElementById("flow").innerHTML=flow.map(f=>`<li><b>${esc(f[0][k()])}</b>${esc(f[1][k()])}</li>`).join("");
  document.getElementById("trio").innerHTML=trio.map(t=>`<div><h3>${esc(t[0][k()])}</h3><ul>${t[1].map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul></div>`).join("");
  document.getElementById("roster").innerHTML=roster.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1][k()])}</td><td>${esc(r[2][k()])}</td></tr>`).join("");
- document.getElementById("resList").innerHTML=results.map(r=>`<div><b>${esc(r[0])}</b><strong>${esc(r[1][k()])}</strong><p>${esc(r[2][k()])}</p><small>${esc(L.src[k()])}: ${esc(r[3])}</small></div>`).join("");
  document.getElementById("ideaList").innerHTML=ideas.map(i=>`<div><time>${esc(L[i[0]][k()])}</time><p><b>${esc(i[1][k()])}.</b> ${esc(i[2][k()])}</p></div>`).join("");
- document.getElementById("rules").innerHTML=rules.map(r=>`<li>${esc(r[k()])}</li>`).join("");
  document.getElementById("nextList").innerHTML=next.map(n=>`<div><time>${esc(n[0][k()])}</time><p>${esc(n[1][k()])}</p></div>`).join("");
 }
 function setLang(l){lang=l;try{localStorage.setItem("lang",l)}catch(e){}render()}
