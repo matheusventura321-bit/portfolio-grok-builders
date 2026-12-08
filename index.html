@@ -325,7 +325,7 @@ footer p{margin:0 0 6px}
   <div class="head">
     <div>
       <h1 data-i="h1">A small Brazilian studio that builds real companies and runs them with its own AI</h1>
-      <p class="lede" data-i="lede">Eight companies, one confidential asset, and an AI system of our own that helps run them all. Here is the portfolio, the intelligence behind it and where it is heading.</p>
+      <p class="lede" data-i="lede">Nine companies, one confidential asset, and an AI system of our own that helps run them all. Here is the portfolio, the intelligence behind it and where it is heading.</p>
     </div>
     <div class="figs" id="figs"></div>
   </div>
@@ -382,7 +382,7 @@ footer p{margin:0 0 6px}
     <figure class="trend"><figcaption><b data-i="trT">Monthly revenue, all companies</b><span data-i="trS">Next 24 months, in R$ thousand. Hover to read each month.</span></figcaption>
       <div class="trendbox"><svg id="trend" role="img" aria-label="Monthly revenue projection"></svg><div class="tip" id="tip" hidden></div></div>
     </figure>
-    <p class="projnote" data-i="nuNote">Projection, not a result. Base: our own project spreadsheet (Nov 27, 2026), adjusted upward, plus the MKT do Dentista launch. Krona is our estimate. Prumo has no revenue: there is no fund yet. Engajah Club is a community asset, with no revenue. Estúdio de IAs starts on Dec 14 and has no projection yet. Splinter follows its own projection and is left out of the total.</p>
+    <p class="projnote" data-i="nuNote">Projection, not a result. Base: our own project spreadsheet (Nov 27, 2026), adjusted upward, plus the MKT do Dentista launch. Krona is our estimate. Prumo has no revenue: there is no fund yet. Engajah Club is a community asset, with no revenue. Estúdio de IAs starts on Dec 14 and MKT do Advogado is in preparation; neither has a projection yet. Splinter follows its own projection and is left out of the total.</p>
   </div>
 </div></section>
 
@@ -415,12 +415,12 @@ const T={
   nuSub:"Projeção de faturamento por empresa, cenário realista.",
   trT:"Faturamento mensal, todas as empresas",
   trS:"Próximos 24 meses, em R$ mil. Passe o mouse para ler cada mês.",
-  nuNote:"Projeção, não resultado. Base: nossa planilha de projeção dos projetos (27/11/2026), ajustada para cima, mais o lançamento do MKT do Dentista. Krona é estimativa nossa. O Prumo não tem receita: ainda não existe fundo. O Engajah Club é um ativo de comunidade, sem faturamento. O Estúdio de IAs começa em 14/12 e ainda não tem projeção. O Splinter segue a projeção própria dele e fica fora do total.",
+  nuNote:"Projeção, não resultado. Base: nossa planilha de projeção dos projetos (27/11/2026), ajustada para cima, mais o lançamento do MKT do Dentista. Krona é estimativa nossa. O Prumo não tem receita: ainda não existe fundo. O Engajah Club é um ativo de comunidade, sem faturamento. O Estúdio de IAs começa em 14/12 e o MKT do Advogado está em preparação; os dois ainda não têm projeção. O Splinter segue a projeção própria dele e fica fora do total.",
   nDet:"Cada empresa",
   dtTitle:"O que cada empresa faz",
   dtSub:"Escolha uma empresa: o que ela faz, como fatura e como funciona para o cliente. Mostramos o que é feito, nunca como é feito.",
   h1:"Um pequeno estúdio brasileiro que cria empresas reais e as opera com a própria IA",
-  lede:"Oito empresas, um ativo confidencial e um sistema de IA próprio que ajuda a tocar todos eles. Aqui está o portfólio, a inteligência por trás e para onde estamos indo.",
+  lede:"Nove empresas, um ativo confidencial e um sistema de IA próprio que ajuda a tocar todos eles. Aqui está o portfólio, a inteligência por trás e para onde estamos indo.",
   f1:"Splinter Studio, Brasil. Feito com IA: Claude, Codex, Grok, Gemini, Cursor e modelos locais.",
   f2:"Esta página fica num repositório do GitHub e é atualizada conforme os projetos avançam. Última atualização: dezembro de 2026."}
 };
@@ -453,7 +453,7 @@ const figs=[];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // --- restructure data ---
-const ST={live:["Live","No ar"],soon:["Launching soon","Lança em breve"],inv:["In simulation · live validation in 2027","Em simulação · validação ao vivo em 2027"],new:["Just launched","Acabou de lançar"],prev:["Pilot episodes approved","Pilotos aprovados"],res:["Research, pre-revenue","Pesquisa, sem receita ainda"]};
+const ST={live:["Live","No ar"],soon:["Launching soon","Lança em breve"],inv:["In simulation · live validation in 2027","Em simulação · validação ao vivo em 2027"],new:["Just launched","Acabou de lançar"],prev:["Pilot episodes approved","Pilotos aprovados"],res:["Research, pre-revenue","Pesquisa, sem receita ainda"],prep:["In preparation","Em preparação"]};
 const LAUNCH_EIA=["Dec 14","14/12"],LAUNCH_DEC=["Dec 21","21/12"],LAUNCH_JAN=["Jan 25","25/01"];
 const CO={
  krona:{n:"Krona",logo:"krona.jpg",s:"live",d:["Business advisory for established companies.","Consultoria (advisor) para empresas estabelecidas."],
@@ -468,6 +468,10 @@ const CO={
   b:[["Content for the clinic: reels, photos and posts","Conteúdo para o consultório: reels, fotos e posts"],["An app with patients, appointments and a secretary","Um app com pacientes, consultas e secretária"],["Follows the dental council's advertising rules","Segue as regras de publicidade do CFO"]],
   m:["From R$ 499/month per dentist and R$ 999/month for clinics with up to 5 accounts, after a 7-day trial.","A partir de R$ 499/mês por dentista e R$ 999/mês para clínicas com até 5 contas, depois de um teste de 7 dias."],
   h:[["A 7-day trial with the full app and one sample reel","Teste de 7 dias com o app inteiro e 1 reel de amostra"],["Each content request is tracked from received to delivered and approved in writing","Cada pedido de conteúdo é acompanhado de recebido a entregue e aprovado por escrito"],["Appointment reminders, and every piece signed with the dentist's name and CRO","Lembretes de consulta, e toda peça assinada com nome e CRO do dentista"]]},
+ advogado:{n:"MKT do Advogado",logo:"mkt-advogado.jpg",s:"prep",d:["The same model, built for lawyers and law firms.","O mesmo modelo, feito para advogados e escritórios."],
+  b:[["Educational content for the firm: reels, photos and posts","Conteúdo educativo para o escritório: reels, fotos e posts"],["An app with clients, appointments and a secretary","Um app com clientes, compromissos e secretária"],["Built around the bar association's advertising rules","Feito dentro das regras de publicidade da OAB"]],
+  m:["Monthly subscription, like the other Marketing brands. Price to be set before launch.","Assinatura mensal, como as outras marcas da família Marketing. Preço definido antes do lançamento."],
+  h:[["Every piece is approved by the lawyer before it goes out","Toda peça é aprovada pelo advogado antes de sair"],["No mass messaging, prices or promises: informative content only","Sem disparo em massa, preço ou promessa: só conteúdo informativo"],["Every piece carries the lawyer's name and bar number","Toda peça leva o nome e o número da OAB do advogado"]]},
  su:{n:"Site Urgente",logo:"site-urgente.jpg",s:"soon",w:LAUNCH_DEC,d:["A custom website for small businesses: R$ 500, live in 48 hours.","Site personalizado para pequenos negócios: R$ 500, no ar em 48 horas."],
   b:[["Ordered and paid on the phone, no meeting","Pedido e pago pelo celular, sem reunião"],["One round of adjustments included","Uma rodada de ajustes incluída"],["siteurgente.com","siteurgente.com"]],
   m:["R$ 500 per site, paid once by Pix, card or digital wallet.","R$ 500 por site, pagamento único por Pix, cartão ou carteira digital."],
@@ -494,7 +498,7 @@ const CO={
 };
 const GROUPS=[
  [["Advisory","Consultoria"],["Strategy for established companies","Estratégia para empresas estabelecidas"],["krona"]],
- [["The Marketing family","Família Marketing"],["Same model, two professions","Mesmo modelo, duas profissões"],["corretor","dentista"]],
+ [["The Marketing family","Família Marketing"],["Same model, three professions","Mesmo modelo, três profissões"],["corretor","dentista","advogado"]],
  [["The Urgente family","Família Urgente"],["Digital presence, fast and fixed-price","Presença digital rápida e com preço fechado"],["su","au"]],
  [["AI investing","IA de investimento"],["An investment AI in development","Uma IA de investimentos em desenvolvimento"],["prumo"]],
  [["Services","Serviços"],["On-demand work for clients anywhere","Trabalho sob pedido para clientes de qualquer lugar"],["eia"]],
@@ -508,7 +512,7 @@ const NODES={
  station:{t:["Station","Station"],s:["runs each company","opera cada empresa"],d:["The companies' operating app: projects, tasks, approvals and the daily agenda. Every task has an owner, a person or an AI.","O aplicativo das empresas: projetos, tarefas, aprovações e a agenda do dia. Toda tarefa tem um dono, pessoa ou IA."],x:[["Tasks & approvals","Tarefas e aprovações"],["Daily agenda","Agenda do dia"],["One panel for all","Um painel para todas"]]},
  coders:{t:["AI coding agents","Agentes de código"],s:["build the products","constroem os produtos"],d:["Claude Code, Codex, Cursor and Grok Build write, test and review every product and site you see here.","Claude Code, Codex, Cursor e Grok Build escrevem, testam e revisam cada produto e site daqui."],x:[["2,700+ tests","2.700+ testes"],["Reviewed by a second AI","Revisado por outra IA"]]},
  lines:{t:["Bot lines","Esteiras de bots"],s:["produce every day","produzem todo dia"],d:["Grok bots organised like a production line in each company: plan, create, review, publish, measure. A manager bot owns delivery.","Bots do Grok organizados como uma linha de produção em cada empresa: pauta, criação, revisão, publicação, métricas. Um bot gerente é dono da entrega."],x:[["One line per company","Uma esteira por empresa"],["Manager bot","Bot gerente"]]},
- companies:{t:["The companies","As empresas"],s:["8 + 1 confidential","8 + 1 confidencial"],d:["Everything above exists to serve these companies: one system, many businesses, and each new company starts with the whole machine behind it.","Tudo acima existe para servir essas empresas: um sistema, muitos negócios, e cada empresa nova já nasce com a máquina inteira por trás."],x:[["Shared system","Sistema compartilhado"],["Fast launches","Lançamentos rápidos"]]}
+ companies:{t:["The companies","As empresas"],s:["9 + 1 confidential","9 + 1 confidencial"],d:["Everything above exists to serve these companies: one system, many businesses, and each new company starts with the whole machine behind it.","Tudo acima existe para servir essas empresas: um sistema, muitos negócios, e cada empresa nova já nasce com a máquina inteira por trás."],x:[["Shared system","Sistema compartilhado"],["Fast launches","Lançamentos rápidos"]]}
 };
 // Projection: monthly R$ per company at month 12 (Nov 2027) and month 24 (Nov 2028); s = first month with revenue (1 = Dec 2026)
 const PJ=[
@@ -529,7 +533,7 @@ const brl=v=>{const k=lang==="pt";if(v>=1e6)return "R$ "+(v/1e6).toLocaleString(
 const mlabel=m=>{const d=new Date(2026,11+m-1,1);return d.toLocaleDateString(lang==="pt"?"pt-BR":"en",{month:"short",year:"2-digit"})};
 const logo=(id,cls)=>{const c=CO[id];return c.logo?`<img src="img/logos/${c.logo}" alt="" width="64" height="64" loading="lazy"${cls?` class="${cls}"`:""}>`:`<span class="mono" aria-hidden="true">${esc(c.mono)}</span>`};
 const LOCK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
-figs.push(["8 + 1",["companies, one confidential","empresas, uma confidencial"]],["5",["AI models in our council","modelos de IA no conselho"]],[["2,700+","2.700+"],["automated tests across the studio","testes automáticos no estúdio"]],[null,["projected revenue, next 24 months","receita projetada, próximos 24 meses"]]);
+figs.push(["9 + 1",["companies, one confidential","empresas, uma confidencial"]],["5",["AI models in our council","modelos de IA no conselho"]],[["2,700+","2.700+"],["automated tests across the studio","testes automáticos no estúdio"]],[null,["projected revenue, next 24 months","receita projetada, próximos 24 meses"]]);
 const openCo=new Set();
 const AIT=[
  {n:"Grok",hot:1,r:["Runs the companies day to day","Toca as empresas no dia a dia"],d:["Our companies are organised in assembly lines of Grok bots, each with a manager. Grok also sits on the council, writes code with Grok Build and makes video clips with Grok Imagine.","Nossas empresas são organizadas em esteiras de bots do Grok, cada uma com um gerente. O Grok também está no conselho, escreve código com o Grok Build e faz clipes de vídeo com o Grok Imagine."]},
