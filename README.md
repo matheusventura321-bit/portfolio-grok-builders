@@ -1,6 +1,6 @@
 # Splinter Studio: what we build with AI
 
-A small Brazilian studio running several businesses at once: express websites, a CRM for real-estate agents, faceless video channels, a consulting brand and a long-running market research study. **Every project here was built with AI.** Coding agents (Claude Code, Codex, Cursor, Grok Build) write and review the code. A council of models (Grok, Claude, Codex, Gemini, local Qwen) debates and makes forecasts. AI also runs inside the products themselves.
+A small Brazilian studio running several businesses at once: express websites, a CRM for real-estate agents, a consulting brand and a long-running market research study. **Every project here was built with AI.** Coding agents (Claude Code, Codex, Cursor, Grok Build) write and review the code. A council of models (Grok, Claude, Codex, Gemini, local Qwen) debates and makes forecasts. AI also runs inside the products themselves.
 
 **Visual version:** open [`index.html`](index.html), or the GitHub Pages site once it is enabled. It has an EN/PT switch.
 
@@ -63,7 +63,6 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 | Coordination | Lucius, Atlas, Gaia | Lucius is the single contact of all Grok bots: he receives calls from the coding agents through the Tríade and hands them to the managers. Atlas and Gaia are the founders' assistants: decisions, agenda and the Monday report. |
 | Programming | Nuvi, Ela, Bug | Sites and apps of every brand, with Codex behind them for domain, hosting and payments. |
 | Social media | Pauta, Copy, Design, Foto, Vídeo, Criação, Aprovação, Publicação, Métricas | One bot per station, from the editorial plan to the metrics. Claude supplies model pieces and reviews quality. |
-| Faceless channels | Pauta, Roteiro, Estúdio, Revisão, Aprovação, Publicação, Métricas | Topics, scripts, studio, review and publishing for the YouTube, TikTok and Instagram channels. |
 | Reception | one per business | Customer service and sales on WhatsApp. The founders check each payment. |
 | Production, test and delivery | one per business | Produces what the customer bought, tests it and delivers it. |
 | Ads management | Estratégia, Criativos, Montagem, Liberação, Monitor | Strategy, creatives, campaign assembly, release and daily monitoring. |
@@ -147,9 +146,6 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 
 ### Media
 
-**Canais Dark** (in use). Video pipelines for faceless Shorts and TikTok channels.
-- Grok Imagine clips, local TTS, Whisper word-level captions, automatic cuts and GPU encoding.
-
 **Publicador de Reels** (testing). Automatic Instagram Reels publishing from a Google Sheets queue through the official Graph API.
 - A state machine per post with retries and recovery.
 
@@ -175,7 +171,7 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 - Timed triggers every minute, every 15 minutes, every hour and at midnight build the agenda and apply answers.
 
 **Esteiras de bots no Grok** (in use). Grok is the project manager of our companies: bots organised in assembly lines, each with a manager.
-- Lines for programming, social media, faceless channels, reception, production and delivery, ads management, control and information.
+- Lines for programming, social media, reception, production and delivery, ads management, control and information.
 - One bot, Lucius, is the single contact between the coding agents and the Grok bots, through the Tríade.
 - A finance bot receives every newly approved cost. People decide, approve, pay and publish.
 
@@ -196,10 +192,9 @@ Not built yet.
 
 ## What's next
 
-- **Dec 7 to 16, 2026:** Canais Dark format test: 18 Shorts on 3 channels, the same story narrated and sung. Designed; no result yet.
 - **2027:** validate Prumo with paper portfolios as results arrive.
 - **Q1 2027:** connect the MKT do Corretor backend (AI messages, Reels orders with Pix).
-- **Q1 2027:** put the Reels publisher live for the Canais Dark accounts.
+- **Q1 2027:** put the Reels publisher live for the companies' Instagram accounts.
 - **Ongoing:** turn each new business idea into a working product in days, with the same agent team and review rules.
 
 ---
