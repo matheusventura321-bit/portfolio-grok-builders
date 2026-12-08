@@ -141,7 +141,7 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 
 **MKT do Dentista** (launching Jan 25, 2027) **and MKT do Advogado** (in preparation). The same template for dental clinics and for lawyers. The lawyer version follows the Brazilian bar association's advertising rules: informative content only, no mass messaging, prices or promises, and every piece approved by the lawyer.
 
-**Estúdio de IAs** (starting Dec 14, 2026). On-demand services sold on freelance platforms, starting with Workana and Fiverr: document conversion, translation and transcription, research with sources, ad variations and analysis reports.
+**Overnight Studio** (starting Dec 14, 2026). On-demand services sold on freelance platforms, starting with Workana and Fiverr: document conversion, translation and transcription, research with sources, ad variations and analysis reports.
 - Every delivery is reviewed by the founders; client data is kept only for the job.
 
 **Linha de compra, produção e entrega** (testing, delivered Nov 26, 2026). A local rehearsal of the whole order path for Site Urgente and App Urgente.
@@ -197,7 +197,7 @@ Not built yet.
 
 ## What's next
 
-- **Dec 14, 2026:** Estúdio de IAs opens its first profiles and service listings.
+- **Dec 14, 2026:** Overnight Studio opens its first profiles and service listings.
 - **2027:** validate Prumo with paper portfolios as results arrive.
 - **Q1 2027:** connect the MKT do Corretor backend (AI messages, Reels orders with Pix).
 - **Q1 2027:** put the Reels publisher live for the companies' Instagram accounts.
