@@ -139,6 +139,9 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 - Lara, an in-app secretary for the agent, with a floating chat and reminders (building).
 - App Urgente base: 126 end-to-end checks passing locally on Nov 26, 2026. MKT do Corretor commits run from Nov 26 to Dec 5, 2026.
 
+**Estúdio de IAs** (starting Dec 14, 2026). On-demand services sold on freelance platforms, starting with Workana and Fiverr: document conversion, translation and transcription, research with sources, ad variations and analysis reports.
+- Every delivery is reviewed by the founders; client data is kept only for the job.
+
 **Linha de compra, produção e entrega** (testing, delivered Nov 26, 2026). A local rehearsal of the whole order path for Site Urgente and App Urgente.
 - A simulated payment webhook confirms the order; repeated events never duplicate it.
 - Generators build the customer's one-page site or personalised PWA from the briefing.
@@ -192,6 +195,7 @@ Not built yet.
 
 ## What's next
 
+- **Dec 14, 2026:** Estúdio de IAs opens its first profiles and service listings.
 - **2027:** validate Prumo with paper portfolios as results arrive.
 - **Q1 2027:** connect the MKT do Corretor backend (AI messages, Reels orders with Pix).
 - **Q1 2027:** put the Reels publisher live for the companies' Instagram accounts.

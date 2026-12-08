@@ -325,7 +325,7 @@ footer p{margin:0 0 6px}
   <div class="head">
     <div>
       <h1 data-i="h1">A small Brazilian studio that builds real companies and runs them with its own AI</h1>
-      <p class="lede" data-i="lede">Seven companies, one confidential asset, and an AI system of our own that helps run them all. Here is the portfolio, the intelligence behind it and where it is heading.</p>
+      <p class="lede" data-i="lede">Eight companies, one confidential asset, and an AI system of our own that helps run them all. Here is the portfolio, the intelligence behind it and where it is heading.</p>
     </div>
     <div class="figs" id="figs"></div>
   </div>
@@ -382,7 +382,7 @@ footer p{margin:0 0 6px}
     <figure class="trend"><figcaption><b data-i="trT">Monthly revenue, all companies</b><span data-i="trS">Next 24 months, in R$ thousand. Hover to read each month.</span></figcaption>
       <div class="trendbox"><svg id="trend" role="img" aria-label="Monthly revenue projection"></svg><div class="tip" id="tip" hidden></div></div>
     </figure>
-    <p class="projnote" data-i="nuNote">Projection, not a result. Base: our own project spreadsheet (Nov 27, 2026), adjusted upward, plus the MKT do Dentista launch. Krona is our estimate. Prumo has no revenue: there is no fund yet. Engajah Club is a community asset, with no revenue. Splinter follows its own projection and is left out of the total.</p>
+    <p class="projnote" data-i="nuNote">Projection, not a result. Base: our own project spreadsheet (Nov 27, 2026), adjusted upward, plus the MKT do Dentista launch. Krona is our estimate. Prumo has no revenue: there is no fund yet. Engajah Club is a community asset, with no revenue. Estúdio de IAs starts on Dec 14 and has no projection yet. Splinter follows its own projection and is left out of the total.</p>
   </div>
 </div></section>
 
@@ -415,12 +415,12 @@ const T={
   nuSub:"Projeção de faturamento por empresa, cenário realista.",
   trT:"Faturamento mensal, todas as empresas",
   trS:"Próximos 24 meses, em R$ mil. Passe o mouse para ler cada mês.",
-  nuNote:"Projeção, não resultado. Base: nossa planilha de projeção dos projetos (27/11/2026), ajustada para cima, mais o lançamento do MKT do Dentista. Krona é estimativa nossa. O Prumo não tem receita: ainda não existe fundo. O Engajah Club é um ativo de comunidade, sem faturamento. O Splinter segue a projeção própria dele e fica fora do total.",
+  nuNote:"Projeção, não resultado. Base: nossa planilha de projeção dos projetos (27/11/2026), ajustada para cima, mais o lançamento do MKT do Dentista. Krona é estimativa nossa. O Prumo não tem receita: ainda não existe fundo. O Engajah Club é um ativo de comunidade, sem faturamento. O Estúdio de IAs começa em 14/12 e ainda não tem projeção. O Splinter segue a projeção própria dele e fica fora do total.",
   nDet:"Cada empresa",
   dtTitle:"O que cada empresa faz",
   dtSub:"Escolha uma empresa: o que ela faz, como fatura e como funciona para o cliente. Mostramos o que é feito, nunca como é feito.",
   h1:"Um pequeno estúdio brasileiro que cria empresas reais e as opera com a própria IA",
-  lede:"Sete empresas, um ativo confidencial e um sistema de IA próprio que ajuda a tocar todos eles. Aqui está o portfólio, a inteligência por trás e para onde estamos indo.",
+  lede:"Oito empresas, um ativo confidencial e um sistema de IA próprio que ajuda a tocar todos eles. Aqui está o portfólio, a inteligência por trás e para onde estamos indo.",
   f1:"Splinter Studio, Brasil. Feito com IA: Claude, Codex, Grok, Gemini, Cursor e modelos locais.",
   f2:"Esta página fica num repositório do GitHub e é atualizada conforme os projetos avançam. Última atualização: dezembro de 2026."}
 };
@@ -454,7 +454,7 @@ const figs=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // --- restructure data ---
 const ST={live:["Live","No ar"],soon:["Launching soon","Lança em breve"],inv:["In simulation · live validation in 2027","Em simulação · validação ao vivo em 2027"],new:["Just launched","Acabou de lançar"],prev:["Pilot episodes approved","Pilotos aprovados"],res:["Research, pre-revenue","Pesquisa, sem receita ainda"]};
-const LAUNCH_DEC=["Dec 21","21/12"],LAUNCH_JAN=["Jan 25","25/01"];
+const LAUNCH_EIA=["Dec 14","14/12"],LAUNCH_DEC=["Dec 21","21/12"],LAUNCH_JAN=["Jan 25","25/01"];
 const CO={
  krona:{n:"Krona",logo:"krona.jpg",s:"live",d:["Business advisory for established companies.","Consultoria (advisor) para empresas estabelecidas."],
   b:[["Advisor projects from R$ 15k","Projetos de Advisor a partir de R$ 15 mil"],["Krona Aplica: implementation plus a monthly app subscription","Krona Aplica: implantação mais assinatura mensal do aplicativo"],["Client data is never shown in public","Dados de clientes nunca aparecem em público"]],
@@ -480,6 +480,10 @@ const CO={
   b:[["Real engagement, never fake, on every platform of all our companies","Engajamento real, nunca falso, em todas as plataformas de todas as nossas empresas"],["Builds authority for the whole group","Gera autoridade para o grupo todo"],["Goal: 15 companies by January 31","Meta: 15 empresas até 31 de janeiro"]],
   m:["Free, and it earns no money. Its value is real engagement and authority for every company in the group.","Grátis, e não fatura. O valor dele é engajamento real e autoridade para todas as empresas do grupo."],
   h:[["Business owners join from a single invitation post","Empresários entram a partir de um único post de convite"],["Every working day, members engage with each other's posts","Todo dia útil, os membros engajam nos posts uns dos outros"],["Rounds start on January 18","Rodadas a partir de 18 de janeiro"]]},
+ eia:{n:"Estúdio de IAs",mono:"EIA",s:"soon",w:LAUNCH_EIA,d:["On-demand services for clients in Brazil and abroad: document conversion, translation and transcription, research with sources, ad variations and analysis reports.","Serviços sob pedido para clientes no Brasil e no exterior: conversão de documentos, tradução e transcrição, pesquisa com fontes, variações de anúncio e relatórios de análise."],
+  b:[["Sold on freelance platforms, starting with Workana and Fiverr","Vendido em plataformas de freelance, começando pela Workana e pelo Fiverr"],["Every delivery is reviewed by the founders","Toda entrega é revisada pelos fundadores"],["Client data kept only for the job, then deleted","Dados do cliente guardados só durante o trabalho e depois apagados"]],
+  m:["Paid per job or per package; clients abroad pay in dollars.","Pago por trabalho ou por pacote; clientes de fora pagam em dólar."],
+  h:[["The client posts a job or picks a ready-made service","O cliente publica um trabalho ou escolhe um serviço pronto"],["Gets a clear proposal with scope, deadline and price","Recebe uma proposta clara com escopo, prazo e preço"],["Receives the delivery checked and ready to use","Recebe a entrega conferida e pronta para usar"]]},
  prumo:{n:"Prumo",logo:"prumo.jpg",s:"inv",d:["Prumo develops and tests investment strategies in simulation. Titanium 1.0 BR and Titanium 1.0 US are the main paper portfolios in reais and dollars. Platinum 1.0 BR adds daily market-news analysis.","O Prumo desenvolve e testa estratégias de investimento em simulação. Titanium 1.0 BR e Titanium 1.0 US são as carteiras fictícias principais em reais e em dólares. Platinum 1.0 BR inclui a leitura diária de notícias do mercado."],
   b:[["Ten paper portfolios are scheduled to start on Dec 8, 2026, with R$ 10,000 or US$ 10,000 each","Dez carteiras fictícias têm início programado para 08/12/2026, com R$ 10 mil ou US$ 10 mil cada"],["Cobalt 1.0 BR, Iron 1.0 BR, Silver 1.0 BR, Lithium 1.0 BR, Copper 1.0 BR, Nickel 1.0 BR and Palladium 1.0 BR are under observation","Cobalt 1.0 BR, Iron 1.0 BR, Silver 1.0 BR, Lithium 1.0 BR, Copper 1.0 BR, Nickel 1.0 BR e Palladium 1.0 BR estão em observação"],["Paper validation continues in 2027. A partnership with an asset manager is planned","A validação em simulação segue em 2027. Uma parceria com uma gestora está nos planos"],["askprumo.com · @askprumo · Built to be #1.","askprumo.com · @askprumo · Built to be #1."]],
   r:{rows:[["Prumo · Titanium 1.0 BR","Prumo · Titanium 1.0 BR",54.0,1,["+440% · 21.3% a year","+440% · 21,3% ao ano"]],["Best multimarket fund in our sample","Melhor multimercado da amostra",24.4,0,["+144% · 10.8% a year","+144% · 10,8% ao ano"]],["Ibovespa","Ibovespa",24.4,0,["+144% · 10.7% a year","+144% · 10,7% ao ano"]],["CDI","CDI",21.5,0,["+115% · 9.2% a year","+115% · 9,2% ao ano"]],["IHFA (ANBIMA hedge fund index)","IHFA (índice ANBIMA de hedge funds)",20.8,0,["+108% · 8.7% a year","+108% · 8,7% ao ano"]]],
@@ -493,6 +497,7 @@ const GROUPS=[
  [["The Marketing family","Família Marketing"],["Same model, two professions","Mesmo modelo, duas profissões"],["corretor","dentista"]],
  [["The Urgente family","Família Urgente"],["Digital presence, fast and fixed-price","Presença digital rápida e com preço fechado"],["su","au"]],
  [["AI investing","IA de investimento"],["An investment AI in development","Uma IA de investimentos em desenvolvimento"],["prumo"]],
+ [["Services","Serviços"],["On-demand work for clients anywhere","Trabalho sob pedido para clientes de qualquer lugar"],["eia"]],
  [["Community","Comunidade"],["Real engagement for the whole group","Engajamento real para o grupo todo"],["engajah"]]
 ];
 const SPLINTER_RANGE=["R$ 130k – 150k / month","R$ 130 – 150 mil / mês"],SPLINTER_YEAR=["About R$ 1.7M projected over the next 12 months","Cerca de R$ 1,7 mi projetados nos próximos 12 meses"]; // fonte: projeção diária da planilha principal do Splinter (jan–jun/2027), mantida no mesmo ritmo depois
@@ -503,7 +508,7 @@ const NODES={
  station:{t:["Station","Station"],s:["runs each company","opera cada empresa"],d:["The companies' operating app: projects, tasks, approvals and the daily agenda. Every task has an owner, a person or an AI.","O aplicativo das empresas: projetos, tarefas, aprovações e a agenda do dia. Toda tarefa tem um dono, pessoa ou IA."],x:[["Tasks & approvals","Tarefas e aprovações"],["Daily agenda","Agenda do dia"],["One panel for all","Um painel para todas"]]},
  coders:{t:["AI coding agents","Agentes de código"],s:["build the products","constroem os produtos"],d:["Claude Code, Codex, Cursor and Grok Build write, test and review every product and site you see here.","Claude Code, Codex, Cursor e Grok Build escrevem, testam e revisam cada produto e site daqui."],x:[["2,700+ tests","2.700+ testes"],["Reviewed by a second AI","Revisado por outra IA"]]},
  lines:{t:["Bot lines","Esteiras de bots"],s:["produce every day","produzem todo dia"],d:["Grok bots organised like a production line in each company: plan, create, review, publish, measure. A manager bot owns delivery.","Bots do Grok organizados como uma linha de produção em cada empresa: pauta, criação, revisão, publicação, métricas. Um bot gerente é dono da entrega."],x:[["One line per company","Uma esteira por empresa"],["Manager bot","Bot gerente"]]},
- companies:{t:["The companies","As empresas"],s:["7 + 1 confidential","7 + 1 confidencial"],d:["Everything above exists to serve these companies: one system, many businesses, and each new company starts with the whole machine behind it.","Tudo acima existe para servir essas empresas: um sistema, muitos negócios, e cada empresa nova já nasce com a máquina inteira por trás."],x:[["Shared system","Sistema compartilhado"],["Fast launches","Lançamentos rápidos"]]}
+ companies:{t:["The companies","As empresas"],s:["8 + 1 confidential","8 + 1 confidencial"],d:["Everything above exists to serve these companies: one system, many businesses, and each new company starts with the whole machine behind it.","Tudo acima existe para servir essas empresas: um sistema, muitos negócios, e cada empresa nova já nasce com a máquina inteira por trás."],x:[["Shared system","Sistema compartilhado"],["Fast launches","Lançamentos rápidos"]]}
 };
 // Projection: monthly R$ per company at month 12 (Nov 2027) and month 24 (Nov 2028); s = first month with revenue (1 = Dec 2026)
 const PJ=[
@@ -524,7 +529,7 @@ const brl=v=>{const k=lang==="pt";if(v>=1e6)return "R$ "+(v/1e6).toLocaleString(
 const mlabel=m=>{const d=new Date(2026,11+m-1,1);return d.toLocaleDateString(lang==="pt"?"pt-BR":"en",{month:"short",year:"2-digit"})};
 const logo=(id,cls)=>{const c=CO[id];return c.logo?`<img src="img/logos/${c.logo}" alt="" width="64" height="64" loading="lazy"${cls?` class="${cls}"`:""}>`:`<span class="mono" aria-hidden="true">${esc(c.mono)}</span>`};
 const LOCK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
-figs.push(["7 + 1",["companies, one confidential","empresas, uma confidencial"]],["5",["AI models in our council","modelos de IA no conselho"]],[["2,700+","2.700+"],["automated tests across the studio","testes automáticos no estúdio"]],[null,["projected revenue, next 24 months","receita projetada, próximos 24 meses"]]);
+figs.push(["8 + 1",["companies, one confidential","empresas, uma confidencial"]],["5",["AI models in our council","modelos de IA no conselho"]],[["2,700+","2.700+"],["automated tests across the studio","testes automáticos no estúdio"]],[null,["projected revenue, next 24 months","receita projetada, próximos 24 meses"]]);
 const openCo=new Set();
 const AIT=[
  {n:"Grok",hot:1,r:["Runs the companies day to day","Toca as empresas no dia a dia"],d:["Our companies are organised in assembly lines of Grok bots, each with a manager. Grok also sits on the council, writes code with Grok Build and makes video clips with Grok Imagine.","Nossas empresas são organizadas em esteiras de bots do Grok, cada uma com um gerente. O Grok também está no conselho, escreve código com o Grok Build e faz clipes de vídeo com o Grok Imagine."]},
