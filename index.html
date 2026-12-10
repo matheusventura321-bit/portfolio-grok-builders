@@ -213,6 +213,12 @@ footer p{margin:0 0 6px}
 .pb .track i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:0 4px 4px 0;transition:width .5s ease}
 .pb.hl .track i{background:var(--red)}
 .pb span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.plegend{font-size:13px;color:var(--grey);margin:0 0 8px}
+.plegend b{color:var(--ink)}
+.pb .val{white-space:nowrap}
+@media(max-width:600px){#pbars .pb{grid-template-columns:28px minmax(0,1fr) auto;gap:10px}#pbars .pb .track{display:none}#pbars .pb .val{white-space:normal;text-align:right}#pbars .pb .val small{font-size:11px}}
+.pb .val small{display:block;font-size:12px;font-weight:400;color:var(--grey)}
+.pb.secret .val small{color:#bbb}
 .pb.pre span:last-child{font-weight:400;color:var(--grey);font-size:13px}
 .pb.secret{background:#0b0b0b;color:#f2f2f2;padding-left:8px;padding-right:8px;border-bottom:0;margin-top:6px}
 .pb.secret .track i{background:repeating-linear-gradient(45deg,#3a3a3a 0 6px,#222 6px 12px);width:100%;filter:blur(1px)}
@@ -378,11 +384,12 @@ footer p{margin:0 0 6px}
       <div class="seg" role="group" aria-label="Period" id="yearSeg"></div>
       <div class="projtotal"><b id="projTotal"></b><span id="projTotalL"></span></div>
     </div>
+    <p class="plegend" id="plegend"></p>
     <div class="pbars" id="pbars"></div>
     <figure class="trend"><figcaption><b data-i="trT">Monthly revenue, all companies</b><span data-i="trS">Next 24 months, in R$ thousand. Hover to read each month.</span></figcaption>
       <div class="trendbox"><svg id="trend" role="img" aria-label="Monthly revenue projection"></svg><div class="tip" id="tip" hidden></div></div>
     </figure>
-    <p class="projnote" data-i="nuNote">Projection, not a result. Base: our own project spreadsheet (Nov 27, 2026), adjusted upward, plus the MKT do Dentista launch. Krona is our estimate. Prumo has no revenue: there is no fund yet. Engajah Club is a community asset, with no revenue. Overnight Studio starts on Dec 14 and MKT do Advogado is in preparation; neither has a projection yet. Splinter follows its own projection and is left out of the total.</p>
+    <p class="projnote" data-i="nuNote">Projection, not a result. Base: our own project spreadsheet (Nov 27, 2026), adjusted upward, plus the MKT do Dentista and MKT do Advogado launches. Krona is our estimate. Prumo has no revenue: there is no fund yet. Engajah Club is a community asset, with no revenue. MKT do Advogado launches on Jan 25 with the Corretor and Dentista model, a little below both because of the bar association's advertising rules. Overnight Studio starts on Dec 21 and has no projection yet. Splinter follows its own projection and is left out of the total.</p>
   </div>
 </div></section>
 
@@ -415,7 +422,7 @@ const T={
   nuSub:"Projeção de faturamento por empresa, cenário realista.",
   trT:"Faturamento mensal, todas as empresas",
   trS:"Próximos 24 meses, em R$ mil. Passe o mouse para ler cada mês.",
-  nuNote:"Projeção, não resultado. Base: nossa planilha de projeção dos projetos (27/11/2026), ajustada para cima, mais o lançamento do MKT do Dentista. Krona é estimativa nossa. O Prumo não tem receita: ainda não existe fundo. O Engajah Club é um ativo de comunidade, sem faturamento. O Overnight Studio começa em 14/12 e o MKT do Advogado está em preparação; os dois ainda não têm projeção. O Splinter segue a projeção própria dele e fica fora do total.",
+  nuNote:"Projeção, não resultado. Base: nossa planilha de projeção dos projetos (27/11/2026), ajustada para cima, mais os lançamentos do MKT do Dentista e do MKT do Advogado. Krona é estimativa nossa. O Prumo não tem receita: ainda não existe fundo. O Engajah Club é um ativo de comunidade, sem faturamento. O MKT do Advogado lança em 25/01 com o modelo do Corretor e do Dentista, um pouco abaixo dos dois por causa das regras de publicidade da OAB. O Overnight Studio começa em 21/12 e ainda não tem projeção. O Splinter segue a projeção própria dele e fica fora do total.",
   nDet:"Cada empresa",
   dtTitle:"O que cada empresa faz",
   dtSub:"Escolha uma empresa: o que ela faz, como fatura e como funciona para o cliente. Mostramos o que é feito, nunca como é feito.",
@@ -454,7 +461,7 @@ const figs=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // --- restructure data ---
 const ST={live:["Live","No ar"],soon:["Launching soon","Lança em breve"],inv:["In simulation · live validation in 2027","Em simulação · validação ao vivo em 2027"],new:["Just launched","Acabou de lançar"],prev:["Pilot episodes approved","Pilotos aprovados"],res:["Research, pre-revenue","Pesquisa, sem receita ainda"],prep:["In preparation","Em preparação"]};
-const LAUNCH_EIA=["Dec 14","14/12"],LAUNCH_DEC=["Dec 21","21/12"],LAUNCH_JAN=["Jan 25","25/01"];
+const LAUNCH_EIA=["Dec 21","21/12"],LAUNCH_DEC=["Dec 21","21/12"],LAUNCH_JAN=["Jan 25","25/01"];
 const CO={
  krona:{n:"Krona",logo:"krona.jpg",s:"live",d:["Business advisory for established companies.","Consultoria (advisor) para empresas estabelecidas."],
   b:[["Advisor projects from R$ 15k","Projetos de Advisor a partir de R$ 15 mil"],["Krona Aplica: implementation plus a monthly app subscription","Krona Aplica: implantação mais assinatura mensal do aplicativo"],["Client data is never shown in public","Dados de clientes nunca aparecem em público"]],
@@ -468,9 +475,9 @@ const CO={
   b:[["Content for the clinic: reels, photos and posts","Conteúdo para o consultório: reels, fotos e posts"],["An app with patients, appointments and a secretary","Um app com pacientes, consultas e secretária"],["Follows the dental council's advertising rules","Segue as regras de publicidade do CFO"]],
   m:["From R$ 499/month per dentist and R$ 999/month for clinics with up to 5 accounts, after a 7-day trial.","A partir de R$ 499/mês por dentista e R$ 999/mês para clínicas com até 5 contas, depois de um teste de 7 dias."],
   h:[["A 7-day trial with the full app and one sample reel","Teste de 7 dias com o app inteiro e 1 reel de amostra"],["Each content request is tracked from received to delivered and approved in writing","Cada pedido de conteúdo é acompanhado de recebido a entregue e aprovado por escrito"],["Appointment reminders, and every piece signed with the dentist's name and CRO","Lembretes de consulta, e toda peça assinada com nome e CRO do dentista"]]},
- advogado:{n:"MKT do Advogado",logo:"mkt-advogado.jpg",s:"prep",d:["The same model, built for lawyers and law firms.","O mesmo modelo, feito para advogados e escritórios."],
+ advogado:{n:"MKT do Advogado",logo:"mkt-advogado.jpg",s:"soon",w:LAUNCH_JAN,d:["The same model, built for lawyers and law firms.","O mesmo modelo, feito para advogados e escritórios."],
   b:[["Educational content for the firm: reels, photos and posts","Conteúdo educativo para o escritório: reels, fotos e posts"],["An app with clients, appointments and a secretary","Um app com clientes, compromissos e secretária"],["Built around the bar association's advertising rules","Feito dentro das regras de publicidade da OAB"]],
-  m:["Monthly subscription, like the other Marketing brands. Price to be set before launch.","Assinatura mensal, como as outras marcas da família Marketing. Preço definido antes do lançamento."],
+  m:["From R$ 499/month per lawyer and R$ 999/month for law firms, with paid ads management, after a 7-day trial with a sample reel.","A partir de R$ 499/mês por advogado e R$ 999/mês para escritórios, com gestão de tráfego pago, depois de um teste de 7 dias com 1 reel de amostra."],
   h:[["Every piece is approved by the lawyer before it goes out","Toda peça é aprovada pelo advogado antes de sair"],["No mass messaging, prices or promises: informative content only","Sem disparo em massa, preço ou promessa: só conteúdo informativo"],["Every piece carries the lawyer's name and bar number","Toda peça leva o nome e o número da OAB do advogado"]]},
  su:{n:"Site Urgente",logo:"site-urgente.jpg",s:"soon",w:LAUNCH_DEC,d:["A custom website for small businesses: R$ 500, live in 48 hours.","Site personalizado para pequenos negócios: R$ 500, no ar em 48 horas."],
   b:[["Ordered and paid on the phone, no meeting","Pedido e pago pelo celular, sem reunião"],["One round of adjustments included","Uma rodada de ajustes incluída"],["siteurgente.com","siteurgente.com"]],
@@ -518,6 +525,7 @@ const NODES={
 const PJ=[
  {id:"corretor",s:2,a:15000,b:26000},
  {id:"dentista",s:2,a:13000,b:22000},
+ {id:"advogado",s:2,a:12000,b:20000},
  {id:"krona",s:1,a:90000,b:120000},
  {id:"au",s:1,a:7000,b:10000},
  {id:"su",s:1,a:2600,b:4000},
@@ -533,7 +541,7 @@ const brl=v=>{const k=lang==="pt";if(v>=1e6)return "R$ "+(v/1e6).toLocaleString(
 const mlabel=m=>{const d=new Date(2026,11+m-1,1);return d.toLocaleDateString(lang==="pt"?"pt-BR":"en",{month:"short",year:"2-digit"})};
 const logo=(id,cls)=>{const c=CO[id];return c.logo?`<img src="img/logos/${c.logo}" alt="" width="64" height="64" loading="lazy"${cls?` class="${cls}"`:""}>`:`<span class="mono" aria-hidden="true">${esc(c.mono)}</span>`};
 const LOCK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
-figs.push(["9 + 1",["companies, one confidential","empresas, uma confidencial"]],["5",["AI models in our council","modelos de IA no conselho"]],[["2,700+","2.700+"],["automated tests across the studio","testes automáticos no estúdio"]],[null,["projected revenue, next 24 months","receita projetada, próximos 24 meses"]]);
+figs.push(["9 + 1",["companies, one confidential","empresas, uma confidencial"]],["5",["AI models in our council","modelos de IA no conselho"]],[["2,700+","2.700+"],["automated tests across the studio","testes automáticos no estúdio"]],[null,["projected revenue, next 24 months added up","receita projetada somando os próximos 24 meses"]]);
 const openCo=new Set();
 const AIT=[
  {n:"Grok",hot:1,r:["Runs the companies day to day","Toca as empresas no dia a dia"],d:["Our companies are organised in assembly lines of Grok bots, each with a manager. Grok also sits on the council, writes code with Grok Build and makes video clips with Grok Imagine.","Nossas empresas são organizadas em esteiras de bots do Grok, cada uma com um gerente. O Grok também está no conselho, escreve código com o Grok Build e faz clipes de vídeo com o Grok Imagine."]},
@@ -565,11 +573,13 @@ function renderNew(){
  document.getElementById("orginfo").innerHTML=`<h3>${esc(n.t[k()])}</h3><p>${esc(n.d[k()])}</p><ul>${n.x.map(x=>`<li>${esc(x[k()])}</li>`).join("")}</ul><p class="hint">${lang==="pt"?"Mostramos o que cada peça faz, não como ela é feita.":"We show what each piece does, not how it is built."}</p>`;
  document.getElementById("yearSeg").innerHTML=[[1,["Year 1 · Dec 26 – Nov 27","Ano 1 · dez/26 – nov/27"]],[2,["Year 2 · Dec 27 – Nov 28","Ano 2 · dez/27 – nov/28"]]].map(([y,l])=>`<button type="button" data-y="${y}" aria-pressed="${year===y}">${esc(l[k()])}</button>`).join("");
  document.getElementById("projTotal").textContent=brl(sumY(year));
- document.getElementById("projTotalL").textContent=year===1?(lang==="pt"?"total projetado no ano 1":"projected total, year 1"):(lang==="pt"?`total projetado no ano 2 (${Math.round((sumY(2)/sumY(1)-1)*100)}% acima do ano 1)`:`projected total, year 2 (${Math.round((sumY(2)/sumY(1)-1)*100)}% above year 1)`);
- const rows=PJ.filter(p=>p.grp!=="dark").map(p=>({id:p.id,n:CO[p.id].n,v:yearOf(p,year)}));
+ document.getElementById("projTotalL").textContent=year===1?(lang==="pt"?"total do ano 1, somando os 12 meses":"year 1 total, all 12 months added up"):(lang==="pt"?`total do ano 2, somando os 12 meses (${Math.round((sumY(2)/sumY(1)-1)*100)}% acima do ano 1)`:`year 2 total, all 12 months added up (${Math.round((sumY(2)/sumY(1)-1)*100)}% above year 1)`);
+ const rows=PJ.filter(p=>p.grp!=="dark").map(p=>({id:p.id,n:CO[p.id].n,v:yearOf(p,year),m:pjMonth(p,year===1?12:24)}));
+ const endM=year===1?(lang==="pt"?"nov/27":"Nov 27"):(lang==="pt"?"nov/28":"Nov 28");
+ document.getElementById("plegend").innerHTML=lang==="pt"?`Valor grande: <b>faturamento somado no ano</b>. Embaixo: <b>quanto a empresa fatura por mês</b> no fim do período (${esc(endM)}).`:`Big number: <b>revenue added up over the year</b>. Below it: <b>monthly revenue</b> at the end of the period (${esc(endM)}).`;
  rows.sort((a,b)=>b.v-a.v);
  const max=Math.max(...PJ.map(p=>yearOf(p,2)));
- document.getElementById("pbars").innerHTML=rows.map((r,i)=>`<div class="pb${i===0?" hl":""}${r.v===0?" pre":""}" title="${esc(r.n)}: ${esc(brl(r.v))}">${r.dark?`<span class="mono" aria-hidden="true">▶</span>`:logo(r.id)}<span>${esc(r.n)}</span><span class="track"><i style="width:${(r.v/max*100).toFixed(1)}%"></i></span><span>${r.v?esc(brl(r.v)):esc(lang==="pt"?"pré-receita":"pre-revenue")}</span></div>`).join("")+`<div class="pb secret"><span class="lk">${LOCK}</span><span>Splinter</span><span class="track"><i></i></span><span>${esc(SPLINTER_RANGE[k()].replace(" / month","/mo").replace(" / mês","/mês"))}</span></div>`+`<div class="pb pre">${logo("engajah")}<span>Engajah Club</span><span class="track"></span><span>${esc(lang==="pt"?"ativo de comunidade":"community asset")}</span></div>`;
+ document.getElementById("pbars").innerHTML=rows.map((r,i)=>`<div class="pb${i===0?" hl":""}${r.v===0?" pre":""}" title="${esc(r.n)}: ${esc(brl(r.v))}">${r.dark?`<span class="mono" aria-hidden="true">▶</span>`:logo(r.id)}<span>${esc(r.n)}</span><span class="track"><i style="width:${(r.v/max*100).toFixed(1)}%"></i></span><span class="val">${r.v?`${esc(brl(r.v))}${lang==="pt"?" no ano":" a year"}<small>${esc(brl(r.m))}${lang==="pt"?"/mês em "+endM:"/mo in "+endM}</small>`:esc(lang==="pt"?"pré-receita":"pre-revenue")}</span></div>`).join("")+`<div class="pb secret"><span class="lk">${LOCK}</span><span>Splinter</span><span class="track"><i></i></span><span class="val">${esc(SPLINTER_RANGE[k()].replace(" / month","/mo").replace(" / mês","/mês"))}<small>${lang==="pt"?"por mês · fora do total":"per month · not in the total"}</small></span></div>`+`<div class="pb pre">${logo("engajah")}<span>Engajah Club</span><span class="track"></span><span>${esc(lang==="pt"?"ativo de comunidade":"community asset")}</span></div>`;
  const order=GROUPS.flatMap(g=>g[2]);
  document.getElementById("dtabs").innerHTML=order.map(id=>`<button type="button" role="tab" data-det="${id}" aria-selected="${det===id}" title="${esc(CO[id].n)}">${logo(id)}<span>${esc(CO[id].n)}</span></button>`).join("");
  const c=CO[det],L3=lang==="pt"?["O que faz","Como fatura","Como funciona"]:["What it does","How it makes money","How it works"];
