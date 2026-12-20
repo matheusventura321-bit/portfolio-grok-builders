@@ -136,12 +136,15 @@ Grok is the project manager of our companies. Its bots are organised in assembly
 - Financing calculator.
 - AI-written messages and listing ads.
 - LGPD self-service.
-- Lara, an in-app secretary for the agent, with a floating chat and reminders (building).
+- Lara, the app's AI (Dec 20, 2026): secretary, marketing and paid-ads manager. She creates, schedules, monitors, pauses and adjusts Meta campaigns for each listing within the agent's budget cap, and learns from each campaign.
+- Weekly preview every Monday at 9am, marketplace of photographers and videomakers, and an Agency plan with a manager dashboard and rental bills.
 - App Urgente base: 126 end-to-end checks passing locally on Nov 26, 2026. MKT do Corretor commits run from Nov 26 to Dec 5, 2026.
 
-**MKT do Dentista** (launching Jan 25, 2027) **and MKT do Advogado** (in preparation). The same template for dental clinics and for lawyers. The lawyer version follows the Brazilian bar association's advertising rules: informative content only, no mass messaging, prices or promises, and every piece approved by the lawyer.
+**MKT do Advogado and MKT do Médico** (launching Jan 25, 2027). The same template for lawyers (assistant: Norma) and for doctors (assistant: Elisa, following the medical council's advertising rules). MKT do Dentista was paused on Dec 20, 2026. The lawyer version follows the Brazilian bar association's advertising rules: informative content only, no mass messaging, prices or promises, and every piece approved by the lawyer.
 
-**Overnight Studio** (starting Dec 21, 2026). On-demand services sold on freelance platforms, starting with Workana and Fiverr: document conversion, translation and transcription, research with sources, ad variations and analysis reports.
+**Cardume and Trégua** (in validation, pilots in early 2027). Cardume: group buying with AI, starting with dental clinics. Trégua: a neutral AI that helps siblings agree on how to split an inheritance.
+
+**Overnight Studio** (starting Jan 4, 2027). On-demand services sold on freelance platforms, starting with Workana and Fiverr: document conversion, translation and transcription, research with sources, ad variations and analysis reports.
 - Every delivery is reviewed by the founders; client data is kept only for the job.
 
 **Linha de compra, produção e entrega** (testing, delivered Nov 26, 2026). A local rehearsal of the whole order path for Site Urgente and App Urgente.
